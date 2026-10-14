@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+project/checkpoints/*.pt
+project/checkpoints/*.pth
+project/checkpoints/*.ckpt
