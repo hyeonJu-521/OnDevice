@@ -6,3 +6,7 @@ venv/
 project/checkpoints/*.pt
 project/checkpoints/*.pth
 project/checkpoints/*.ckpt
+
+project/data/
+project/smoke_runs/
+project/reference_runs/

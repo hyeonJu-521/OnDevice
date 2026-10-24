@@ -1,0 +1,15 @@
+{
+  "protocol": "topic8_v1_new_baseline_20261023",
+  "epochs": 60,
+  "batch_size": 128,
+  "learning_rate": 0.1,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "base_width": 64,
+  "pruned_width": 32,
+  "temperature": 4.0,
+  "alpha_kd": 0.7,
+  "mean": [0.5071, 0.4867, 0.4408],
+  "std": [0.2675, 0.2565, 0.2761],
+  "checkpoint_selection": "last_epoch"
+}
