@@ -1,0 +1,628 @@
+{
+  "model": "ResNet18(width=32)",
+  "total_params": 2820740,
+  "units": [
+    {
+      "name": "stem",
+      "params": 864,
+      "tensors": [
+        {
+          "name": "conv1.weight",
+          "shape": [
+            32,
+            3,
+            3,
+            3
+          ],
+          "numel": 864
+        }
+      ]
+    },
+    {
+      "name": "block0",
+      "params": 18432,
+      "tensors": [
+        {
+          "name": "layer1.0.conv1.weight",
+          "shape": [
+            32,
+            32,
+            3,
+            3
+          ],
+          "numel": 9216
+        },
+        {
+          "name": "layer1.0.conv2.weight",
+          "shape": [
+            32,
+            32,
+            3,
+            3
+          ],
+          "numel": 9216
+        }
+      ]
+    },
+    {
+      "name": "block1",
+      "params": 18432,
+      "tensors": [
+        {
+          "name": "layer1.1.conv1.weight",
+          "shape": [
+            32,
+            32,
+            3,
+            3
+          ],
+          "numel": 9216
+        },
+        {
+          "name": "layer1.1.conv2.weight",
+          "shape": [
+            32,
+            32,
+            3,
+            3
+          ],
+          "numel": 9216
+        }
+      ]
+    },
+    {
+      "name": "block2",
+      "params": 57344,
+      "tensors": [
+        {
+          "name": "layer2.0.conv1.weight",
+          "shape": [
+            64,
+            32,
+            3,
+            3
+          ],
+          "numel": 18432
+        },
+        {
+          "name": "layer2.0.conv2.weight",
+          "shape": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "numel": 36864
+        },
+        {
+          "name": "layer2.0.shortcut.0.weight",
+          "shape": [
+            64,
+            32,
+            1,
+            1
+          ],
+          "numel": 2048
+        }
+      ]
+    },
+    {
+      "name": "block3",
+      "params": 73728,
+      "tensors": [
+        {
+          "name": "layer2.1.conv1.weight",
+          "shape": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "numel": 36864
+        },
+        {
+          "name": "layer2.1.conv2.weight",
+          "shape": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "numel": 36864
+        }
+      ]
+    },
+    {
+      "name": "block4",
+      "params": 229376,
+      "tensors": [
+        {
+          "name": "layer3.0.conv1.weight",
+          "shape": [
+            128,
+            64,
+            3,
+            3
+          ],
+          "numel": 73728
+        },
+        {
+          "name": "layer3.0.conv2.weight",
+          "shape": [
+            128,
+            128,
+            3,
+            3
+          ],
+          "numel": 147456
+        },
+        {
+          "name": "layer3.0.shortcut.0.weight",
+          "shape": [
+            128,
+            64,
+            1,
+            1
+          ],
+          "numel": 8192
+        }
+      ]
+    },
+    {
+      "name": "block5",
+      "params": 294912,
+      "tensors": [
+        {
+          "name": "layer3.1.conv1.weight",
+          "shape": [
+            128,
+            128,
+            3,
+            3
+          ],
+          "numel": 147456
+        },
+        {
+          "name": "layer3.1.conv2.weight",
+          "shape": [
+            128,
+            128,
+            3,
+            3
+          ],
+          "numel": 147456
+        }
+      ]
+    },
+    {
+      "name": "block6",
+      "params": 917504,
+      "tensors": [
+        {
+          "name": "layer4.0.conv1.weight",
+          "shape": [
+            256,
+            128,
+            3,
+            3
+          ],
+          "numel": 294912
+        },
+        {
+          "name": "layer4.0.conv2.weight",
+          "shape": [
+            256,
+            256,
+            3,
+            3
+          ],
+          "numel": 589824
+        },
+        {
+          "name": "layer4.0.shortcut.0.weight",
+          "shape": [
+            256,
+            128,
+            1,
+            1
+          ],
+          "numel": 32768
+        }
+      ]
+    },
+    {
+      "name": "block7",
+      "params": 1179648,
+      "tensors": [
+        {
+          "name": "layer4.1.conv1.weight",
+          "shape": [
+            256,
+            256,
+            3,
+            3
+          ],
+          "numel": 589824
+        },
+        {
+          "name": "layer4.1.conv2.weight",
+          "shape": [
+            256,
+            256,
+            3,
+            3
+          ],
+          "numel": 589824
+        }
+      ]
+    },
+    {
+      "name": "fc",
+      "params": 25700,
+      "tensors": [
+        {
+          "name": "fc.weight",
+          "shape": [
+            100,
+            256
+          ],
+          "numel": 25600
+        },
+        {
+          "name": "fc.bias",
+          "shape": [
+            100
+          ],
+          "numel": 100
+        }
+      ]
+    },
+    {
+      "name": "bn",
+      "params": 4800,
+      "tensors": [
+        {
+          "name": "bn1.weight",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "bn1.bias",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "layer1.0.bn1.weight",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "layer1.0.bn1.bias",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "layer1.0.bn2.weight",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "layer1.0.bn2.bias",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "layer1.1.bn1.weight",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "layer1.1.bn1.bias",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "layer1.1.bn2.weight",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "layer1.1.bn2.bias",
+          "shape": [
+            32
+          ],
+          "numel": 32
+        },
+        {
+          "name": "layer2.0.bn1.weight",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer2.0.bn1.bias",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer2.0.bn2.weight",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer2.0.bn2.bias",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer2.0.shortcut.1.weight",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer2.0.shortcut.1.bias",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer2.1.bn1.weight",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer2.1.bn1.bias",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer2.1.bn2.weight",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer2.1.bn2.bias",
+          "shape": [
+            64
+          ],
+          "numel": 64
+        },
+        {
+          "name": "layer3.0.bn1.weight",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer3.0.bn1.bias",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer3.0.bn2.weight",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer3.0.bn2.bias",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer3.0.shortcut.1.weight",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer3.0.shortcut.1.bias",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer3.1.bn1.weight",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer3.1.bn1.bias",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer3.1.bn2.weight",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer3.1.bn2.bias",
+          "shape": [
+            128
+          ],
+          "numel": 128
+        },
+        {
+          "name": "layer4.0.bn1.weight",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        },
+        {
+          "name": "layer4.0.bn1.bias",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        },
+        {
+          "name": "layer4.0.bn2.weight",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        },
+        {
+          "name": "layer4.0.bn2.bias",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        },
+        {
+          "name": "layer4.0.shortcut.1.weight",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        },
+        {
+          "name": "layer4.0.shortcut.1.bias",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        },
+        {
+          "name": "layer4.1.bn1.weight",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        },
+        {
+          "name": "layer4.1.bn1.bias",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        },
+        {
+          "name": "layer4.1.bn2.weight",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        },
+        {
+          "name": "layer4.1.bn2.bias",
+          "shape": [
+            256
+          ],
+          "numel": 256
+        }
+      ]
+    }
+  ],
+  "k_candidates": [
+    {
+      "K": 4800,
+      "eligible": [
+        "block0",
+        "block1",
+        "block2",
+        "block3",
+        "block4",
+        "block5",
+        "block6",
+        "block7",
+        "fc",
+        "bn"
+      ],
+      "too_small": [
+        "stem"
+      ],
+      "fraction_of_unit_percent": {
+        "block0": 26.04,
+        "block1": 26.04,
+        "block2": 8.37,
+        "block3": 6.51,
+        "block4": 2.09,
+        "block5": 1.63,
+        "block6": 0.52,
+        "block7": 0.41,
+        "fc": 18.68,
+        "bn": 100.0
+      }
+    },
+    {
+      "K": 18432,
+      "eligible": [
+        "block0",
+        "block1",
+        "block2",
+        "block3",
+        "block4",
+        "block5",
+        "block6",
+        "block7",
+        "fc"
+      ],
+      "too_small": [
+        "stem",
+        "bn"
+      ],
+      "fraction_of_unit_percent": {
+        "block0": 100.0,
+        "block1": 100.0,
+        "block2": 32.14,
+        "block3": 25.0,
+        "block4": 8.04,
+        "block5": 6.25,
+        "block6": 2.01,
+        "block7": 1.56,
+        "fc": 71.72
+      }
+    }
+  ]
+}
