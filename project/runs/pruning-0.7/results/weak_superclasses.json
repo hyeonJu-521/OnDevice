@@ -1,0 +1,332 @@
+{
+  "judged_on": "val",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "bootstrap_reps": 1000,
+  "models": {
+    "prune_ft": {
+      "overall_drop_mean": 5.58,
+      "overall_drop_std": 0.4,
+      "per_seed": {
+        "s1": {
+          "overall_drop": 5.88,
+          "disagreement": 16.76,
+          "detection_limit": 5.18,
+          "weak": [
+            {
+              "superclass": 12,
+              "name": "medium_mammals",
+              "excess_loss": 6.52,
+              "ci": [
+                1.86,
+                10.96
+              ]
+            },
+            {
+              "superclass": 16,
+              "name": "small_mammals",
+              "excess_loss": 5.72,
+              "ci": [
+                0.1,
+                11.62
+              ]
+            }
+          ],
+          "top3_excess": [
+            "medium_mammals",
+            "small_mammals",
+            "aquatic_mammals"
+          ]
+        },
+        "s2": {
+          "overall_drop": 5.12,
+          "disagreement": 16.56,
+          "detection_limit": 5.15,
+          "weak": [
+            {
+              "superclass": 2,
+              "name": "flowers",
+              "excess_loss": 5.68,
+              "ci": [
+                0.6,
+                10.66
+              ]
+            }
+          ],
+          "top3_excess": [
+            "flowers",
+            "reptiles",
+            "aquatic_mammals"
+          ]
+        },
+        "s3": {
+          "overall_drop": 5.74,
+          "disagreement": 17.54,
+          "detection_limit": 5.3,
+          "weak": [
+            {
+              "superclass": 15,
+              "name": "reptiles",
+              "excess_loss": 5.86,
+              "ci": [
+                0.68,
+                11.1
+              ]
+            }
+          ],
+          "top3_excess": [
+            "reptiles",
+            "large_carnivores",
+            "aquatic_mammals"
+          ]
+        }
+      },
+      "weak_in_2plus_seeds": [],
+      "seed_pairs": [
+        {
+          "seeds": [
+            1,
+            2
+          ],
+          "weak_overlap": [],
+          "chance_overlap": 0.1,
+          "excess_spearman": 0.205
+        },
+        {
+          "seeds": [
+            1,
+            3
+          ],
+          "weak_overlap": [],
+          "chance_overlap": 0.1,
+          "excess_spearman": 0.337
+        },
+        {
+          "seeds": [
+            2,
+            3
+          ],
+          "weak_overlap": [],
+          "chance_overlap": 0.05,
+          "excess_spearman": 0.869
+        }
+      ],
+      "seed_mean": {
+        "weak": [
+          "large_carnivores",
+          "reptiles",
+          "medium_mammals"
+        ],
+        "top5": [
+          {
+            "name": "reptiles",
+            "excess_loss": 4.02,
+            "ci": [
+              0.08,
+              7.88
+            ]
+          },
+          {
+            "name": "large_carnivores",
+            "excess_loss": 3.75,
+            "ci": [
+              0.28,
+              7.46
+            ]
+          },
+          {
+            "name": "aquatic_mammals",
+            "excess_loss": 3.62,
+            "ci": [
+              -0.45,
+              7.46
+            ]
+          },
+          {
+            "name": "medium_mammals",
+            "excess_loss": 2.82,
+            "ci": [
+              0.06,
+              5.81
+            ]
+          },
+          {
+            "name": "flowers",
+            "excess_loss": 2.69,
+            "ci": [
+              -0.29,
+              5.69
+            ]
+          }
+        ]
+      }
+    },
+    "prune_kd": {
+      "overall_drop_mean": 4.18,
+      "overall_drop_std": 0.59,
+      "per_seed": {
+        "s1": {
+          "overall_drop": 4.84,
+          "disagreement": 15.28,
+          "detection_limit": 4.94,
+          "weak": [
+            {
+              "superclass": 8,
+              "name": "large_carnivores",
+              "excess_loss": 5.96,
+              "ci": [
+                1.62,
+                10.58
+              ]
+            },
+            {
+              "superclass": 16,
+              "name": "small_mammals",
+              "excess_loss": 5.96,
+              "ci": [
+                1.14,
+                11.24
+              ]
+            }
+          ],
+          "top3_excess": [
+            "small_mammals",
+            "large_carnivores",
+            "reptiles"
+          ]
+        },
+        "s2": {
+          "overall_drop": 3.7,
+          "disagreement": 13.9,
+          "detection_limit": 4.72,
+          "weak": [
+            {
+              "superclass": 0,
+              "name": "aquatic_mammals",
+              "excess_loss": 5.5,
+              "ci": [
+                0.9,
+                10.68
+              ]
+            }
+          ],
+          "top3_excess": [
+            "aquatic_mammals",
+            "reptiles",
+            "vehicles_1"
+          ]
+        },
+        "s3": {
+          "overall_drop": 4.0,
+          "disagreement": 15.16,
+          "detection_limit": 4.93,
+          "weak": [
+            {
+              "superclass": 15,
+              "name": "reptiles",
+              "excess_loss": 5.2,
+              "ci": [
+                0.76,
+                9.86
+              ]
+            },
+            {
+              "superclass": 14,
+              "name": "people",
+              "excess_loss": 5.2,
+              "ci": [
+                0.12,
+                10.6
+              ]
+            }
+          ],
+          "top3_excess": [
+            "reptiles",
+            "people",
+            "aquatic_mammals"
+          ]
+        }
+      },
+      "weak_in_2plus_seeds": [],
+      "seed_pairs": [
+        {
+          "seeds": [
+            1,
+            2
+          ],
+          "weak_overlap": [],
+          "chance_overlap": 0.1,
+          "excess_spearman": 0.052
+        },
+        {
+          "seeds": [
+            1,
+            3
+          ],
+          "weak_overlap": [],
+          "chance_overlap": 0.2,
+          "excess_spearman": 0.161
+        },
+        {
+          "seeds": [
+            2,
+            3
+          ],
+          "weak_overlap": [],
+          "chance_overlap": 0.1,
+          "excess_spearman": 0.64
+        }
+      ],
+      "seed_mean": {
+        "weak": [
+          "reptiles"
+        ],
+        "top5": [
+          {
+            "name": "reptiles",
+            "excess_loss": 3.82,
+            "ci": [
+              0.54,
+              7.01
+            ]
+          },
+          {
+            "name": "aquatic_mammals",
+            "excess_loss": 3.55,
+            "ci": [
+              -0.21,
+              7.17
+            ]
+          },
+          {
+            "name": "small_mammals",
+            "excess_loss": 3.15,
+            "ci": [
+              -0.09,
+              6.62
+            ]
+          },
+          {
+            "name": "large_carnivores",
+            "excess_loss": 2.62,
+            "ci": [
+              -0.39,
+              5.83
+            ]
+          },
+          {
+            "name": "vehicles_1",
+            "excess_loss": 1.02,
+            "ci": [
+              -1.45,
+              3.72
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "metric": "correct-class softmax probability (%p)",
+  "judged_on": "val",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "bootstrap_reps": 1000,
+  "models": {
+    "prune_ft": {
+      "overall_drop": {
+        "s1": 2.45,
+        "s2": 1.92,
+        "s3": 2.26
+      },
+      "mean_ci_width": {
+        "s1": {
+          "prob": 6.19,
+          "ox": 8.94
+        },
+        "s2": {
+          "prob": 5.98,
+          "ox": 8.95
+        },
+        "s3": {
+          "prob": 5.91,
+          "ox": 8.93
+        }
+      },
+      "per_seed_weak": {
+        "s1": [],
+        "s2": [],
+        "s3": []
+      },
+      "weak_in_2plus_seeds": [],
+      "excess_spearman": {
+        "s1-s2": 0.223,
+        "s1-s3": 0.368,
+        "s2-s3": 0.241
+      },
+      "seed_mean": {
+        "weak": [],
+        "top5": [
+          {
+            "name": "aquatic_mammals",
+            "excess_loss": 2.12,
+            "ci": [
+              -0.24,
+              4.35
+            ]
+          },
+          {
+            "name": "large_carnivores",
+            "excess_loss": 1.91,
+            "ci": [
+              -0.02,
+              3.81
+            ]
+          },
+          {
+            "name": "flowers",
+            "excess_loss": 1.43,
+            "ci": [
+              -0.41,
+              3.22
+            ]
+          },
+          {
+            "name": "fruit_and_vegetables",
+            "excess_loss": 0.88,
+            "ci": [
+              -0.84,
+              2.57
+            ]
+          },
+          {
+            "name": "non-insect_invertebrates",
+            "excess_loss": 0.56,
+            "ci": [
+              -1.15,
+              2.26
+            ]
+          }
+        ]
+      }
+    },
+    "prune_kd": {
+      "overall_drop": {
+        "s1": -0.76,
+        "s2": -0.73,
+        "s3": -0.81
+      },
+      "mean_ci_width": {
+        "s1": {
+          "prob": 5.27,
+          "ox": 8.11
+        },
+        "s2": {
+          "prob": 5.26,
+          "ox": 8.08
+        },
+        "s3": {
+          "prob": 5.32,
+          "ox": 8.09
+        }
+      },
+      "per_seed_weak": {
+        "s1": [
+          {
+            "name": "large_carnivores",
+            "excess_loss": 4.28
+          },
+          {
+            "name": "small_mammals",
+            "excess_loss": 3.06
+          }
+        ],
+        "s2": [
+          {
+            "name": "aquatic_mammals",
+            "excess_loss": 4.36
+          }
+        ],
+        "s3": [
+          {
+            "name": "large_carnivores",
+            "excess_loss": 3.15
+          }
+        ]
+      },
+      "weak_in_2plus_seeds": [
+        "large_carnivores"
+      ],
+      "excess_spearman": {
+        "s1-s2": -0.177,
+        "s1-s3": 0.286,
+        "s2-s3": -0.047
+      },
+      "seed_mean": {
+        "weak": [
+          "large_carnivores"
+        ],
+        "top5": [
+          {
+            "name": "large_carnivores",
+            "excess_loss": 3.02,
+            "ci": [
+              1.25,
+              4.95
+            ]
+          },
+          {
+            "name": "aquatic_mammals",
+            "excess_loss": 1.86,
+            "ci": [
+              -0.09,
+              3.86
+            ]
+          },
+          {
+            "name": "small_mammals",
+            "excess_loss": 1.2,
+            "ci": [
+              -0.58,
+              3.02
+            ]
+          },
+          {
+            "name": "insects",
+            "excess_loss": 0.77,
+            "ci": [
+              -0.67,
+              2.19
+            ]
+          },
+          {
+            "name": "fruit_and_vegetables",
+            "excess_loss": 0.68,
+            "ci": [
+              -0.99,
+              2.35
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
