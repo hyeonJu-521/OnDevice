@@ -439,7 +439,42 @@ def _target_mask(run):
     """저장된 정답 벡터는 전체 검증 이미지 순서. 목표 범주 이미지만 고르기 위해 검증 상위범주 라벨을 읽는다."""
     root = Path(run['_root'])
     coarse = np.load(root / 'splits/val_coarse_labels.npy')
-    return np.isin(coarse, run['spec']['targets'])
+    return np.tile(np.isin(coarse, run['spec']['targets']), run.get('n_seeds', 1))   # 합친 결과는 시드 수만큼 이어 붙임
+
+
+# ----------------------------------------------------------------------------- 시드 합치기 (시드 평균 판정)
+MERGE_NUM = ('overall', 'target', 'other', 'recovery', 'other_change', 'overall_change')
+
+
+def merge_seeds(root, models, out_name):
+    """같은 조건(단위·K·학습률·목표·에폭)의 시드별 결과를 하나로 합쳐 analyze()가 시드 평균으로 판정하게 한다.
+    곡선 값은 시드 평균, 정답 벡터는 이미지 방향으로 이어 붙인다 → 검출 한계가 n = 시드 수 × 목표 이미지로 계산되어
+    시드 평균 회복량의 노이즈와 맞는다 (B·C 권고: 약점 3~4%p ≈ 시드 하나의 검출 한계라 회복 판정은 시드 평균)."""
+    base = Path(root) / OUT_DIR
+    out = base / out_name
+    out.mkdir(parents=True, exist_ok=True)
+    stems = set.intersection(*[{p.stem for p in (base / m).glob('*.json')} for m in models])
+    n = 0
+    for st in sorted(stems):
+        rs = [json.loads((base / m / f'{st}.json').read_text(encoding='utf-8')) for m in models]
+        if 'spec' not in rs[0]:
+            continue
+        rec = dict(rs[0], spec=dict(rs[0]['spec'], model=out_name), n_seeds=len(models), sources=list(models))
+        if any(r.get('status') != 'ok' for r in rs):
+            rec['status'] = 'diverged'
+        else:
+            T = min(len(r['curve']) for r in rs)
+            rec['curve'] = [dict(rs[0]['curve'][i], dl_vs_prev=None, per_superclass=None,
+                                 **{k: float(np.mean([r['curve'][i][k] for r in rs])) for k in MERGE_NUM}) for i in range(T)]
+            rec['sec_per_epoch'] = float(np.mean([r['sec_per_epoch'] for r in rs]))
+            rec['peak_mem_mb'] = max((r.get('peak_mem_mb') or 0) for r in rs)
+            zs = [np.load(base / m / f'{st}.npz') for m in models]
+            np.savez_compressed(out / f'{st}.npz', corrects=np.concatenate([z['corrects'][:T] for z in zs], axis=1),
+                                epochs=zs[0]['epochs'][:T])
+        (out / f'{st}.json').write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding='utf-8')
+        n += 1
+    print(f'합침: {n}개 조건 × {len(models)}시드 → {out}')
+    return out
 
 
 def _finish(root, model_name, lines, write, rec):
@@ -472,7 +507,8 @@ def schedule(root, model_name, seeds=5, n_units=None, epochs=None, k=None, gpu_h
         raise ValueError('시간을 잴 성공한 실행이 없습니다. run()을 먼저 실행하세요.')
     sec_ep = float(np.median([r['sec_per_epoch'] for r in runs]))
     if n_units is None:
-        model = load_model(root / 'checkpoints' / f'{model_name}.pt', torch.device('cpu'))
+        src = runs[0].get('sources', [model_name])[0]                       # 합친 결과면 첫 시드 체크포인트로 단위 크기 계산
+        model = load_model(root / 'checkpoints' / f'{src}.pt', torch.device('cpu'))
         n_units = sum(u['params'] >= k for u in build_units(model.width)[0])
     pre = n_units * seeds
     post = 2 * seeds
@@ -598,12 +634,18 @@ def main():
     c.add_argument('--epochs', type=float, default=None)
     c.add_argument('--k', type=int, default=None)
     c.add_argument('--gpu-hours-per-week', type=float, default=None)
+    m = sub.add_parser('merge', help='시드별 결과를 합쳐 시드 평균으로 판정할 폴더를 만든다')
+    m.add_argument('--root', default='.')
+    m.add_argument('--models', nargs='+', required=True)
+    m.add_argument('--out', required=True)
     sub.add_parser('selftest')
     x = ap.parse_args()
     if x.cmd == 'run':
         run(x.root, x.model, x.targets, x.data_dir, x.units, x.ks, x.lrs, x.max_epochs, x.loss, x.weight, x.device, x.overwrite)
     elif x.cmd == 'analyze':
         analyze(x.root, x.model, lr=x.lr, targets=x.targets)
+    elif x.cmd == 'merge':
+        merge_seeds(x.root, x.models, x.out)
     elif x.cmd == 'schedule':
         schedule(x.root, x.model, x.seeds, epochs=x.epochs, k=x.k, gpu_hours_per_week=x.gpu_hours_per_week)
     else:
