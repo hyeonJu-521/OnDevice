@@ -31,6 +31,8 @@ SHORT_LR = 0.01          # [임의] 수렴한 모델을 조금만 움직이는 �
 WEAK_WEIGHT = 4.0        # [임의] 가중 FT에서 상위범주 g 이미지의 손실 가중치 (예전 계획의 2~5배 범위)
 DATA_SEED = 0            # [임의] 배치 순서 난수. 모든 범주 실행이 같은 순서를 써서 가중치 차이만 남게 한다(짝지은 비교)
 NOISE_SEED = 1           # [임의] 노이즈 기준용 일반 FT의 배치 순서
+N_NULL = 200             # [임의] O1 비교용 무작위 상위범주 묶음 수 (약한 범주와 같은 개수로 뽑음)
+NULL_SEED = 0            # [임의] 무작위 묶음 난수 시드
 
 
 # ----------------------------------------------------------------------------- 공통: 단위·K 에너지
@@ -174,13 +176,30 @@ def topk_grad(root, model_name, data_dir=None, device=None, ks=None, weak=None, 
         stab = [_rho(per[(0,)][g][key], per[(1,)][g][key]) for g in allg]
         out[str(key)] = _report(title, units, [p[key] for p in per[(0, 1)]], ref['all'][key], stab)
     if weak:
+        weak = [int(g) for g in weak]
+        rest = [g for g in allg if g not in weak]
         W = {hv: _measure(grad_of(weak, hv), units, uparams, sizes, ks) for hv in ((0, 1), (0,), (1,))}
-        out['O1'] = {'weak': list(map(int, weak))}
-        print(f'===== O1: 약한 상위범주 {list(weak)} 묶음 기준 대 전체 기준 (문서 기준 0.8 미만이면 자명하지 않음) =====')
+        Rm = _measure(grad_of(rest), units, uparams, sizes, ks)
+        rng = np.random.default_rng(NULL_SEED)                     # 무작위 묶음(같은 개수) 대 나머지 → 비교 분포
+        null = {str(k): [] for k in ['full'] + list(ks)}
+        for _ in range(N_NULL):
+            b = sorted(rng.choice(N_COARSE, len(weak), replace=False).tolist())
+            mb = _measure(grad_of(b), units, uparams, sizes, ks)
+            mc = _measure(grad_of([g for g in allg if g not in b]), units, uparams, sizes, ks)
+            for k in ['full'] + list(ks):
+                null[str(k)].append(_rho(mb[k], mc[k]))
+        out['O1'] = {'weak': weak}
+        print(f'===== O1: 약한 상위범주 {weak} 묶음 (문서 기준: 0.8 미만이면 자명하지 않음) =====')
+        print(f'  [보완] 약한 묶음 대 나머지 {len(rest)}개 묶음, 무작위 {len(weak)}개 묶음 {N_NULL}회와 비교 (백분위가 낮을수록 약한 범주가 특히 다름)')
         for key in ['full'] + list(ks):
-            r = _rho(W[(0, 1)][key], ref['all'][key]); st = _rho(W[(0,)][key], W[(1,)][key])
-            out['O1'][str(key)] = {'rho_weak_vs_all': r, 'stability_weak': st}
-            print(f"  {'단위 전체' if key == 'full' else f'K={key:,}'}: 순위 상관 {r:.3f} {'< 0.8' if r < 0.8 else '≥ 0.8'} | 안정성 {st:.3f}")
+            r1 = _rho(W[(0, 1)][key], ref['all'][key]); st = _rho(W[(0,)][key], W[(1,)][key])
+            r2 = _rho(W[(0, 1)][key], Rm[key])
+            nl = np.array(null[str(key)]); pct = float(np.mean(nl <= r2))
+            out['O1'][str(key)] = {'rho_weak_vs_all': r1, 'stability_weak': st, 'rho_weak_vs_rest': r2,
+                                   'null_median': float(np.median(nl)), 'null_percentile': pct}
+            lab = '단위 전체' if key == 'full' else f'K={key:,}'
+            print(f"  {lab}: 대 전체 {r1:.3f} | 안정성 {st:.3f} | 대 나머지 {r2:.3f} "
+                  f"(무작위 묶음 중앙 {np.median(nl):.3f}, 백분위 {100 * pct:.0f}%)")
     path = root / 'indicators' / f'topk_grad_{model_name}{"" if bn_mode == "train" else "_evalbn"}.json'   # [임의]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
