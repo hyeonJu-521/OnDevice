@@ -9,6 +9,7 @@
   - 로짓으로 계산한 테스트 정확도가 A의 `evaluation.log`와 모두 일치
 - 분석 코드(`src/paired.py`)와 판정 기준은 이전 분석과 동일. 입력 로짓만 바뀜
 - 이전 결과: [B_상위범주분석_결과공유.md](B_상위범주분석_결과공유.md) (`project/results/`, 그대로 유지)
+- 5시드 갱신 결과: [B_상위범주분석_결과공유_pruning0.7_5seeds.md](B_상위범주분석_결과공유_pruning0.7_5seeds.md)
 
 ## 결론
 
