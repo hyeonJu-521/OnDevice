@@ -1,0 +1,14 @@
+{
+ "lr": 0.001,
+ "epochs": 10,
+ "k": 2850,
+ "targets": [
+  15,
+  8,
+  12
+ ],
+ "max_epochs": 20,
+ "loss": "weighted",
+ "select": "grad",
+ "skipped_other_runs": 12
+}

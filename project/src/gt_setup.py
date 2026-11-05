@@ -17,10 +17,13 @@
 설계 [문서] = 가이드 문서 그대로, [C] = C의 indicators_k 짧은 FT와 같게 맞춘 값, [임의] = D가 정한 값
 - 학습 조건 [C]: SGD(momentum·weight decay는 configs/reference.json), 배치 128, A와 같은 증강, BN은 학습 모드 + running 통계 고정,
   상위범주 가중 손실 (ce·w).sum()/w.sum(). 학습률은 상수 [C] — 그래서 한 번 학습하면서 중간 시점마다 평가해 에폭 후보를 한꺼번에 본다.
-- 마스킹 [C]: update_mask.make_masks(무작위 채널, MASK_SEED) + UpdateMask(마스크 밖 복원, BN 통계 고정). 매 실행 후 마스크 밖이
-  정말 그대로인지 직접 확인한다.
+- 마스킹 [C]: update_mask.make_masks + UpdateMask(마스크 밖 복원, BN 통계 고정). 매 실행 후 마스크 밖이 정말 그대로인지 직접 확인한다.
+- 채널 선택 (select): 'grad'(기본) = 학습 전 목표 손실 그래디언트의 채널 에너지(제곱합)가 큰 순서로 K개 [C].
+  그래디언트는 C의 지표(indicators_k.topk_grad, BN 학습 모드)와 같은 계산: 검증셋 목표 범주(가중 학습) 또는 전체 범주(일반 학습)
+  평균 손실. 그래서 지표가 잰 K개와 정답 실험이 학습하는 K개가 같다(실행마다 에너지 일치를 확인).
+  'random' = 시드 고정 무작위 채널 (1차 설정 측정 때 방식, 결과 파일 이름에 표시 없음).
 - 평가 [문서]: 검증셋만. 목표 상위범주 평균 정확도, 나머지 범주, 전체. 검출 한계는 B와 같은 꼴 2·√(불일치율÷n)·100 %p를
-  "비교하는 두 시점의 목표 범주 이미지"로 계산한다.
+  "비교하는 두 시점의 목표 범주 이미지"로 계산한다. 시드를 합친 결과는 사진별 시드 평균 변화를 쓰고 n = 실제 사진 수(시드 수를 곱하지 않음).
 - 결과: results/gt_setup/{모델}/  (실행마다 json + npz, 요약 summary.md). 같은 설정은 다시 돌리지 않는다(Colab 끊김 대비).
 ※ 목표 범주를 검증셋으로 골랐다면 검증셋 회복량에는 '평균으로의 회귀'가 섞인다. 설정 선택용으로만 쓰고, 최종 회복량은 테스트셋에서 잰다.
 """
@@ -58,12 +61,14 @@ class Spec:
     loss: str = 'weighted'     # 'weighted' = 목표 범주 가중 [C] / 'plain' = 가중 없음 (대조용)
     weight: float = WEAK_WEIGHT
     max_epochs: float = 20
+    select: str = 'grad'       # 'grad' = 그래디언트 에너지 큰 채널 [C] / 'random' = 무작위 채널 (1차 방식)
 
     @property
     def run_id(self) -> str:
         t = '-'.join(map(str, self.targets))
         w = f'w{self.weight:g}' if self.loss == 'weighted' else 'plain'
-        return f'{self.unit}_k{self.k}_lr{self.lr:g}_{w}_t{t}_e{self.max_epochs:g}'
+        sel = '_sg' if self.select == 'grad' else ''               # 무작위(1차) 결과 파일 이름은 그대로 둔다
+        return f'{self.unit}_k{self.k}_lr{self.lr:g}_{w}_t{t}_e{self.max_epochs:g}{sel}'
 
 
 def pick_device(device=None) -> torch.device:
@@ -125,10 +130,14 @@ def evaluate(model, xv, yv, coarse, targets, device, batch=1000) -> dict:
             'other': float(correct[~tmask].mean() * 100), 'per_superclass': per.round(3).tolist(), 'correct': correct}
 
 
-def detection_limit(a: np.ndarray, b: np.ndarray) -> float:
-    """두 시점의 이미지별 정답 여부(같은 이미지들)로 검출 한계 2·√(d/n)·100 %p. B(paired.py)와 같은 식."""
-    d = float((a != b).mean())
-    return 2 * math.sqrt(d / len(a)) * 100
+def detection_limit(a: np.ndarray, b: np.ndarray, n_seeds: int = 1) -> float:
+    """두 시점의 이미지별 정답 여부(같은 이미지들)로 검출 한계 %p. 시드 1개면 B(paired.py)와 같은 2·√(d/n)·100.
+    시드를 합친 결과(같은 사진이 시드 수만큼 이어 붙음)는 사진마다 시드 평균 변화 m_i를 먼저 구하고
+    2·√(평균(m_i²)/n)·100, n = 실제 사진 수. 같은 사진을 시드 수만큼 따로 세면 한계가 √시드수 배 작아지기 때문."""
+    a = np.asarray(a, dtype=float).reshape(n_seeds, -1)
+    b = np.asarray(b, dtype=float).reshape(n_seeds, -1)
+    m = (b - a).mean(axis=0)                     # 사진별 시드 평균 정답 변화 (시드 1개면 ±1/0 → 평균(m²) = 불일치율)
+    return 2 * math.sqrt(float((m ** 2).mean()) / m.size) * 100
 
 
 def eval_steps(steps_per_epoch: int, max_epochs: float) -> dict:
@@ -141,15 +150,43 @@ def eval_steps(steps_per_epoch: int, max_epochs: float) -> dict:
 
 
 # ----------------------------------------------------------------------------- 한 번 실행
-def train_one(model, spec: Spec, train, val, cfg, device, steps_per_epoch, verify=True) -> dict:
-    """spec대로 마스킹 FT를 하며 평가 시점마다 검증. 마스크 밖 불변을 끝에 직접 확인한다."""
-    from .indicators_k import _batches
+def selection_scores(model, val, targets, device) -> dict:
+    """채널 선택용 그래디언트 {이름: 텐서(CPU)}. C의 topk_grad와 같은 계산: 검증셋을 절반×상위범주 칸으로 나눠
+    BN 학습 모드(running 통계 고정)로 칸별 평균 손실 그래디언트를 구하고, 고른 범주의 칸을 이미지 수로 가중 평균한다.
+    targets=None이면 20개 범주 전체(일반 학습용 기준)."""
+    from .indicators import make_cells
+    from .indicators_k import _cell_grads_train
+    xv, yv, cv = val
+    cells = make_cells(np.asarray(cv))
+    cell_g = _cell_grads_train(model, xv, yv, cells, device)
+    cnt = np.array([len(c) for c in cells])
+    groups = [int(g) for g in targets] if targets is not None else list(range(N_COARSE))
+    cs = [h * N_COARSE + g for h in (0, 1) for g in groups]
+    w = cnt[cs] / cnt[cs].sum()
+    return {n: sum(wi * cell_g[c][n] for wi, c in zip(w, cs)) for n in cell_g[0]}
+
+
+def train_one(model, spec: Spec, train, val, cfg, device, steps_per_epoch, verify=True, scores=None) -> dict:
+    """spec대로 마스킹 FT를 하며 평가 시점마다 검증. 마스크 밖 불변을 끝에 직접 확인한다.
+    scores: select='grad'일 때 채널 선택용 그래디언트 (selection_scores)."""
+    from .indicators_k import _batches, topk_energy
+    from .units import unit_of
     from .update_mask import UpdateMask, count_updated, make_masks
 
     xt, yt, ct = train
     xv, yv, cv = val
     torch.manual_seed(DATA_SEED)
-    masks = make_masks(model, spec.unit, spec.k)
+    if spec.select == 'grad':
+        if scores is None:
+            raise ValueError("select='grad'에는 scores(선택용 그래디언트)가 필요합니다")
+        masks = make_masks(model, spec.unit, spec.k, scores=scores)
+        names = [n for n, _ in model.named_parameters() if unit_of(n) == spec.unit]
+        e_mask = sum(float(scores[n][masks[n].cpu()].pow(2).sum()) for n in names)
+        e_ref = topk_energy(scores, names, spec.k)                 # C 지표가 잰 K개의 에너지와 같아야 함
+        assert abs(e_mask - e_ref) <= 1e-5 * max(1.0, e_ref), f'선택 에너지 불일치 {e_mask} vs {e_ref}'
+    else:
+        masks = make_masks(model, spec.unit, spec.k)
+        e_mask = None
     assert count_updated(masks) == spec.k
     before = {n: p.detach().clone() for n, p in model.named_parameters()} if verify else None
     um = UpdateMask(model, masks)
@@ -198,7 +235,7 @@ def train_one(model, spec: Spec, train, val, cfg, device, steps_per_epoch, verif
     peak = torch.cuda.max_memory_allocated(device) / 2**20 if device.type == 'cuda' else None
     if verify:
         _verify_masked(model, before, masks)
-    return {'curve': curve, 'corrects': np.stack(corrects), 'sec_per_step': train_time / max(step, 1),
+    return {'curve': curve, 'corrects': np.stack(corrects), 'selected_energy': e_mask, 'sec_per_step': train_time / max(step, 1),
             'sec_per_epoch': train_time / max(step, 1) * steps_per_epoch, 'peak_mem_mb': peak, 'steps': step}
 
 
@@ -230,8 +267,9 @@ def _verify_masked(model, before, masks):
 
 # ----------------------------------------------------------------------------- 측정(그리드)
 def run(root, model_name, targets, data_dir=None, units=('block0', 'block7', 'fc'), ks=(18432,), lrs=(0.01, 0.001),
-        max_epochs=20, loss='weighted', weight=WEAK_WEIGHT, device=None, overwrite=False):
-    """단위 × K × 학습률 조합마다 한 번씩 학습. 이미 있는 결과는 건너뛴다(overwrite=True면 다시)."""
+        max_epochs=20, loss='weighted', weight=WEAK_WEIGHT, device=None, overwrite=False, select='grad'):
+    """단위 × K × 학습률 조합마다 한 번씩 학습. 이미 있는 결과는 건너뛴다(overwrite=True면 다시).
+    select='grad'(기본): 채널을 그래디언트 에너지 순으로 고른다 [C]. 'random': 1차 방식(무작위)."""
     from .units import build_units
 
     if not targets:
@@ -252,8 +290,20 @@ def run(root, model_name, targets, data_dir=None, units=('block0', 'block7', 'fc
     steps_per_epoch = math.ceil(len(data['train'][1]) / BATCH)
     print(f'[{model_name}] 장치 {device} | 학습 {len(data["train"][1]):,}장 = {steps_per_epoch}스텝/에폭 | '
           f'목표 범주 {list(targets)} | 결과 {out}')
-    specs = [Spec(model_name, u, k, lr, tuple(int(t) for t in targets), loss, weight, max_epochs)
+    if select not in ('grad', 'random'):
+        raise ValueError("select는 'grad' 또는 'random'")
+    specs = [Spec(model_name, u, k, lr, tuple(int(t) for t in targets), loss, weight, max_epochs, select)
              for k in ks for u in units for lr in lrs]
+    scores = None
+    todo = [s for s in specs if sizes[s.unit] >= s.k and (overwrite or not (out / f'{s.run_id}.json').exists())]
+    if select == 'grad' and todo:
+        probe = load_model(ckpt, device)
+        basis = list(targets) if loss == 'weighted' else None
+        t0 = time.perf_counter()
+        scores = selection_scores(probe, data['val'], basis, device)
+        del probe
+        print(f'채널 선택: 그래디언트 에너지 순 (기준 손실: {"목표 범주 " + str(basis) if basis else "전체 범주"}, '
+              f'{time.perf_counter() - t0:.0f}초)')
     for i, spec in enumerate(specs, 1):
         js = out / f'{spec.run_id}.json'
         tag = f'({i}/{len(specs)}) {spec.unit} K={spec.k:,} lr={spec.lr:g}'
@@ -267,7 +317,7 @@ def run(root, model_name, targets, data_dir=None, units=('block0', 'block7', 'fc
         rec = {'spec': asdict(spec), 'unit_size': sizes[spec.unit], 'device': str(device),
                'steps_per_epoch': steps_per_epoch, 'n_target_images': int(_tm(data['val'][2], spec).sum())}
         try:
-            r = train_one(model, spec, data['train'], data['val'], cfg, device, steps_per_epoch)
+            r = train_one(model, spec, data['train'], data['val'], cfg, device, steps_per_epoch, scores=scores)
             rec.update(status='ok', **{k: v for k, v in r.items() if k != 'corrects'})
             np.savez_compressed(out / f'{spec.run_id}.npz', corrects=r['corrects'],
                                 epochs=np.array([c['epoch'] for c in r['curve']]))
@@ -301,7 +351,7 @@ def _load_runs(root, model_name):
     return runs
 
 
-def _select(runs, targets=None, max_epochs=None, loss=None):
+def _select(runs, targets=None, max_epochs=None, loss=None, select=None):
     """한 번에 한 조건(목표 범주·최대 에폭·손실·가중치)의 실행만 분석한다. 섞여 있으면 서로 다른 설정이 같이 계산되므로.
     지정하지 않은 항목은: 목표 범주는 한 종류여야 하고(여러 개면 오류로 알려 줌), 최대 에폭은 가장 큰 값, 손실은 weighted."""
     def key(r):
@@ -320,10 +370,15 @@ def _select(runs, targets=None, max_epochs=None, loss=None):
     weights = sorted({r['spec']['weight'] for r in rs})
     if loss == 'weighted' and len(weights) > 1:
         raise ValueError(f'가중치가 여러 개 섞여 있음 {weights} → 결과 폴더를 나누거나 한 값만 남기세요.')
+    sel_of = lambda r: r['spec'].get('select', 'random')
+    select = select or ('grad' if any(sel_of(r) == 'grad' for r in rs) else 'random')   # 섞여 있으면 grad 우선
+    rs = [r for r in rs if sel_of(r) == select]
+    if not rs:
+        raise ValueError(f"채널 선택 '{select}'의 결과가 없음")
     me = max_epochs or max(r['spec']['max_epochs'] for r in rs)
     rs = [r for r in rs if r['spec']['max_epochs'] == me]
     skipped = len(runs) - len(rs)
-    return rs, {'targets': list(targets), 'max_epochs': me, 'loss': loss, 'skipped_other_runs': skipped}
+    return rs, {'targets': list(targets), 'max_epochs': me, 'loss': loss, 'select': select, 'skipped_other_runs': skipped}
 
 
 def _at(run, epoch):
@@ -332,16 +387,18 @@ def _at(run, epoch):
     return run['curve'][i], i
 
 
-def analyze(root, model_name, write=True, lr=None, targets=None, max_epochs=None):
+def analyze(root, model_name, write=True, lr=None, targets=None, max_epochs=None, select=None):
     """학습률 → 에폭 → K 순서로 기준을 적용해 추천값을 낸다. summary.md 저장.
     lr: 팀이 학습률을 따로 정했으면 지정 → 1단계 판정은 표로만 보여 주고 2·3단계를 그 학습률로 진행.
     targets·max_epochs: 결과 폴더에 여러 조건이 있을 때 분석할 조건 (기본: 목표 범주는 한 종류, 최대 에폭은 가장 큰 값)."""
-    runs, cond = _select(_load_runs(root, model_name), targets, max_epochs)
+    runs, cond = _select(_load_runs(root, model_name), targets, max_epochs, select=select)
     ok = [r for r in runs if r['status'] == 'ok']
     lines = [f'# 정답 실험 설정 측정 결과 ({model_name})', '',
              f'목표 상위범주 {cond["targets"]}, 최대 {cond["max_epochs"]:g}에폭, 손실 {cond["loss"]}'
              f'{" (가중치 " + format(runs[0]["spec"]["weight"], "g") + "배)" if cond["loss"] == "weighted" else ""}, 검증셋 기준. '
-             '회복량 = 목표 범주 평균 정확도 변화(%p). 검출 한계 = 2·√(불일치율÷n)·100.'
+             f'채널 선택 {"그래디언트 에너지 순" if cond["select"] == "grad" else "무작위"}. '
+             '회복량 = 목표 범주 평균 정확도 변화(%p). 검출 한계 = 2·√(사진별 시드 평균 변화² 평균÷n)·100, '
+             'n = 목표 범주 사진 수 (시드 1개면 2·√(불일치율÷n)·100).'
              + (f' (다른 조건의 실행 {cond["skipped_other_runs"]}개는 제외)' if cond['skipped_other_runs'] else ''), '']
 
     # 1) 학습률: 1에폭 후 전체 하락 ≤ 1%p (모든 단위), 그중 최종 전체 검증 정확도 최고 [문서]
@@ -387,7 +444,7 @@ def analyze(root, model_name, write=True, lr=None, targets=None, max_epochs=None
             if plateau is None and j + 1 < len(cands):
                 row2, i2 = _at(r, cands[j + 1])
                 tmask = _target_mask(r)
-                dl = detection_limit(r['corrects'][i][tmask], r['corrects'][i2][tmask])
+                dl = detection_limit(r['corrects'][i][tmask], r['corrects'][i2][tmask], r.get('n_seeds', 1))
                 if row2['target'] - row['target'] < max(dl, 1e-9):
                     plateau = e
         if plateau is None:
@@ -413,7 +470,7 @@ def analyze(root, model_name, write=True, lr=None, targets=None, max_epochs=None
             row, i = _at(r, best_ep)
             tmask = _target_mask(r)
             recs[r['spec']['unit']] = row['recovery']
-            dls.append(detection_limit(r['corrects'][0][tmask], r['corrects'][i][tmask]))
+            dls.append(detection_limit(r['corrects'][0][tmask], r['corrects'][i][tmask], r.get('n_seeds', 1)))
         dl = float(np.mean(dls))
         spread = max(recs.values()) - min(recs.values())
         a = max(recs.values()) > 0 and max(recs.values()) >= dl          # 회복이 0이면 한계가 0이어도 통과시키지 않음
@@ -448,8 +505,8 @@ MERGE_NUM = ('overall', 'target', 'other', 'recovery', 'other_change', 'overall_
 
 def merge_seeds(root, models, out_name):
     """같은 조건(단위·K·학습률·목표·에폭)의 시드별 결과를 하나로 합쳐 analyze()가 시드 평균으로 판정하게 한다.
-    곡선 값은 시드 평균, 정답 벡터는 이미지 방향으로 이어 붙인다 → 검출 한계가 n = 시드 수 × 목표 이미지로 계산되어
-    시드 평균 회복량의 노이즈와 맞는다 (B·C 권고: 약점 3~4%p ≈ 시드 하나의 검출 한계라 회복 판정은 시드 평균)."""
+    곡선 값은 시드 평균, 정답 벡터는 시드 순서로 이어 붙인다 → detection_limit가 n_seeds로 다시 나눠
+    사진별 시드 평균 변화와 실제 사진 수 n으로 검출 한계를 계산한다 (같은 사진을 시드 수만큼 세지 않음) (B·C 권고: 약점 3~4%p ≈ 시드 하나의 검출 한계라 회복 판정은 시드 평균)."""
     base = Path(root) / OUT_DIR
     out = base / out_name
     out.mkdir(parents=True, exist_ok=True)
@@ -501,7 +558,7 @@ def schedule(root, model_name, seeds=5, n_units=None, epochs=None, k=None, gpu_h
     k = k or rec.get('k')
     if not (epochs and k):
         raise ValueError('epochs와 k가 필요합니다 (analyze()의 추천값이 없으면 직접 지정).')
-    runs, _ = _select(_load_runs(root, model_name), rec.get('targets'), rec.get('max_epochs'))
+    runs, _ = _select(_load_runs(root, model_name), rec.get('targets'), rec.get('max_epochs'), select=rec.get('select'))
     runs = [r for r in runs if r['status'] == 'ok' and (not rec or r['spec']['lr'] == rec.get('lr'))]
     if not runs:
         raise ValueError('시간을 잴 성공한 실행이 없습니다. run()을 먼저 실행하세요.')
@@ -588,6 +645,9 @@ def selftest(width=8):
         rs = [json.loads(p.read_text()) for p in out.glob('*.json')]
         assert all(r['status'] == 'ok' for r in rs)
         assert all(r['curve'][0]['recovery'] == 0 and r['curve'][-1]['epoch'] == 20 for r in rs)
+        assert all(r['spec']['select'] == 'grad' and r['selected_energy'] > 0 for r in rs), '그래디언트 선택이 안 됨'
+        run(tmp, 'test_s1', **{**kw, 'units': ['fc'], 'lrs': [0.005], 'select': 'random'})   # 1차 방식(무작위)과 공존
+        n_files += 1
         assert any(abs(r['curve'][-1]['overall_change']) > 0 for r in rs), '학습해도 정확도가 전혀 안 변함 (테스트 데이터 문제)'
         steps = {r['steps'] for r in rs}
         assert steps == {20 * rs[0]['steps_per_epoch']}, steps
@@ -622,11 +682,13 @@ def main():
     a.add_argument('--weight', type=float, default=WEAK_WEIGHT)
     a.add_argument('--device', default=None)
     a.add_argument('--overwrite', action='store_true')
+    a.add_argument('--select', choices=['grad', 'random'], default='grad', help='채널 선택: 그래디언트 에너지 순(기본) 또는 무작위(1차 방식)')
     b = sub.add_parser('analyze')
     b.add_argument('--root', default='.')
     b.add_argument('--model', required=True)
     b.add_argument('--lr', type=float, default=None, help='학습률을 직접 지정해 에폭·K 단계 진행')
     b.add_argument('--targets', type=int, nargs='+', default=None, help='결과 폴더에 목표 범주 조합이 여러 개일 때 지정')
+    b.add_argument('--select', choices=['grad', 'random'], default=None, help='채널 선택 방식이 섞여 있을 때 지정 (기본: grad 우선)')
     c = sub.add_parser('schedule')
     c.add_argument('--root', default='.')
     c.add_argument('--model', required=True)
@@ -641,9 +703,9 @@ def main():
     sub.add_parser('selftest')
     x = ap.parse_args()
     if x.cmd == 'run':
-        run(x.root, x.model, x.targets, x.data_dir, x.units, x.ks, x.lrs, x.max_epochs, x.loss, x.weight, x.device, x.overwrite)
+        run(x.root, x.model, x.targets, x.data_dir, x.units, x.ks, x.lrs, x.max_epochs, x.loss, x.weight, x.device, x.overwrite, x.select)
     elif x.cmd == 'analyze':
-        analyze(x.root, x.model, lr=x.lr, targets=x.targets)
+        analyze(x.root, x.model, lr=x.lr, targets=x.targets, select=x.select)
     elif x.cmd == 'merge':
         merge_seeds(x.root, x.models, x.out)
     elif x.cmd == 'schedule':
