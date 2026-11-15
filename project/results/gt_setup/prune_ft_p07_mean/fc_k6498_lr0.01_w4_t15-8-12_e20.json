@@ -1,0 +1,160 @@
+{
+ "spec": {
+  "model": "prune_ft_p07_mean",
+  "unit": "fc",
+  "k": 6498,
+  "lr": 0.01,
+  "targets": [
+   15,
+   8,
+   12
+  ],
+  "loss": "weighted",
+  "weight": 4.0,
+  "max_epochs": 20
+ },
+ "unit_size": 15300,
+ "device": "cuda",
+ "steps_per_epoch": 352,
+ "n_target_images": 750,
+ "status": "ok",
+ "curve": [
+  {
+   "step": 0,
+   "epoch": 0.0,
+   "overall": 70.44,
+   "target": 66.71133333333333,
+   "other": 71.098,
+   "recovery": 0.0,
+   "other_change": 0.0,
+   "overall_change": 0.0,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 88,
+   "epoch": 0.25,
+   "overall": 70.23333333333333,
+   "target": 69.02233333333334,
+   "other": 70.44733333333333,
+   "recovery": 2.311,
+   "other_change": -0.6509999999999999,
+   "overall_change": -0.20666666666666667,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 176,
+   "epoch": 0.5,
+   "overall": 70.17333333333333,
+   "target": 69.55566666666667,
+   "other": 70.28233333333333,
+   "recovery": 2.844666666666667,
+   "other_change": -0.8156666666666667,
+   "overall_change": -0.26666666666666666,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 352,
+   "epoch": 1.0,
+   "overall": 70.21333333333332,
+   "target": 69.28866666666666,
+   "other": 70.37633333333333,
+   "recovery": 2.577666666666667,
+   "other_change": -0.7216666666666667,
+   "overall_change": -0.22666666666666668,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 704,
+   "epoch": 2.0,
+   "overall": 70.21999999999998,
+   "target": 69.99999999999999,
+   "other": 70.25900000000001,
+   "recovery": 3.289,
+   "other_change": -0.8393333333333334,
+   "overall_change": -0.22,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 1056,
+   "epoch": 3.0,
+   "overall": 70.21333333333332,
+   "target": 70.13333333333334,
+   "other": 70.22766666666668,
+   "recovery": 3.422,
+   "other_change": -0.8706666666666667,
+   "overall_change": -0.22666666666666668,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 1760,
+   "epoch": 5.0,
+   "overall": 70.15333333333334,
+   "target": 69.733,
+   "other": 70.22766666666666,
+   "recovery": 3.0223333333333335,
+   "other_change": -0.8706666666666667,
+   "overall_change": -0.2866666666666667,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 2464,
+   "epoch": 7.0,
+   "overall": 70.12666666666667,
+   "target": 69.55566666666667,
+   "other": 70.22766666666666,
+   "recovery": 2.844666666666667,
+   "other_change": -0.8706666666666667,
+   "overall_change": -0.31333333333333335,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 3520,
+   "epoch": 10.0,
+   "overall": 70.12666666666667,
+   "target": 69.95533333333333,
+   "other": 70.157,
+   "recovery": 3.2443333333333335,
+   "other_change": -0.941,
+   "overall_change": -0.31333333333333335,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 5280,
+   "epoch": 15.0,
+   "overall": 70.10666666666667,
+   "target": 70.04433333333333,
+   "other": 70.11766666666666,
+   "recovery": 3.3336666666666663,
+   "other_change": -0.9806666666666667,
+   "overall_change": -0.3333333333333333,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  },
+  {
+   "step": 7040,
+   "epoch": 20.0,
+   "overall": 70.2,
+   "target": 69.95533333333334,
+   "other": 70.24300000000001,
+   "recovery": 3.2443333333333335,
+   "other_change": -0.855,
+   "overall_change": -0.24,
+   "dl_vs_prev": null,
+   "per_superclass": null
+  }
+ ],
+ "sec_per_step": 0.004875671230967462,
+ "sec_per_epoch": 1.7223933123516266,
+ "peak_mem_mb": 809.89697265625,
+ "steps": 7040,
+ "n_seeds": 3
+}
