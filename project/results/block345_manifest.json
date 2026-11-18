@@ -4,62 +4,62 @@
   "parent_checkpoint_sha256": "2b6dc83a58dd0220e11fd8c65f52c697c0a28851ecd983a03123bda0af3e84b7",
   "split_path": "splits/split_v1.npz",
   "split_sha256": "981fafe745e9509b981661e3c819aabd81e5d25769645fa484976b38ef79923b",
-  "prediction_file": "../predictions/block345_s1_v1.json",
-  "prediction_commit": "3b0844b9c0f7e09d498ffb923767885126dc0a81",
+  "prediction_file": "../predictions/block345_s1_v2.json",
+  "prediction_commit": "9e87e2769e7a5598054de5c0fdafe27a021c6eab",
   "artifacts": [
     {
-      "path": "results/gt_setup/prune_ft_p07_s1/block3_k6498_lr0.001_w4_t15-8-12_e5_sg.json",
-      "sha256": "d000a3a0db80fa978eed013a29f0cad7d489383dbcea9e27180d671930eb80c2",
+      "path": "results/gt_setup/prune_ft_p07_s1/block3_k6498_lr0.001_w4_t15-8-12_e10_sg.json",
+      "sha256": "c8b57e4f7151c74f0abfc5caae05104051fdb9088bca2a90d7e3cccabddf717e",
       "in_git": true,
-      "bytes": 4127
+      "bytes": 4994
     },
     {
-      "path": "results/gt_setup/prune_ft_p07_s1/block3_k6498_lr0.001_w4_t15-8-12_e5_sg.npz",
-      "sha256": "1060f2bab45448329093f9c0466d348554c3ceeeeed376f606cb759df6c0fd5d",
+      "path": "results/gt_setup/prune_ft_p07_s1/block3_k6498_lr0.001_w4_t15-8-12_e10_sg.npz",
+      "sha256": "ea8955556e4b621ba98f69aad7d34501cb1275590920835b51c5d58d7f6c5637",
       "in_git": true,
-      "bytes": 4441
+      "bytes": 5617
     },
     {
-      "path": "checkpoints/prune_ft_p07_s1_block3_k6498_lr0.001_w4_t15-8-12_e5_sg.pt",
-      "sha256": "8e0505f8bea66991587e713867db709c6dc8271207289d8841086e76683f7bc2",
+      "path": "checkpoints/prune_ft_p07_s1_block3_k6498_lr0.001_w4_t15-8-12_e10_sg.pt",
+      "sha256": "bf507d92c6ad6bbe883f80e0f64d65f9a9e2182a5942d31950826edf65f463fe",
       "in_git": false,
-      "bytes": 4066507
+      "bytes": 4066891
     },
     {
-      "path": "results/gt_setup/prune_ft_p07_s1/block4_k6498_lr0.001_w4_t15-8-12_e5_sg.json",
-      "sha256": "9bd23ee1e7817acb6ae8f2f6832f764d0767e1976d98eec1b6fbc13ed8fe5a2d",
+      "path": "results/gt_setup/prune_ft_p07_s1/block4_k6498_lr0.001_w4_t15-8-12_e10_sg.json",
+      "sha256": "d6ef69a3e36543b44180cac260a8c11d849ac1b75060e28e3de84e4519027316",
       "in_git": true,
-      "bytes": 4123
+      "bytes": 4986
     },
     {
-      "path": "results/gt_setup/prune_ft_p07_s1/block4_k6498_lr0.001_w4_t15-8-12_e5_sg.npz",
-      "sha256": "610e280e681719cf6567a444e525ed8de801e352811957e646e9fd74446a45a1",
+      "path": "results/gt_setup/prune_ft_p07_s1/block4_k6498_lr0.001_w4_t15-8-12_e10_sg.npz",
+      "sha256": "14c060abcd2878eaeb239a68d0115a8316c4d7067d7586b8105fe9419c1ffcf0",
       "in_git": true,
-      "bytes": 4249
+      "bytes": 5471
     },
     {
-      "path": "checkpoints/prune_ft_p07_s1_block4_k6498_lr0.001_w4_t15-8-12_e5_sg.pt",
-      "sha256": "77a973f10a3f950ff275f62e74452c67ff518e744b7c4d689dd518f6a6d28577",
+      "path": "checkpoints/prune_ft_p07_s1_block4_k6498_lr0.001_w4_t15-8-12_e10_sg.pt",
+      "sha256": "5e1a49ba3dc88990349fe747feddf5839e9ee1c2370f16a281e350fdd941eded",
       "in_git": false,
-      "bytes": 4066507
+      "bytes": 4066891
     },
     {
-      "path": "results/gt_setup/prune_ft_p07_s1/block5_k6498_lr0.001_w4_t15-8-12_e5_sg.json",
-      "sha256": "5f4605fe760bb9e8f9c0befd011cbee662bc45b807ba2a3ce36334b304db2e0f",
+      "path": "results/gt_setup/prune_ft_p07_s1/block5_k6498_lr0.001_w4_t15-8-12_e10_sg.json",
+      "sha256": "294df8032cba200f241487518c4a5d9e2c130f8e707525434108741ffea55fd9",
       "in_git": true,
-      "bytes": 4118
+      "bytes": 4987
     },
     {
-      "path": "results/gt_setup/prune_ft_p07_s1/block5_k6498_lr0.001_w4_t15-8-12_e5_sg.npz",
-      "sha256": "be8f97435583ca397c4f6f41d8246d999b39366f7735807fd71d2ce5e28b9f81",
+      "path": "results/gt_setup/prune_ft_p07_s1/block5_k6498_lr0.001_w4_t15-8-12_e10_sg.npz",
+      "sha256": "b299527a6536db56e20ef45eb70b33c9991a46f949bd322e18647144c62080a7",
       "in_git": true,
-      "bytes": 4248
+      "bytes": 5286
     },
     {
-      "path": "checkpoints/prune_ft_p07_s1_block5_k6498_lr0.001_w4_t15-8-12_e5_sg.pt",
-      "sha256": "7291709cbb7069d2ac8ecaafb3bc4f8412a9a1a3862b65bd470cf69751cc19e0",
+      "path": "checkpoints/prune_ft_p07_s1_block5_k6498_lr0.001_w4_t15-8-12_e10_sg.pt",
+      "sha256": "a82b42dee8bbd9dd1527a208ff2450b23f2aeca01b6097db2a11d9882bc1d8ac",
       "in_git": false,
-      "bytes": 4066507
+      "bytes": 4066891
     }
   ],
   "environment": [
