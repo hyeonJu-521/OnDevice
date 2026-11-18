@@ -1,0 +1,81 @@
+{
+  "parent_release": "https://github.com/hyeonJu-521/OnDevice/releases/tag/pruning-0.7",
+  "parent_checkpoint": "checkpoints/prune_ft_p07_s1.pt",
+  "parent_checkpoint_sha256": "2b6dc83a58dd0220e11fd8c65f52c697c0a28851ecd983a03123bda0af3e84b7",
+  "split_path": "splits/split_v1.npz",
+  "split_sha256": "981fafe745e9509b981661e3c819aabd81e5d25769645fa484976b38ef79923b",
+  "prediction_file": "../predictions/block345_s1_v1.json",
+  "prediction_commit": "3b0844b9c0f7e09d498ffb923767885126dc0a81",
+  "artifacts": [
+    {
+      "path": "results/gt_setup/prune_ft_p07_s1/block3_k6498_lr0.001_w4_t15-8-12_e5_sg.json",
+      "sha256": "d000a3a0db80fa978eed013a29f0cad7d489383dbcea9e27180d671930eb80c2",
+      "in_git": true,
+      "bytes": 4127
+    },
+    {
+      "path": "results/gt_setup/prune_ft_p07_s1/block3_k6498_lr0.001_w4_t15-8-12_e5_sg.npz",
+      "sha256": "1060f2bab45448329093f9c0466d348554c3ceeeeed376f606cb759df6c0fd5d",
+      "in_git": true,
+      "bytes": 4441
+    },
+    {
+      "path": "checkpoints/prune_ft_p07_s1_block3_k6498_lr0.001_w4_t15-8-12_e5_sg.pt",
+      "sha256": "8e0505f8bea66991587e713867db709c6dc8271207289d8841086e76683f7bc2",
+      "in_git": false,
+      "bytes": 4066507
+    },
+    {
+      "path": "results/gt_setup/prune_ft_p07_s1/block4_k6498_lr0.001_w4_t15-8-12_e5_sg.json",
+      "sha256": "9bd23ee1e7817acb6ae8f2f6832f764d0767e1976d98eec1b6fbc13ed8fe5a2d",
+      "in_git": true,
+      "bytes": 4123
+    },
+    {
+      "path": "results/gt_setup/prune_ft_p07_s1/block4_k6498_lr0.001_w4_t15-8-12_e5_sg.npz",
+      "sha256": "610e280e681719cf6567a444e525ed8de801e352811957e646e9fd74446a45a1",
+      "in_git": true,
+      "bytes": 4249
+    },
+    {
+      "path": "checkpoints/prune_ft_p07_s1_block4_k6498_lr0.001_w4_t15-8-12_e5_sg.pt",
+      "sha256": "77a973f10a3f950ff275f62e74452c67ff518e744b7c4d689dd518f6a6d28577",
+      "in_git": false,
+      "bytes": 4066507
+    },
+    {
+      "path": "results/gt_setup/prune_ft_p07_s1/block5_k6498_lr0.001_w4_t15-8-12_e5_sg.json",
+      "sha256": "5f4605fe760bb9e8f9c0befd011cbee662bc45b807ba2a3ce36334b304db2e0f",
+      "in_git": true,
+      "bytes": 4118
+    },
+    {
+      "path": "results/gt_setup/prune_ft_p07_s1/block5_k6498_lr0.001_w4_t15-8-12_e5_sg.npz",
+      "sha256": "be8f97435583ca397c4f6f41d8246d999b39366f7735807fd71d2ce5e28b9f81",
+      "in_git": true,
+      "bytes": 4248
+    },
+    {
+      "path": "checkpoints/prune_ft_p07_s1_block5_k6498_lr0.001_w4_t15-8-12_e5_sg.pt",
+      "sha256": "7291709cbb7069d2ac8ecaafb3bc4f8412a9a1a3862b65bd470cf69751cc19e0",
+      "in_git": false,
+      "bytes": 4066507
+    }
+  ],
+  "environment": [
+    "filelock==4.2.12",
+    "fsspec==2026.9.0",
+    "Jinja2==3.1.6",
+    "MarkupSafe==3.0.4",
+    "mpmath==1.3.0",
+    "networkx==3.7",
+    "numpy==2.2.6",
+    "pillow==13.0.0",
+    "scipy==1.16.3",
+    "setuptools==84.2.1",
+    "sympy==1.14.0",
+    "torch==2.9.1",
+    "torchvision==0.24.1",
+    "typing_extensions==4.16.0"
+  ]
+}

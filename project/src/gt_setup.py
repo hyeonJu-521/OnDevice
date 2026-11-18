@@ -33,6 +33,8 @@ import argparse
 import json
 import math
 import time
+import subprocess
+from datetime import datetime, timezone
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -189,6 +191,7 @@ def train_one(model, spec: Spec, train, val, cfg, device, steps_per_epoch, verif
         e_mask = None
     assert count_updated(masks) == spec.k
     before = {n: p.detach().clone() for n, p in model.named_parameters()} if verify else None
+    buffers_before = {n: b.detach().clone() for n, b in model.named_buffers()} if verify else None
     um = UpdateMask(model, masks)
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.SGD(params, lr=spec.lr, momentum=cfg.get('momentum', 0.9), weight_decay=cfg.get('weight_decay', 5e-4))
@@ -227,6 +230,7 @@ def train_one(model, spec: Spec, train, val, cfg, device, steps_per_epoch, verif
                 cur = evaluate(model, xv, yv, cv, spec.targets, device)
                 curve.append(_row(step, points[step], cur, start, detection_limit(prev['correct'][_tm(cv, spec)],
                                                                                cur['correct'][_tm(cv, spec)])))
+                print(f'  {spec.unit} epoch {points[step]:g}: target {cur["target"]:.2f}% | overall {cur["overall"]:.2f}%', flush=True)
                 corrects.append(cur['correct'])
                 prev = cur
                 model.train()
@@ -235,6 +239,9 @@ def train_one(model, spec: Spec, train, val, cfg, device, steps_per_epoch, verif
     peak = torch.cuda.max_memory_allocated(device) / 2**20 if device.type == 'cuda' else None
     if verify:
         _verify_masked(model, before, masks)
+        for n, b in model.named_buffers():
+            if not torch.equal(b, buffers_before[n]):
+                raise AssertionError(f'BN 버퍼가 바뀜: {n}')
     return {'curve': curve, 'corrects': np.stack(corrects), 'selected_energy': e_mask, 'sec_per_step': train_time / max(step, 1),
             'sec_per_epoch': train_time / max(step, 1) * steps_per_epoch, 'peak_mem_mb': peak, 'steps': step}
 
@@ -316,12 +323,24 @@ def run(root, model_name, targets, data_dir=None, units=('block0', 'block7', 'fc
         model = load_model(ckpt, device)                            # 실행마다 새로 불러서 서로 섞이지 않게
         rec = {'spec': asdict(spec), 'unit_size': sizes[spec.unit], 'device': str(device),
                'steps_per_epoch': steps_per_epoch, 'n_target_images': int(_tm(data['val'][2], spec).sum())}
+        from .common import file_hash
+        rec.update(timestamp=datetime.now(timezone.utc).isoformat(),
+                   git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=Path(__file__).resolve().parent, text=True).strip(),
+                   parent_checkpoint_sha256=file_hash(ckpt),
+                   split_sha256=file_hash(root / 'splits/split_v1.npz'),
+                   eval_split='val', data_seed=DATA_SEED, torch_version=str(torch.__version__))
         try:
             r = train_one(model, spec, data['train'], data['val'], cfg, device, steps_per_epoch, scores=scores)
             rec.update(status='ok', **{k: v for k, v in r.items() if k != 'corrects'})
             np.savez_compressed(out / f'{spec.run_id}.npz', corrects=r['corrects'],
                                 epochs=np.array([c['epoch'] for c in r['curve']]))
             last = r['curve'][-1]
+            final_path = root / 'checkpoints' / f'{model_name}_{spec.run_id}.pt'
+            torch.save({'model': model.state_dict(), 'width': model.width, 'epoch': spec.max_epochs,
+                        'spec': asdict(spec), 'parent_checkpoint_sha256': rec['parent_checkpoint_sha256'],
+                        'split_sha256': rec['split_sha256'], 'val_acc': last['overall']}, final_path)
+            rec.update(checkpoint_path=str(final_path), checkpoint_sha256=file_hash(final_path),
+                       invariants_verified=True)
             print(f'{tag}: 회복 {last["recovery"]:+.2f}%p | 다른 범주 {last["other_change"]:+.2f} | '
                   f'전체 {last["overall_change"]:+.2f} | {r["sec_per_epoch"]:.1f}초/에폭')
         except FloatingPointError as e:

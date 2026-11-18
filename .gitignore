@@ -2,11 +2,13 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.venv-ft/
 
 project/checkpoints/*.pt
 project/checkpoints/*.pth
 project/checkpoints/*.ckpt
 
 project/data/
+project/downloads/
 project/smoke_runs/
 project/reference_runs/
