@@ -10,5 +10,5 @@ from src.gt_setup import run
 
 torch.set_num_threads(4)
 run(Path(__file__).resolve().parents[1], 'prune_ft_p07_s1', targets=[15, 8, 12],
-    units=['block3', 'block4', 'block5'], ks=[6498], lrs=[0.001], max_epochs=5,
+    units=['block3', 'block4', 'block5'], ks=[6498], lrs=[0.001], max_epochs=10,
     loss='weighted', weight=4.0, select='grad', device='cpu')
