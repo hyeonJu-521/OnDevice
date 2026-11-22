@@ -1,0 +1,37 @@
+{
+  "protocol": "topic8_v1_new_baseline_20261023",
+  "training_seeds": [
+    1,
+    2,
+    3
+  ],
+  "split_generation_seed": 20261019,
+  "train_examples": 45000,
+  "val_examples": 5000,
+  "validation_examples_per_fine_class": 50,
+  "validation_examples_per_coarse_class": 250,
+  "split_sha256": "981fafe745e9509b981661e3c819aabd81e5d25769645fa484976b38ef79923b",
+  "config_sha256": "6ddc35f8a11b379bc3759d21a19f50d1b28e042faad9267bd8d309a39f759d18",
+  "official_archive_md5": "eb9058c3a382ffc7106e4002c42a8d85",
+  "test_evaluated_during_setup": false,
+  "status": "completed",
+  "completed_models": 9,
+  "completed_logits": 18,
+  "epochs_per_model": 60,
+  "test_evaluated_only_after_training": true,
+  "python_version": "3.11.16",
+  "torch_version": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "training_and_validation_minutes": 93.64876967833314,
+  "source_sha256": {
+    "src\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\common.py": "fab42f2e2abec663db452463ff7c1a3160562a7182c57093fe1e169c8bc0fb2e",
+    "src\\data.py": "39c1e7cd16270130e001ea7e8539685fb30b95acd7aa874b3c8b6fafef781fe7",
+    "src\\final_eval.py": "2b2609bdf10e7739d53783bd13c81d227e21097463db2a83836d5666720a5ba8",
+    "src\\model.py": "aa914e28c6983c944f7df6767a5d62213830f3a0d8978538e2fb12c45fa819b6",
+    "src\\prune.py": "24881708f915c9adfbaf06c3b3bfdcec2c9425bb000c1ffd017e4a17484ab2a7",
+    "src\\run.py": "6b3cb06a90783ca69888ee9b996ff4e6100744ff1319dc454b36e44e3808c19e",
+    "src\\train.py": "ef04c5af86f1f94fe435742ade0b4b9811c3b1559eefce2d735de780c10f8ab2",
+    "src\\verify.py": "671f1f870b14e8da93b6ebc2c726745f459c3916109aeebb9a4b14dc7d0a744e"
+  }
+}

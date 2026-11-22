@@ -1,0 +1,4 @@
+project/src/*.py text eol=lf
+project/configs/*.json text eol=lf
+*.npy binary
+*.npz binary
