@@ -1,0 +1,43 @@
+{
+ "run_id": "rew_one_fc_s3",
+ "seed": 3,
+ "kept_params": 15300,
+ "kept_ratio": 0.01532,
+ "bn_recalibrated": true,
+ "recal_steps": 200,
+ "val": {
+  "overall": 70.16,
+  "target": 68.933,
+  "other": 70.376,
+  "recovery": 2.267,
+  "other_change": -0.4,
+  "overall_change": 0.0,
+  "per_superclass": [
+   48.4,
+   69.6,
+   74.8,
+   72.0,
+   81.6,
+   75.6,
+   77.6,
+   72.0,
+   66.8,
+   81.2,
+   73.6,
+   66.4,
+   76.4,
+   63.2,
+   53.2,
+   63.6,
+   58.8,
+   71.6,
+   79.2,
+   77.6
+  ],
+  "recovery_recal": 3.333,
+  "other_change_recal": -0.4,
+  "overall_change_recal": 0.16
+ },
+ "unit": "fc",
+ "seconds": 27.9
+}

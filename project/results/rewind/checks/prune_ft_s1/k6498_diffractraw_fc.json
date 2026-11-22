@@ -1,0 +1,40 @@
+{
+ "name": "k6498_diffractraw_fc",
+ "seed": 1,
+ "val": {
+  "overall": 70.48,
+  "target": 70.667,
+  "other": 70.447,
+  "recovery": 3.867,
+  "other_change": -0.965,
+  "overall_change": -0.24,
+  "per_superclass": [
+   48.0,
+   67.2,
+   80.8,
+   70.4,
+   80.4,
+   76.4,
+   76.8,
+   71.2,
+   70.0,
+   81.6,
+   76.0,
+   68.0,
+   75.6,
+   61.6,
+   53.6,
+   66.4,
+   54.4,
+   70.4,
+   82.0,
+   78.8
+  ],
+  "recovery_recal": 4.134,
+  "other_change_recal": -0.941,
+  "overall_change_recal": -0.18
+ },
+ "unit": "fc",
+ "crit": "diffract_raw",
+ "seconds": 100.1
+}

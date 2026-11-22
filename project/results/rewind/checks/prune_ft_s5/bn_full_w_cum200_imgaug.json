@@ -1,0 +1,39 @@
+{
+ "name": "bn_full_w_cum200_imgaug",
+ "seed": 5,
+ "val": {
+  "overall": 68.92,
+  "target": 71.733,
+  "other": 68.424,
+  "recovery": 4.0,
+  "other_change": -1.318,
+  "overall_change": -0.52,
+  "per_superclass": [
+   44.0,
+   63.6,
+   78.4,
+   70.8,
+   76.8,
+   72.4,
+   76.8,
+   71.2,
+   71.2,
+   78.4,
+   75.2,
+   65.2,
+   78.0,
+   60.4,
+   50.4,
+   66.0,
+   50.8,
+   70.0,
+   80.0,
+   78.8
+  ],
+  "recovery_recal": 4.133,
+  "other_change_recal": -1.6,
+  "overall_change_recal": -0.74
+ },
+ "bn": "cum200_imgaug",
+ "seconds": 107.6
+}

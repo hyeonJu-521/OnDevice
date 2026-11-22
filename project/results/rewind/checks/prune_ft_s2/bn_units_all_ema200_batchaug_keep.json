@@ -1,0 +1,39 @@
+{
+ "name": "bn_units_all_ema200_batchaug_keep",
+ "seed": 2,
+ "val": {
+  "overall": 70.54,
+  "target": 70.133,
+  "other": 70.612,
+  "recovery": 3.467,
+  "other_change": -0.494,
+  "overall_change": 0.1,
+  "per_superclass": [
+   47.6,
+   69.2,
+   76.8,
+   73.6,
+   81.6,
+   78.0,
+   80.0,
+   68.8,
+   69.2,
+   82.0,
+   75.2,
+   66.0,
+   78.0,
+   64.8,
+   48.4,
+   63.2,
+   54.4,
+   71.6,
+   82.4,
+   80.0
+  ],
+  "recovery_recal": 3.866,
+  "other_change_recal": -0.423,
+  "overall_change_recal": 0.22
+ },
+ "bn": "ema200_batchaug_keep",
+ "seconds": 89.6
+}

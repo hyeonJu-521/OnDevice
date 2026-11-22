@@ -1,0 +1,39 @@
+{
+ "name": "nobn_one_block7_statsw",
+ "seed": 2,
+ "val": {
+  "overall": 66.96,
+  "target": 64.133,
+  "other": 67.459,
+  "recovery": -2.533,
+  "other_change": -3.647,
+  "overall_change": -3.48,
+  "per_superclass": [
+   44.8,
+   62.4,
+   74.0,
+   66.8,
+   79.2,
+   77.2,
+   76.4,
+   70.4,
+   66.0,
+   82.8,
+   70.4,
+   64.0,
+   70.8,
+   60.0,
+   44.4,
+   55.6,
+   54.0,
+   64.8,
+   79.6,
+   75.6
+  ],
+  "recovery_recal": -2.134,
+  "other_change_recal": -3.576,
+  "overall_change_recal": -3.36
+ },
+ "bn": "thetaw_stats",
+ "seconds": 13.1
+}

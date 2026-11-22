@@ -1,0 +1,39 @@
+{
+ "name": "nobn_set_b7-fc_stats0",
+ "seed": 4,
+ "val": {
+  "overall": 70.32,
+  "target": 70.4,
+  "other": 70.306,
+  "recovery": 2.533,
+  "other_change": -0.4,
+  "overall_change": 0.04,
+  "per_superclass": [
+   44.8,
+   72.8,
+   77.6,
+   67.6,
+   79.2,
+   75.2,
+   77.6,
+   74.0,
+   68.0,
+   82.0,
+   77.6,
+   70.4,
+   76.0,
+   61.2,
+   50.8,
+   67.2,
+   56.4,
+   71.2,
+   79.2,
+   77.6
+  ],
+  "recovery_recal": 2.533,
+  "other_change_recal": -0.376,
+  "overall_change_recal": 0.06
+ },
+ "bn": "theta0_stats",
+ "seconds": 12.2
+}

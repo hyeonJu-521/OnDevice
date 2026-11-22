@@ -1,0 +1,39 @@
+{
+ "name": "nobn_set_b7-fc_statsw",
+ "seed": 4,
+ "val": {
+  "overall": 68.5,
+  "target": 70.667,
+  "other": 68.118,
+  "recovery": 2.8,
+  "other_change": -2.588,
+  "overall_change": -1.78,
+  "per_superclass": [
+   42.0,
+   69.6,
+   75.6,
+   65.2,
+   77.6,
+   77.6,
+   73.2,
+   72.8,
+   68.8,
+   82.4,
+   74.4,
+   64.8,
+   78.0,
+   60.4,
+   47.2,
+   65.2,
+   50.8,
+   67.6,
+   82.0,
+   74.8
+  ],
+  "recovery_recal": 2.8,
+  "other_change_recal": -2.564,
+  "overall_change_recal": -1.76
+ },
+ "bn": "thetaw_stats",
+ "seconds": 13.3
+}

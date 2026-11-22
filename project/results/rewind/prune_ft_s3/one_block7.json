@@ -1,0 +1,43 @@
+{
+ "run_id": "rew_one_block7_s3",
+ "seed": 3,
+ "kept_params": 415872,
+ "kept_ratio": 0.416428,
+ "bn_recalibrated": true,
+ "recal_steps": 200,
+ "val": {
+  "overall": 70.12,
+  "target": 66.933,
+  "other": 70.682,
+  "recovery": 0.267,
+  "other_change": -0.094,
+  "overall_change": -0.04,
+  "per_superclass": [
+   48.0,
+   69.6,
+   75.6,
+   71.2,
+   82.0,
+   76.4,
+   77.6,
+   71.6,
+   66.0,
+   81.2,
+   73.2,
+   68.8,
+   75.6,
+   64.8,
+   52.4,
+   59.2,
+   60.8,
+   72.4,
+   78.8,
+   77.2
+  ],
+  "recovery_recal": 1.333,
+  "other_change_recal": -0.094,
+  "overall_change_recal": 0.12
+ },
+ "unit": "block7",
+ "seconds": 28.9
+}

@@ -1,0 +1,50 @@
+{
+ "run_id": "rew_set_b0-b2-b4-b5-b6-b7_s4",
+ "seed": 4,
+ "kept_params": 950874,
+ "kept_ratio": 0.952146,
+ "bn_recalibrated": true,
+ "recal_steps": 200,
+ "val": {
+  "overall": 70.16,
+  "target": 69.067,
+  "other": 70.353,
+  "recovery": 1.2,
+  "other_change": -0.353,
+  "overall_change": -0.12,
+  "per_superclass": [
+   47.6,
+   72.4,
+   76.0,
+   68.4,
+   77.6,
+   75.6,
+   77.2,
+   74.4,
+   68.0,
+   82.0,
+   75.6,
+   73.6,
+   74.4,
+   62.0,
+   50.0,
+   64.8,
+   56.0,
+   70.4,
+   78.8,
+   78.4
+  ],
+  "recovery_recal": 1.2,
+  "other_change_recal": -0.329,
+  "overall_change_recal": -0.1
+ },
+ "units": [
+  "block0",
+  "block2",
+  "block4",
+  "block5",
+  "block6",
+  "block7"
+ ],
+ "seconds": 28.1
+}

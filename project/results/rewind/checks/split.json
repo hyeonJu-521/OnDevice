@@ -1,0 +1,452 @@
+{
+ "1": {
+  "순서0_평가1": {
+   "greedy_같은반": {
+    "order": [
+     "block3",
+     "block5",
+     "block0",
+     "block1",
+     "block2",
+     "block4",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.6148148148148174
+   },
+   "greedy_다른반": {
+    "order": [
+     "block3",
+     "block1",
+     "block5",
+     "block0",
+     "block6",
+     "block7",
+     "block2",
+     "block4",
+     "fc"
+    ],
+    "auc_diff": 3.111111111111111
+   },
+   "diffract": {
+    "order": [
+     "block0",
+     "block1",
+     "block2",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.1111111111111116
+   }
+  },
+  "순서1_평가0": {
+   "greedy_같은반": {
+    "order": [
+     "block3",
+     "block1",
+     "block5",
+     "block0",
+     "block6",
+     "block7",
+     "block2",
+     "block4",
+     "fc"
+    ],
+    "auc_diff": 4.2666666666666675
+   },
+   "greedy_다른반": {
+    "order": [
+     "block3",
+     "block5",
+     "block0",
+     "block1",
+     "block2",
+     "block4",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 4.918518518518518
+   },
+   "diffract": {
+    "order": [
+     "block0",
+     "block1",
+     "block2",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 4.474074074074075
+   }
+  }
+ },
+ "2": {
+  "순서0_평가1": {
+   "greedy_같은반": {
+    "order": [
+     "block4",
+     "block5",
+     "block1",
+     "block0",
+     "block2",
+     "block3",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 2.518518518518521
+   },
+   "greedy_다른반": {
+    "order": [
+     "block1",
+     "block5",
+     "block0",
+     "block2",
+     "block3",
+     "block4",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 2.637037037037034
+   },
+   "diffract": {
+    "order": [
+     "block1",
+     "block0",
+     "block2",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 2.133333333333329
+   }
+  },
+  "순서1_평가0": {
+   "greedy_같은반": {
+    "order": [
+     "block1",
+     "block5",
+     "block0",
+     "block2",
+     "block3",
+     "block4",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.7925925925925945
+   },
+   "greedy_다른반": {
+    "order": [
+     "block4",
+     "block5",
+     "block1",
+     "block0",
+     "block2",
+     "block3",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.5555555555555554
+   },
+   "diffract": {
+    "order": [
+     "block1",
+     "block0",
+     "block2",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.6740740740740736
+   }
+  }
+ },
+ "3": {
+  "순서0_평가1": {
+   "greedy_같은반": {
+    "order": [
+     "block1",
+     "block0",
+     "block2",
+     "block4",
+     "block5",
+     "block6",
+     "block3",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 2.281481481481478
+   },
+   "greedy_다른반": {
+    "order": [
+     "block2",
+     "block4",
+     "block5",
+     "block6",
+     "block0",
+     "block3",
+     "block7",
+     "block1",
+     "fc"
+    ],
+    "auc_diff": 1.4518518518518482
+   },
+   "diffract": {
+    "order": [
+     "block0",
+     "block1",
+     "block2",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 2.1629629629629616
+   }
+  },
+  "순서1_평가0": {
+   "greedy_같은반": {
+    "order": [
+     "block2",
+     "block4",
+     "block5",
+     "block6",
+     "block0",
+     "block3",
+     "block7",
+     "block1",
+     "fc"
+    ],
+    "auc_diff": 5.422222222222223
+   },
+   "greedy_다른반": {
+    "order": [
+     "block1",
+     "block0",
+     "block2",
+     "block4",
+     "block5",
+     "block6",
+     "block3",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 5.629629629629633
+   },
+   "diffract": {
+    "order": [
+     "block0",
+     "block1",
+     "block2",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 5.451851851851856
+   }
+  }
+ },
+ "4": {
+  "순서0_평가1": {
+   "greedy_같은반": {
+    "order": [
+     "block6",
+     "block4",
+     "block5",
+     "block0",
+     "block1",
+     "block2",
+     "block3",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.4074074074074097
+   },
+   "greedy_다른반": {
+    "order": [
+     "block4",
+     "block3",
+     "block0",
+     "block1",
+     "block6",
+     "block7",
+     "block2",
+     "block5",
+     "fc"
+    ],
+    "auc_diff": 2.6074074074074094
+   },
+   "diffract": {
+    "order": [
+     "block1",
+     "block2",
+     "block0",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.111111111111108
+   }
+  },
+  "순서1_평가0": {
+   "greedy_같은반": {
+    "order": [
+     "block4",
+     "block3",
+     "block0",
+     "block1",
+     "block6",
+     "block7",
+     "block2",
+     "block5",
+     "fc"
+    ],
+    "auc_diff": 3.822222222222221
+   },
+   "greedy_다른반": {
+    "order": [
+     "block6",
+     "block4",
+     "block5",
+     "block0",
+     "block1",
+     "block2",
+     "block3",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.140740740740739
+   },
+   "diffract": {
+    "order": [
+     "block1",
+     "block2",
+     "block0",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.82222222222222
+   }
+  }
+ },
+ "5": {
+  "순서0_평가1": {
+   "greedy_같은반": {
+    "order": [
+     "block5",
+     "block4",
+     "block0",
+     "block6",
+     "block1",
+     "block3",
+     "block2",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 3.022222222222221
+   },
+   "greedy_다른반": {
+    "order": [
+     "block3",
+     "block1",
+     "block0",
+     "block2",
+     "block5",
+     "block6",
+     "block7",
+     "block4",
+     "fc"
+    ],
+    "auc_diff": 2.6074074074074063
+   },
+   "diffract": {
+    "order": [
+     "block1",
+     "block0",
+     "block2",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 2.6370370370370373
+   }
+  },
+  "순서1_평가0": {
+   "greedy_같은반": {
+    "order": [
+     "block3",
+     "block1",
+     "block0",
+     "block2",
+     "block5",
+     "block6",
+     "block7",
+     "block4",
+     "fc"
+    ],
+    "auc_diff": 2.696296296296295
+   },
+   "greedy_다른반": {
+    "order": [
+     "block5",
+     "block4",
+     "block0",
+     "block6",
+     "block1",
+     "block3",
+     "block2",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 2.400000000000001
+   },
+   "diffract": {
+    "order": [
+     "block1",
+     "block0",
+     "block2",
+     "block3",
+     "block4",
+     "block5",
+     "block6",
+     "block7",
+     "fc"
+    ],
+    "auc_diff": 2.6074074074074107
+   }
+  }
+ }
+}

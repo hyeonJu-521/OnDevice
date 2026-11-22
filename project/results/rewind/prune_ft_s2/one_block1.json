@@ -1,0 +1,43 @@
+{
+ "run_id": "rew_one_block1_s2",
+ "seed": 2,
+ "kept_params": 6498,
+ "kept_ratio": 0.006507,
+ "bn_recalibrated": true,
+ "recal_steps": 200,
+ "val": {
+  "overall": 70.24,
+  "target": 66.133,
+  "other": 70.965,
+  "recovery": -0.533,
+  "other_change": -0.141,
+  "overall_change": -0.2,
+  "per_superclass": [
+   51.2,
+   69.6,
+   76.4,
+   72.0,
+   80.4,
+   78.4,
+   81.2,
+   70.4,
+   64.8,
+   82.4,
+   72.4,
+   68.0,
+   73.6,
+   67.6,
+   50.0,
+   60.0,
+   56.4,
+   69.6,
+   80.4,
+   80.0
+  ],
+  "recovery_recal": -0.134,
+  "other_change_recal": -0.07,
+  "overall_change_recal": -0.08
+ },
+ "unit": "block1",
+ "seconds": 35.9
+}
