@@ -1,0 +1,39 @@
+{
+ "name": "bn_theta0_ema200_batchaug_keep",
+ "seed": 4,
+ "val": {
+  "overall": 70.2,
+  "target": 67.733,
+  "other": 70.635,
+  "recovery": -0.133,
+  "other_change": -0.071,
+  "overall_change": -0.08,
+  "per_superclass": [
+   48.4,
+   73.2,
+   78.0,
+   66.4,
+   79.2,
+   75.6,
+   77.2,
+   72.8,
+   66.4,
+   82.4,
+   76.0,
+   72.4,
+   72.4,
+   63.6,
+   49.2,
+   64.4,
+   56.8,
+   70.8,
+   80.4,
+   78.4
+  ],
+  "recovery_recal": -0.134,
+  "other_change_recal": -0.047,
+  "overall_change_recal": -0.06
+ },
+ "bn": "ema200_batchaug_keep",
+ "seconds": 101.9
+}

@@ -1,0 +1,39 @@
+{
+ "name": "bn_theta0_cum352_imgaug",
+ "seed": 2,
+ "val": {
+  "overall": 70.56,
+  "target": 67.067,
+  "other": 71.176,
+  "recovery": 0.4,
+  "other_change": 0.071,
+  "overall_change": 0.12,
+  "per_superclass": [
+   51.2,
+   69.2,
+   75.6,
+   72.4,
+   80.4,
+   78.4,
+   81.2,
+   70.4,
+   66.4,
+   82.8,
+   72.4,
+   68.8,
+   74.8,
+   67.6,
+   50.4,
+   60.0,
+   57.6,
+   69.6,
+   81.6,
+   80.4
+  ],
+  "recovery_recal": 0.8,
+  "other_change_recal": 0.141,
+  "overall_change_recal": 0.24
+ },
+ "bn": "cum352_imgaug",
+ "seconds": 132.5
+}

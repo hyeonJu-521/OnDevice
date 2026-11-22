@@ -1,0 +1,39 @@
+{
+ "name": "bn_units_all_cum352_noaug",
+ "seed": 4,
+ "val": {
+  "overall": 67.78,
+  "target": 69.867,
+  "other": 67.412,
+  "recovery": 2.0,
+  "other_change": -3.294,
+  "overall_change": -2.5,
+  "per_superclass": [
+   43.2,
+   68.4,
+   79.6,
+   69.2,
+   76.4,
+   76.0,
+   70.8,
+   66.8,
+   71.2,
+   80.8,
+   73.2,
+   67.6,
+   71.2,
+   56.8,
+   43.6,
+   67.2,
+   51.6,
+   66.8,
+   79.2,
+   76.0
+  ],
+  "recovery_recal": 2.0,
+  "other_change_recal": -3.27,
+  "overall_change_recal": -2.48
+ },
+ "bn": "cum352_noaug",
+ "seconds": 172.0
+}

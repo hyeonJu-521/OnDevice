@@ -1,0 +1,39 @@
+{
+ "name": "nobn_units_all_stats0",
+ "seed": 4,
+ "val": {
+  "overall": 69.92,
+  "target": 69.867,
+  "other": 69.929,
+  "recovery": 2.0,
+  "other_change": -0.776,
+  "overall_change": -0.36,
+  "per_superclass": [
+   45.6,
+   70.8,
+   77.2,
+   69.6,
+   80.4,
+   76.0,
+   76.4,
+   70.4,
+   69.6,
+   82.8,
+   75.6,
+   70.0,
+   72.4,
+   61.6,
+   48.4,
+   67.6,
+   54.0,
+   72.8,
+   79.2,
+   78.0
+  ],
+  "recovery_recal": 2.0,
+  "other_change_recal": -0.753,
+  "overall_change_recal": -0.34
+ },
+ "bn": "theta0_stats",
+ "seconds": 14.1
+}

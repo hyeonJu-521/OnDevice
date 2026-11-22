@@ -1,0 +1,38 @@
+{
+ "name": "set_b0-b3-b4",
+ "seed": 4,
+ "val": {
+  "overall": 70.12,
+  "target": 67.867,
+  "other": 70.518,
+  "recovery": 0.0,
+  "other_change": -0.188,
+  "overall_change": -0.16,
+  "per_superclass": [
+   50.0,
+   72.8,
+   76.8,
+   66.8,
+   78.0,
+   74.8,
+   76.8,
+   73.2,
+   66.4,
+   82.0,
+   76.4,
+   72.4,
+   72.0,
+   62.8,
+   50.8,
+   65.2,
+   56.4,
+   70.8,
+   80.4,
+   77.6
+  ],
+  "recovery_recal": -0.0,
+  "other_change_recal": -0.164,
+  "overall_change_recal": -0.14
+ },
+ "seconds": 105.9
+}

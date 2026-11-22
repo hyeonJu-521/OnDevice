@@ -1,0 +1,39 @@
+{
+ "name": "bn_full_w_cum50_batchaug",
+ "seed": 4,
+ "val": {
+  "overall": 70.0,
+  "target": 72.267,
+  "other": 69.6,
+  "recovery": 4.4,
+  "other_change": -1.106,
+  "overall_change": -0.28,
+  "per_superclass": [
+   44.0,
+   71.6,
+   77.2,
+   68.0,
+   77.6,
+   75.6,
+   76.8,
+   74.0,
+   71.2,
+   82.8,
+   75.6,
+   70.8,
+   76.8,
+   60.0,
+   49.6,
+   68.8,
+   52.4,
+   70.8,
+   78.0,
+   78.4
+  ],
+  "recovery_recal": 4.4,
+  "other_change_recal": -1.082,
+  "overall_change_recal": -0.26
+ },
+ "bn": "cum50_batchaug",
+ "seconds": 34.1
+}

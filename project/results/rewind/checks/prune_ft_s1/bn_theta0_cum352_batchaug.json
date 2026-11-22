@@ -1,0 +1,39 @@
+{
+ "name": "bn_theta0_cum352_batchaug",
+ "seed": 1,
+ "val": {
+  "overall": 70.58,
+  "target": 66.8,
+  "other": 71.247,
+  "recovery": 0.0,
+  "other_change": -0.165,
+  "overall_change": -0.14,
+  "per_superclass": [
+   50.0,
+   68.8,
+   80.4,
+   70.0,
+   80.4,
+   76.0,
+   77.2,
+   73.2,
+   66.0,
+   82.0,
+   75.6,
+   71.2,
+   72.0,
+   63.2,
+   54.0,
+   62.4,
+   57.2,
+   70.4,
+   82.0,
+   79.6
+  ],
+  "recovery_recal": 0.267,
+  "other_change_recal": -0.141,
+  "overall_change_recal": -0.08
+ },
+ "bn": "cum352_batchaug",
+ "seconds": 151.1
+}

@@ -1,0 +1,136 @@
+{
+ "orders": {
+  "mag": [
+   "block0",
+   "block1",
+   "block3",
+   "block2",
+   "fc",
+   "block5",
+   "block4",
+   "block7",
+   "block6"
+  ],
+  "mag_rms": [
+   "block7",
+   "block6",
+   "block5",
+   "block4",
+   "block3",
+   "block2",
+   "block0",
+   "fc",
+   "block1"
+  ],
+  "diffract": [
+   "block1",
+   "block2",
+   "block0",
+   "block3",
+   "block4",
+   "block5",
+   "block6",
+   "block7",
+   "fc"
+  ],
+  "diffract_rms": [
+   "block1",
+   "block7",
+   "block0",
+   "block6",
+   "block5",
+   "block2",
+   "block4",
+   "block3",
+   "fc"
+  ],
+  "params": [
+   "block0",
+   "block1",
+   "fc",
+   "block2",
+   "block3",
+   "block4",
+   "block5",
+   "block6",
+   "block7"
+  ],
+  "greedy": [
+   "block4",
+   "block6",
+   "block3",
+   "block0",
+   "block1",
+   "block5",
+   "block2",
+   "block7",
+   "fc"
+  ],
+  "random0": [
+   "block3",
+   "block4",
+   "block0",
+   "block5",
+   "fc",
+   "block7",
+   "block6",
+   "block2",
+   "block1"
+  ],
+  "random1": [
+   "block0",
+   "block6",
+   "block4",
+   "block2",
+   "fc",
+   "block1",
+   "block5",
+   "block3",
+   "block7"
+  ],
+  "random2": [
+   "block2",
+   "block1",
+   "fc",
+   "block7",
+   "block0",
+   "block6",
+   "block5",
+   "block4",
+   "block3"
+  ],
+  "random3": [
+   "block4",
+   "fc",
+   "block5",
+   "block6",
+   "block2",
+   "block0",
+   "block7",
+   "block1",
+   "block3"
+  ],
+  "random4": [
+   "fc",
+   "block3",
+   "block1",
+   "block6",
+   "block7",
+   "block2",
+   "block0",
+   "block5",
+   "block4"
+  ]
+ },
+ "greedy_drop": {
+  "block0": 0.266,
+  "block1": 0.266,
+  "block2": 0.6660000000000004,
+  "block3": 0.133,
+  "block4": -0.26699999999999946,
+  "block5": 0.40000000000000036,
+  "block6": -0.13399999999999945,
+  "block7": 0.9330000000000003,
+  "fc": 3.0660000000000003
+ }
+}

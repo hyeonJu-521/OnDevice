@@ -1,0 +1,39 @@
+{
+ "name": "bn_full_w_cum200_noaug",
+ "seed": 3,
+ "val": {
+  "overall": 67.72,
+  "target": 68.667,
+  "other": 67.553,
+  "recovery": 2.0,
+  "other_change": -3.224,
+  "overall_change": -2.44,
+  "per_superclass": [
+   45.6,
+   64.4,
+   74.4,
+   71.2,
+   79.6,
+   73.2,
+   75.6,
+   65.2,
+   69.6,
+   81.6,
+   73.6,
+   63.6,
+   75.6,
+   57.2,
+   51.2,
+   60.8,
+   53.2,
+   68.0,
+   76.0,
+   74.8
+  ],
+  "recovery_recal": 3.067,
+  "other_change_recal": -3.223,
+  "overall_change_recal": -2.28
+ },
+ "bn": "cum200_noaug",
+ "seconds": 90.1
+}

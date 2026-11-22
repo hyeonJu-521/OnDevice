@@ -1,0 +1,42 @@
+{
+ "run_id": "rew_ref_theta0_s2",
+ "seed": 2,
+ "kept_params": 0,
+ "kept_ratio": 0.0,
+ "bn_recalibrated": true,
+ "recal_steps": 200,
+ "val": {
+  "overall": 70.32,
+  "target": 66.267,
+  "other": 71.035,
+  "recovery": -0.4,
+  "other_change": -0.071,
+  "overall_change": -0.12,
+  "per_superclass": [
+   51.6,
+   69.2,
+   76.4,
+   71.6,
+   81.2,
+   78.0,
+   81.2,
+   70.4,
+   64.8,
+   82.0,
+   72.4,
+   68.4,
+   74.0,
+   68.0,
+   50.0,
+   60.0,
+   57.2,
+   69.6,
+   80.8,
+   79.6
+  ],
+  "recovery_recal": 0.0,
+  "other_change_recal": 0.0,
+  "overall_change_recal": 0.0
+ },
+ "seconds": 68.5
+}

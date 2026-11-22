@@ -1,0 +1,38 @@
+{
+ "name": "set_b1-fc",
+ "seed": 3,
+ "val": {
+  "overall": 70.08,
+  "target": 69.2,
+  "other": 70.235,
+  "recovery": 2.533,
+  "other_change": -0.541,
+  "overall_change": -0.08,
+  "per_superclass": [
+   47.2,
+   69.2,
+   74.4,
+   72.0,
+   81.6,
+   75.6,
+   76.8,
+   70.8,
+   66.8,
+   81.6,
+   74.0,
+   66.8,
+   77.6,
+   63.2,
+   53.2,
+   63.2,
+   59.2,
+   70.8,
+   79.6,
+   78.0
+  ],
+  "recovery_recal": 3.6,
+  "other_change_recal": -0.541,
+  "overall_change_recal": 0.08
+ },
+ "seconds": 136.6
+}

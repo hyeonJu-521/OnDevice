@@ -1,0 +1,40 @@
+{
+ "name": "k6498_diffractraw_block3",
+ "seed": 5,
+ "val": {
+  "overall": 69.56,
+  "target": 67.333,
+  "other": 69.953,
+  "recovery": -0.4,
+  "other_change": 0.212,
+  "overall_change": 0.12,
+  "per_superclass": [
+   48.0,
+   66.8,
+   77.6,
+   68.8,
+   78.4,
+   73.6,
+   78.0,
+   71.6,
+   65.6,
+   80.0,
+   74.8,
+   71.2,
+   74.0,
+   64.8,
+   49.6,
+   62.4,
+   55.6,
+   69.6,
+   80.8,
+   80.0
+  ],
+  "recovery_recal": -0.267,
+  "other_change_recal": -0.071,
+  "overall_change_recal": -0.1
+ },
+ "unit": "block3",
+ "crit": "diffract_raw",
+ "seconds": 87.5
+}
