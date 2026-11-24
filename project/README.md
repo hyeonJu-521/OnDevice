@@ -12,6 +12,19 @@
 .venv-ft/bin/python project/scripts/summarize_block345_bn_linear.py
 ```
 
+## 가중 1배 대조 실험
+
+[실행 결과와 4배 비교](docs/D_가중1배_대조실험결과.md) · [구조화 요약](results/block345_weight1_bn01_linear_summary.json)
+
+기존 BN 갱신·선형 LR 4배 실험과 같은 s1 출발 모델, block3·4·5, 목표 범주 그래디언트 기반 K=6,498 선택, 10에폭을 사용합니다. 손실 가중치만 1로 바꿔 일반 추가 학습의 변화를 비교합니다. `loss=weighted, weight=1`은 모든 범주의 손실을 동일하게 반영하면서 4배 실험의 파라미터 선택 기준을 유지합니다. `loss=plain`은 선택용 그래디언트 기준도 바꾸므로 이번 대조 조건과 다릅니다.
+
+```bash
+.venv-ft/bin/python -u project/scripts/run_block345_weight1.py > project/results/block345_s1_weight1_bn01_linear_console.log 2>&1
+.venv-ft/bin/python project/scripts/summarize_block345_weight1.py
+```
+
+실행 전 계획은 `predictions/block345_s1_v4_weight1.json`에 기록했습니다. 테스트셋은 사용하지 않습니다. 한 시드의 1배 회복량에는 일반 추가 학습과 BN 갱신 효과가 포함되며, 이를 통계적으로 확정된 노이즈 범위로 해석하지 않습니다.
+
 ## 기존 BN 고정·상수 학습률 결과
 
 pruning 0.7 일반 FT s1 모델에서 block3·4·5를 각각 독립적으로 학습한 결과입니다. 설정과 결과는 A파트 문서 형식에 맞춰 나눴습니다.
