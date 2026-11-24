@@ -1,0 +1,78 @@
+{
+  "version": 4,
+  "timestamp": "2026-11-24T10:41:39.173627+00:00",
+  "scope": "User-requested weight-one control; prior weight-four results observed; validation only",
+  "prior_observations": "Weight-four BN-updating linear-LR results for all three units are already known.",
+  "parent_model": "prune_ft_p07_s1",
+  "parent_sha256": "2b6dc83a58dd0220e11fd8c65f52c697c0a28851ecd983a03123bda0af3e84b7",
+  "split_sha256": "981fafe745e9509b981661e3c819aabd81e5d25769645fa484976b38ef79923b",
+  "targets": [
+    15,
+    8,
+    12
+  ],
+  "units": [
+    "block3",
+    "block4",
+    "block5"
+  ],
+  "k_candidate": 6498,
+  "lr": 0.001,
+  "epochs": 10,
+  "weight": 1,
+  "loss": "weighted",
+  "select": "grad",
+  "data_seed": 0,
+  "eval_split": "val",
+  "indicator": "Same target-only gradient top-K masks as weight-four run; weighted mode with weight=1 preserves selection basis",
+  "indicator_values": {
+    "block3": 0.3591643553227186,
+    "block4": 0.18523646891117096,
+    "block5": 0.16304712556302547
+  },
+  "predicted_rank": [
+    "block3",
+    "block4",
+    "block5"
+  ],
+  "comparison": "Hold parent, target-gradient selection masks, K, data seed, epochs, BN and LR fixed; change only training loss weight from 4 to 1. A single seed is a descriptive control, not a calibrated noise interval.",
+  "error_hypotheses": [
+    "Local gradient may not predict ten-epoch recovery; compare the fixed epoch-5 and epoch-10 measurements descriptively",
+    "Unit depth/size and learning fraction may confound rank",
+    "A single seed may yield unstable ground-truth ranking",
+    "BN running-statistics adaptation can change recovery independently of the K selected parameters; compare descriptively to the previous protocol, with both BN and LR changed"
+  ],
+  "source_git_commit": "d978d1c52633b66e8c4101203476bfbc9bc49154",
+  "c_source_commit": "b77cc4b61e39dd4353719f3dc5bb40e87ccf508d",
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common.py": "fab42f2e2abec663db452463ff7c1a3160562a7182c57093fe1e169c8bc0fb2e",
+    "data.py": "39c1e7cd16270130e001ea7e8539685fb30b95acd7aa874b3c8b6fafef781fe7",
+    "final_eval.py": "2b2609bdf10e7739d53783bd13c81d227e21097463db2a83836d5666720a5ba8",
+    "gt_setup.py": "970c47665a2923a69ebecffe9f5150a052f147652818546b1d8eb697bd4da120",
+    "indicators.py": "0f7fba628187378a2b789d13f8a19e092a37cbc0fb0a4cc2313b416296a69a73",
+    "indicators_k.py": "cc12bd939b5aa63da06c6345e917b4e2bcf5d92ad7a130bc6d29d7996eb13753",
+    "model.py": "aa914e28c6983c944f7df6767a5d62213830f3a0d8978538e2fb12c45fa819b6",
+    "prune.py": "24881708f915c9adfbaf06c3b3bfdcec2c9425bb000c1ffd017e4a17484ab2a7",
+    "run.py": "6b3cb06a90783ca69888ee9b996ff4e6100744ff1319dc454b36e44e3808c19e",
+    "train.py": "ef04c5af86f1f94fe435742ade0b4b9811c3b1559eefce2d735de780c10f8ab2",
+    "units.py": "3dd947be8cc5fee66103f457647febd435616bd54cdd6136fa884bf08d894adc",
+    "update_mask.py": "486ea6ee4d507b8550694f49ae368c38b15b47853877647c642ed1949d0854ee",
+    "verify.py": "671f1f870b14e8da93b6ebc2c726745f459c3916109aeebb9a4b14dc7d0a744e"
+  },
+  "environment": {
+    "python": "3.13.2",
+    "torch": "2.9.1",
+    "device": "cpu",
+    "threads": 4
+  },
+  "dataset_source": "https://data.brainchip.com/dataset-mirror/cifar100/cifar-100-python.tar.gz",
+  "dataset_archive_md5": "eb9058c3a382ffc7106e4002c42a8d85",
+  "previous_prediction": "predictions/block345_s1_v3.json",
+  "previous_results_commit": "c2a63af",
+  "runner_sha256": "9b4d0e7caba58dabb9da76a11fac7301ae1dc6bf8f87f6ae555a3e7233f7d6bd",
+  "freeze_bn_stats": false,
+  "bn_momentum": 0.1,
+  "lr_schedule": "linear",
+  "lr_formula": "initial_lr * (1 - completed_steps / total_steps), after optimizer.step"
+}
