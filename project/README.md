@@ -1,5 +1,19 @@
 # JH D파트 추가 파인튜닝
 
+## BN 통계 갱신·선형 학습률 재실험
+
+2026-11-22 요청한 수정 조건으로 block3·4·5를 각각 10에폭 재학습했습니다. 검증셋 목표 범주 정확도는 block3 68.133%, block4 68.000%, block5 68.000%이며 출발 모델은 66.800%입니다. 전체 정확도는 각각 70.440%, 70.380%, 70.360%로 출발 모델 70.720%보다 낮습니다. 테스트셋은 사용하지 않았습니다.
+
+[새 실행 결과](docs/D_BN갱신_선형LR_재실험결과.md) · [새 구조화 요약](results/block345_bn01_linear_summary.json) · [새 manifest](results/block345_bn01_linear_manifest.json) · [새 실행 로그](results/block345_s1_bn01_linear_console.log)
+
+새 결과만 검증하고 문서를 재생성하려면 저장소 루트에서 다음을 실행합니다.
+
+```bash
+.venv-ft/bin/python project/scripts/summarize_block345_bn_linear.py
+```
+
+## 기존 BN 고정·상수 학습률 결과
+
 pruning 0.7 일반 FT s1 모델에서 block3·4·5를 각각 독립적으로 학습한 결과입니다. 설정과 결과는 A파트 문서 형식에 맞춰 나눴습니다.
 
 - [실험 설정](docs/D_실험설정.md)
@@ -9,15 +23,15 @@ pruning 0.7 일반 FT s1 모델에서 block3·4·5를 각각 독립적으로 학
 - [산출물 manifest](results/block345_manifest.json)
 - [실행 로그](results/block345_s1_console.log)
 
-## 결과만 재생성하기
+## 기존 조건 결과만 재생성하기
 
-저장소 루트에서 다음 명령을 실행합니다. 저장된 JSON·NPZ와 검증 라벨로 문서·요약·manifest를 재생성하며 모델을 학습하거나 테스트셋을 읽지 않습니다.
+저장소 루트에서 다음 명령을 실행합니다. 11월 18일의 BN 고정·상수 LR JSON·NPZ와 검증 라벨로 문서·요약·manifest를 재생성하며 모델을 학습하거나 테스트셋을 읽지 않습니다.
 
 ```bash
 .venv-ft/bin/python project/scripts/summarize_block345.py
 ```
 
-## 같은 조건으로 다시 학습하기
+## 수정한 조건으로 학습하기
 
 저장소 루트에서 Python 3.13 가상환경을 준비합니다. C파트 코드는 이 브랜치의 `src/`에 포함돼 있습니다.
 
@@ -36,7 +50,7 @@ python3.13 -m venv .venv-ft
 .venv-ft/bin/python -u project/scripts/run_block345.py
 ```
 
-명령은 CPU 4스레드에서 block3·4·5를 각각 10에폭 실행합니다. 기존에 같은 설정의 결과 JSON이 있으면 건너뛰므로 현재 브랜치에서는 세 결과를 재학습하지 않습니다. 새 실험 조건으로 바꾸려면 새 예측 버전·결과 경로를 사용하고 기존 결과는 보존합니다.
+명령은 CPU 4스레드에서 block3·4·5를 각각 10에폭 실행합니다. 2026-11-22 수정 조건은 BN 통계 갱신(momentum 0.1), 학습률 0.001 → 0 선형 감소입니다. 새 결과 ID에는 `_bn0.1_linear`가 붙으며, 같은 새 조건 결과가 있을 때만 건너뜁니다. 기존 결과는 보존합니다. 실행 전 후속 실험의 예측 기록을 새 버전에 남겨야 합니다. 재실험 계획은 `predictions/block345_s1_v3.json`에 기록했으며, 수정 조건의 세 실행을 모두 완료했습니다.
 
 모델은 `checkpoints/`, 원본 측정은 `results/gt_setup/prune_ft_p07_s1/`에 저장됩니다. 체크포인트는 Git에 포함되지 않으며 `results/block345_manifest.json`의 상대 경로·파일 해시로 확인합니다. 원본 실행 JSON의 절대 경로는 당시 PC 기준입니다.
 

@@ -15,9 +15,9 @@
            python -m src.gt_setup schedule --root . --model prune_ft_s1 --seeds 5
 
 설계 [문서] = 가이드 문서 그대로, [C] = C의 indicators_k 짧은 FT와 같게 맞춘 값, [임의] = D가 정한 값
-- 학습 조건 [C]: SGD(momentum·weight decay는 configs/reference.json), 배치 128, A와 같은 증강, BN은 학습 모드 + running 통계 고정,
-  상위범주 가중 손실 (ce·w).sum()/w.sum(). 학습률은 상수 [C] — 그래서 한 번 학습하면서 중간 시점마다 평가해 에폭 후보를 한꺼번에 본다.
-- 마스킹 [C]: update_mask.make_masks + UpdateMask(마스크 밖 복원, BN 통계 고정). 매 실행 후 마스크 밖이 정말 그대로인지 직접 확인한다.
+- 학습 조건 [C]: SGD(momentum·weight decay는 configs/reference.json), 배치 128, A와 같은 증강, BN은 학습 모드 + running 통계 갱신(momentum 0.1),
+  상위범주 가중 손실 (ce·w).sum()/w.sum(). 학습률은 전체 스텝에 걸쳐 초기값에서 0까지 선형 감소한다. 중간 평가는 해당 전체 길이 스케줄의 관찰이며 짧은 독립 실행과 같지 않다.
+- 마스킹 [C]: update_mask.make_masks + UpdateMask(마스크 밖 복원, BN 통계 갱신 허용). 매 실행 후 마스크 밖이 정말 그대로인지 직접 확인한다.
 - 채널 선택 (select): 'grad'(기본) = 학습 전 목표 손실 그래디언트의 채널 에너지(제곱합)가 큰 순서로 K개 [C].
   그래디언트는 C의 지표(indicators_k.topk_grad, BN 학습 모드)와 같은 계산: 검증셋 목표 범주(가중 학습) 또는 전체 범주(일반 학습)
   평균 손실. 그래서 지표가 잰 K개와 정답 실험이 학습하는 K개가 같다(실행마다 에너지 일치를 확인).
@@ -65,12 +65,24 @@ class Spec:
     max_epochs: float = 20
     select: str = 'grad'       # 'grad' = 그래디언트 에너지 큰 채널 [C] / 'random' = 무작위 채널 (1차 방식)
 
+    freeze_bn_stats: bool = False
+    bn_momentum: float = 0.1
+    lr_schedule: str = 'linear'
+
+    def __post_init__(self):
+        if self.lr_schedule not in ('linear', 'constant'):
+            raise ValueError('lr_schedule: linear 또는 constant')
+        if not 0 <= self.bn_momentum <= 1 or self.lr < 0 or self.max_epochs <= 0:
+            raise ValueError('BN momentum은 [0, 1], lr은 0 이상, max_epochs는 양수여야 합니다')
+
     @property
     def run_id(self) -> str:
         t = '-'.join(map(str, self.targets))
         w = f'w{self.weight:g}' if self.loss == 'weighted' else 'plain'
         sel = '_sg' if self.select == 'grad' else ''               # 무작위(1차) 결과 파일 이름은 그대로 둔다
-        return f'{self.unit}_k{self.k}_lr{self.lr:g}_{w}_t{t}_e{self.max_epochs:g}{sel}'
+        policy = '' if self.freeze_bn_stats and self.lr_schedule == 'constant' else (
+            f'_bn{"fixed" if self.freeze_bn_stats else format(self.bn_momentum, "g")}_{self.lr_schedule}')
+        return f'{self.unit}_k{self.k}_lr{self.lr:g}_{w}_t{t}_e{self.max_epochs:g}{sel}{policy}'
 
 
 def pick_device(device=None) -> torch.device:
@@ -192,22 +204,26 @@ def train_one(model, spec: Spec, train, val, cfg, device, steps_per_epoch, verif
     assert count_updated(masks) == spec.k
     before = {n: p.detach().clone() for n, p in model.named_parameters()} if verify else None
     buffers_before = {n: b.detach().clone() for n, b in model.named_buffers()} if verify else None
-    um = UpdateMask(model, masks)
+    if not spec.freeze_bn_stats:
+        for mod in model.modules():
+            if isinstance(mod, torch.nn.BatchNorm2d):
+                mod.momentum = spec.bn_momentum
+    um = UpdateMask(model, masks, freeze_bn_stats=spec.freeze_bn_stats)
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.SGD(params, lr=spec.lr, momentum=cfg.get('momentum', 0.9), weight_decay=cfg.get('weight_decay', 5e-4))
-    um.attach(opt)                                                 # 스케줄러 없음(상수 학습률) [C]
+    um.attach(opt)
     tgt = torch.tensor(list(spec.targets), device=xt.device)
 
     points = eval_steps(steps_per_epoch, spec.max_epochs)
     total = max(points)
     start = evaluate(model, xv, yv, cv, spec.targets, device)
     curve, corrects = [], [start['correct']]
-    curve.append(_row(0, 0.0, start, start, None))
+    curve.append(dict(_row(0, 0.0, start, start, None), lr=spec.lr))
     train_time, step = 0.0, 0
     if device.type == 'cuda':
         torch.cuda.reset_peak_memory_stats(device)
     try:
-        model.train()                                              # BN: 배치 통계, running 통계는 UpdateMask가 고정
+        model.train()                                              # 검증 이후 학습 모드에서만 BN 통계 갱신
         prev = start
         for xb, yb, cb in _batches(xt, yt, ct, cfg, total, DATA_SEED, BATCH):
             t0 = time.perf_counter()
@@ -226,10 +242,14 @@ def train_one(model, spec: Spec, train, val, cfg, device, steps_per_epoch, verif
                 torch.cuda.synchronize(device)
             train_time += time.perf_counter() - t0
             step += 1
+            if spec.lr_schedule == 'linear':
+                for group in opt.param_groups:
+                    group['lr'] = spec.lr * (1 - step / total)
             if step in points:
                 cur = evaluate(model, xv, yv, cv, spec.targets, device)
                 curve.append(_row(step, points[step], cur, start, detection_limit(prev['correct'][_tm(cv, spec)],
                                                                                cur['correct'][_tm(cv, spec)])))
+                curve[-1]['lr'] = opt.param_groups[0]['lr']
                 print(f'  {spec.unit} epoch {points[step]:g}: target {cur["target"]:.2f}% | overall {cur["overall"]:.2f}%', flush=True)
                 corrects.append(cur['correct'])
                 prev = cur
@@ -237,13 +257,19 @@ def train_one(model, spec: Spec, train, val, cfg, device, steps_per_epoch, verif
     finally:
         um.remove()
     peak = torch.cuda.max_memory_allocated(device) / 2**20 if device.type == 'cuda' else None
+    bn_changes = {}
     if verify:
         _verify_masked(model, before, masks)
         for n, b in model.named_buffers():
-            if not torch.equal(b, buffers_before[n]):
+            delta = (b - buffers_before[n]).abs().max().item()
+            bn_changes[n] = delta
+            if spec.freeze_bn_stats and delta != 0:
                 raise AssertionError(f'BN 버퍼가 바뀜: {n}')
+            if not spec.freeze_bn_stats and n.endswith('num_batches_tracked') and delta != step:
+                raise AssertionError(f'BN 배치 카운터 불일치: {n}')
     return {'curve': curve, 'corrects': np.stack(corrects), 'selected_energy': e_mask, 'sec_per_step': train_time / max(step, 1),
-            'sec_per_epoch': train_time / max(step, 1) * steps_per_epoch, 'peak_mem_mb': peak, 'steps': step}
+            'sec_per_epoch': train_time / max(step, 1) * steps_per_epoch, 'peak_mem_mb': peak, 'steps': step, 'final_lr': opt.param_groups[0]['lr'],
+            'bn_buffer_max_abs_changes': bn_changes}
 
 
 def _tm(coarse, spec):
@@ -274,7 +300,8 @@ def _verify_masked(model, before, masks):
 
 # ----------------------------------------------------------------------------- 측정(그리드)
 def run(root, model_name, targets, data_dir=None, units=('block0', 'block7', 'fc'), ks=(18432,), lrs=(0.01, 0.001),
-        max_epochs=20, loss='weighted', weight=WEAK_WEIGHT, device=None, overwrite=False, select='grad'):
+        max_epochs=20, loss='weighted', weight=WEAK_WEIGHT, device=None, overwrite=False, select='grad',
+        freeze_bn_stats=False, bn_momentum=0.1, lr_schedule='linear'):
     """단위 × K × 학습률 조합마다 한 번씩 학습. 이미 있는 결과는 건너뛴다(overwrite=True면 다시).
     select='grad'(기본): 채널을 그래디언트 에너지 순으로 고른다 [C]. 'random': 1차 방식(무작위)."""
     from .units import build_units
@@ -299,7 +326,8 @@ def run(root, model_name, targets, data_dir=None, units=('block0', 'block7', 'fc
           f'목표 범주 {list(targets)} | 결과 {out}')
     if select not in ('grad', 'random'):
         raise ValueError("select는 'grad' 또는 'random'")
-    specs = [Spec(model_name, u, k, lr, tuple(int(t) for t in targets), loss, weight, max_epochs, select)
+    specs = [Spec(model_name, u, k, lr, tuple(int(t) for t in targets), loss, weight, max_epochs, select,
+                  freeze_bn_stats, bn_momentum, lr_schedule)
              for k in ks for u in units for lr in lrs]
     scores = None
     todo = [s for s in specs if sizes[s.unit] >= s.k and (overwrite or not (out / f'{s.run_id}.json').exists())]
@@ -396,6 +424,11 @@ def _select(runs, targets=None, max_epochs=None, loss=None, select=None):
         raise ValueError(f"채널 선택 '{select}'의 결과가 없음")
     me = max_epochs or max(r['spec']['max_epochs'] for r in rs)
     rs = [r for r in rs if r['spec']['max_epochs'] == me]
+    policies = {(r['spec'].get('freeze_bn_stats', True),
+                 None if r['spec'].get('freeze_bn_stats', True) else r['spec'].get('bn_momentum', 0.1),
+                 r['spec'].get('lr_schedule', 'constant')) for r in rs}
+    if len(policies) > 1:
+        raise ValueError('BN/LR 정책이 다른 결과는 합산할 수 없습니다. 결과 폴더를 분리하세요.')
     skipped = len(runs) - len(rs)
     return rs, {'targets': list(targets), 'max_epochs': me, 'loss': loss, 'select': select, 'skipped_other_runs': skipped}
 
@@ -702,6 +735,9 @@ def main():
     a.add_argument('--device', default=None)
     a.add_argument('--overwrite', action='store_true')
     a.add_argument('--select', choices=['grad', 'random'], default='grad', help='채널 선택: 그래디언트 에너지 순(기본) 또는 무작위(1차 방식)')
+    a.add_argument('--freeze-bn-stats', action='store_true', help='이전 BN 고정 조건 재현')
+    a.add_argument('--bn-momentum', type=float, default=0.1)
+    a.add_argument('--lr-schedule', choices=['linear', 'constant'], default='linear')
     b = sub.add_parser('analyze')
     b.add_argument('--root', default='.')
     b.add_argument('--model', required=True)
@@ -722,7 +758,8 @@ def main():
     sub.add_parser('selftest')
     x = ap.parse_args()
     if x.cmd == 'run':
-        run(x.root, x.model, x.targets, x.data_dir, x.units, x.ks, x.lrs, x.max_epochs, x.loss, x.weight, x.device, x.overwrite, x.select)
+        run(x.root, x.model, x.targets, x.data_dir, x.units, x.ks, x.lrs, x.max_epochs, x.loss, x.weight, x.device, x.overwrite, x.select,
+            x.freeze_bn_stats, x.bn_momentum, x.lr_schedule)
     elif x.cmd == 'analyze':
         analyze(x.root, x.model, lr=x.lr, targets=x.targets, select=x.select)
     elif x.cmd == 'merge':
