@@ -1,0 +1,170 @@
+{
+  "plan": {
+    "version": 1,
+    "timestamp": "2026-11-26T16:50:05.903472+00:00",
+    "scope": "User-requested follow-up: pruning 0.7 KD s3, weight 1 versus 4; validation only; not a blinded prediction test",
+    "prior_observations": "FT s1 block3/4/5 weight-one and weight-four results already observed. KD s3 recovery outcomes have not been run.",
+    "parent_model": "prune_kd_p07_s3",
+    "parent_sha256": "d9bc7ade3cec5de9f9885f13b2ca1998804d1114e585de1c2b7f08b99578812d",
+    "split_sha256": "981fafe745e9509b981661e3c819aabd81e5d25769645fa484976b38ef79923b",
+    "targets": [
+      15,
+      8,
+      12
+    ],
+    "units": [
+      "block3",
+      "block4",
+      "block5"
+    ],
+    "k_candidate": 6498,
+    "lr": 0.001,
+    "epochs": 10,
+    "loss": "weighted",
+    "select": "grad",
+    "data_seed": 0,
+    "eval_split": "val",
+    "indicator": "Same target-only gradient top-K masks as weight-four run; weighted mode with weight=1 preserves selection basis",
+    "comparison": "Same KD s3 parent, target-gradient masks, K, data seed 0, epochs, BN and LR; vary only training loss weight. Targets 15/8/12 carried over from FT reference, not reselected for KD. Model seed 3 identifies A checkpoint lineage; D batch/augmentation seed stays 0 as in existing controls.",
+    "error_hypotheses": [
+      "Local gradient may not predict ten-epoch recovery; compare the fixed epoch-5 and epoch-10 measurements descriptively",
+      "Unit depth/size and learning fraction may confound rank",
+      "A single seed may yield unstable ground-truth ranking",
+      "BN running-statistics adaptation can change recovery independently of the K selected parameters; compare descriptively to the previous protocol, with both BN and LR changed"
+    ],
+    "source_git_commit": "1c784ebed3a56f21ee37d7bc60445ea912b79713",
+    "c_source_commit": "b77cc4b61e39dd4353719f3dc5bb40e87ccf508d",
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "common.py": "fab42f2e2abec663db452463ff7c1a3160562a7182c57093fe1e169c8bc0fb2e",
+      "data.py": "39c1e7cd16270130e001ea7e8539685fb30b95acd7aa874b3c8b6fafef781fe7",
+      "final_eval.py": "2b2609bdf10e7739d53783bd13c81d227e21097463db2a83836d5666720a5ba8",
+      "gt_setup.py": "970c47665a2923a69ebecffe9f5150a052f147652818546b1d8eb697bd4da120",
+      "indicators.py": "0f7fba628187378a2b789d13f8a19e092a37cbc0fb0a4cc2313b416296a69a73",
+      "indicators_k.py": "cc12bd939b5aa63da06c6345e917b4e2bcf5d92ad7a130bc6d29d7996eb13753",
+      "model.py": "aa914e28c6983c944f7df6767a5d62213830f3a0d8978538e2fb12c45fa819b6",
+      "prune.py": "24881708f915c9adfbaf06c3b3bfdcec2c9425bb000c1ffd017e4a17484ab2a7",
+      "run.py": "6b3cb06a90783ca69888ee9b996ff4e6100744ff1319dc454b36e44e3808c19e",
+      "train.py": "ef04c5af86f1f94fe435742ade0b4b9811c3b1559eefce2d735de780c10f8ab2",
+      "units.py": "3dd947be8cc5fee66103f457647febd435616bd54cdd6136fa884bf08d894adc",
+      "update_mask.py": "486ea6ee4d507b8550694f49ae368c38b15b47853877647c642ed1949d0854ee",
+      "verify.py": "671f1f870b14e8da93b6ebc2c726745f459c3916109aeebb9a4b14dc7d0a744e"
+    },
+    "environment": {
+      "python": "3.13.2",
+      "torch": "2.9.1",
+      "device": "cpu",
+      "threads": 4
+    },
+    "dataset_source": "https://data.brainchip.com/dataset-mirror/cifar100/cifar-100-python.tar.gz",
+    "dataset_archive_md5": "eb9058c3a382ffc7106e4002c42a8d85",
+    "freeze_bn_stats": false,
+    "bn_momentum": 0.1,
+    "lr_schedule": "linear",
+    "lr_formula": "initial_lr * (1 - completed_steps / total_steps), after optimizer.step",
+    "model_seed": 3,
+    "weights": [
+      1,
+      4
+    ],
+    "runner_sha256": "6bfde130c43c4a4c3000b9b253dbaaba50cf279aff65916df3743c3885ecc6f7",
+    "parent_release": "https://github.com/hyeonJu-521/OnDevice/releases/tag/pruning-0.7",
+    "parent_archive": "../experiment/downloads/OnDevice_A_pruning_0.7_handoff.zip",
+    "parent_archive_sha256": "3e6b7a3187d6f92b7eb9f173f6285b00e1486de468c39187bc603dee3606d88c"
+  },
+  "plan_sha256": "55350d0c98a23315e4e3bef16cd6b2660c0b867c8297d5d878ea7e56a24a80b7",
+  "artifacts": [
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear.json",
+      "sha256": "7133831022350fb5d7a3548b1a2cdb639a21ab47fae71a4acfe0a1d33b748f0f",
+      "bytes": 8296
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear.npz",
+      "sha256": "d12faa92017550958e48ced31b585727e394f5b6010470c6a905c32553369774",
+      "bytes": 6560
+    },
+    {
+      "path": "checkpoints/prune_kd_p07_s3_block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear.pt",
+      "sha256": "febc511bf28181188d3aea3e929f8beed4bf3075a356c15228e8ee0c3ec2554c",
+      "bytes": 4071819
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear.json",
+      "sha256": "9c45034ec9e1a6c1cdde1b65173ae56f274e72f95a78d32c6a2140eadcdc70dd",
+      "bytes": 8298
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear.npz",
+      "sha256": "32310293427a9c766ec2b30a428d1f7860f2c19cb2c7e9e09c54e389dba791b2",
+      "bytes": 6631
+    },
+    {
+      "path": "checkpoints/prune_kd_p07_s3_block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear.pt",
+      "sha256": "907a0819300c4193fbc98709f1193d856154d9183b316ddec073bace550464c5",
+      "bytes": 4071819
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear.json",
+      "sha256": "90d89d9b2b14befb11c5943eda2df92833c2c9c34e70800e46069231b11b150a",
+      "bytes": 8296
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear.npz",
+      "sha256": "6039387d510ab7221e0e41e7fc359d2c9a52546713686aa4ff5fdc3448ac9293",
+      "bytes": 6612
+    },
+    {
+      "path": "checkpoints/prune_kd_p07_s3_block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear.pt",
+      "sha256": "f60ff0a20eeb3fceb841e1b791709f63c51250b3b700b8ee7220e17fd42337c9",
+      "bytes": 4071819
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear.json",
+      "sha256": "62f2d0c2bda423e1f8ef8ec3b3e52f7a6d69bdae1340f89b8e7580b8e23aeeec",
+      "bytes": 8304
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear.npz",
+      "sha256": "c8f6554ed0f7038680e52a281bc3a5a403db3e1524a1c2af734bbf2911a01591",
+      "bytes": 6524
+    },
+    {
+      "path": "checkpoints/prune_kd_p07_s3_block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear.pt",
+      "sha256": "23e065779c45d8ea0c3e6d07b2af197be101358b0c5d15873fa2a5f15631edf1",
+      "bytes": 4071819
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear.json",
+      "sha256": "6195070dbf92975e09f67477695c1b2d53bf5ccfaa3dbe56ab37ae6897a5c2ec",
+      "bytes": 8301
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear.npz",
+      "sha256": "415487e624621d8239b07729eacbf7ddc7e0679fda17d8dde861c616fd8d7c89",
+      "bytes": 6529
+    },
+    {
+      "path": "checkpoints/prune_kd_p07_s3_block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear.pt",
+      "sha256": "343d1ccdcdc7e07ca56d2d7404ae0605e07d0d19ddff1b756e7014a7df59555c",
+      "bytes": 4071819
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear.json",
+      "sha256": "30cc925a05ead3eab79232135532afad5940c394bac07c8ba5006cdd646d54f8",
+      "bytes": 8307
+    },
+    {
+      "path": "results/gt_setup/prune_kd_p07_s3/block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear.npz",
+      "sha256": "2083339cd2159eb737cde0275a4b3b436e428a60014aa45225c4b1106789751d",
+      "bytes": 6532
+    },
+    {
+      "path": "checkpoints/prune_kd_p07_s3_block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear.pt",
+      "sha256": "287a7208af45ccbfbbdd019e1df641e95e1ba3bba61dd554350d4d937f594b58",
+      "bytes": 4071819
+    }
+  ],
+  "torch_version": "2.9.1",
+  "summary_sha256": "9321e104de43cde13addcb0298d0e41d301b01321ffea372ff763fb6e2b18686"
+}

@@ -1,5 +1,20 @@
 # JH D파트 추가 파인튜닝
 
+## prune_kd 0.7 s3 가중 1배·4배 비교
+
+6회 실행과 산출물 검증을 완료했습니다. 1배 대비 4배의 목표 범주 정확도 차이는 block3 +0.000%p, block4 +0.267%p, block5 +0.800%p입니다. 가장 큰 회복은 block5·4배의 +0.667%p이며, 한 시드의 검증 결과입니다.
+
+[실행 결과](docs/D_KD07_s3_가중1배4배_실험결과.md) · [구조화 요약](results/block345_kd_p07_s3_bn01_linear_summary.json) · [manifest](results/block345_kd_p07_s3_bn01_linear_manifest.json)
+
+기존 대조군과 같은 block3·4·5, K 후보 6,498, 10에폭, 목표 범주 15·8·12, BN 갱신(momentum 0.1), LR 0.001 → 0 선형 감소를 사용합니다. 출발 모델은 A의 pruning 0.7 릴리스에 포함된 `prune_kd_s3.pt`이며 로컬 이름은 `prune_kd_p07_s3.pt`입니다. 모델 학습 시드는 3, 배치·증강 시드는 기존 비교와 같은 0입니다. 목표 범주는 FT 기준을 재사용하며 KD에서 다시 선택하지 않습니다. 검증셋만 평가합니다.
+
+```bash
+.venv-ft/bin/python -u project/scripts/run_block345_kd_s3.py > project/results/block345_kd_p07_s3_bn01_linear_console.log 2>&1
+.venv-ft/bin/python project/scripts/summarize_block345_kd_s3.py
+```
+
+실행 전 계획은 `predictions/block345_kd_p07_s3_v1.json`입니다. 두 가중치 모두 `loss=weighted, select=grad`를 사용해 같은 목표 범주 그래디언트로 K를 선택합니다. KD로 학습된 출발 모델에 가중 CE 추가 학습을 수행하며, 추가 학습 중 교사 KD 손실은 사용하지 않습니다. 기존 FT 출발 조건과 결과는 별도로 보존합니다.
+
 ## BN 통계 갱신·선형 학습률 재실험
 
 2026-11-22 요청한 수정 조건으로 block3·4·5를 각각 10에폭 재학습했습니다. 검증셋 목표 범주 정확도는 block3 68.133%, block4 68.000%, block5 68.000%이며 출발 모델은 66.800%입니다. 전체 정확도는 각각 70.440%, 70.380%, 70.360%로 출발 모델 70.720%보다 낮습니다. 테스트셋은 사용하지 않았습니다.
