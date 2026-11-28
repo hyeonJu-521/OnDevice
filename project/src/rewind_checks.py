@@ -32,8 +32,8 @@ class Ctx:
         self.dw = {k: (self.thetaw[k] - self.theta0[k]).float() for k in params}
         self.dp = {k: (self.thetap[k] - self.theta0[k]).float() for k in params}
         self.scores = R.unit_scores(self.dw, self.dp, self.names)
-        self.cache = self.root / R.OUT_DIR / f'prune_ft_s{seed}'
-        self.out = Path(out) / f'prune_ft_s{seed}'
+        self.cache = self.root / R.OUT_DIR / f'{R.TAG}_s{seed}'
+        self.out = Path(out) / f'{R.TAG}_s{seed}'
         self.out.mkdir(parents=True, exist_ok=True)
         self.start = G.evaluate(self.model, self.xv, self.yv, self.cv, R.TARGETS, dev)
         self.base = json.loads((self.cache / 'ref_theta0.json').read_text(encoding='utf-8'))['val']
@@ -103,7 +103,7 @@ def save(out, name, obj):
 def part_size(root, seeds, out):
     rows = {}
     for s in seeds:
-        sc = json.loads((Path(root) / R.OUT_DIR / f'prune_ft_s{s}' / 'unit_scores.json').read_text(encoding='utf-8'))
+        sc = json.loads((Path(root) / R.OUT_DIR / f'{R.TAG}_s{s}' / 'unit_scores.json').read_text(encoding='utf-8'))
         p = [sc[u]['params'] for u in U]
         get = lambda k: [sc[u][k] for u in U]
         rows[s] = {
@@ -341,7 +341,10 @@ if __name__ == '__main__':
     ap.add_argument('--out', required=True)
     ap.add_argument('--seeds', type=int, nargs='+', default=[1, 2, 3, 4, 5])
     ap.add_argument('--parts', nargs='+', default=['size', 'depth', 'split', 'kraw', 'bn'])
+    ap.add_argument('--model', default='prune_ft', choices=list(R.MODELS))
+    ap.add_argument('--targets', type=int, nargs='+', default=None)
     a = ap.parse_args()
+    R.use_model(a.model, a.targets)
     dev = G.pick_device()
     for p in a.parts:
         print(f'===== {p} =====', flush=True)

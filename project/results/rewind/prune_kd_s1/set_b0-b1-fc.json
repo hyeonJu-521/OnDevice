@@ -1,0 +1,47 @@
+{
+ "run_id": "rew_set_b0-b1-fc_s1",
+ "seed": 1,
+ "kept_params": 28296,
+ "kept_ratio": 0.028334,
+ "bn_recalibrated": true,
+ "recal_steps": 200,
+ "val": {
+  "overall": 71.7,
+  "target": 70.8,
+  "other": 71.859,
+  "recovery": 2.4,
+  "other_change": -0.541,
+  "overall_change": -0.1,
+  "per_superclass": [
+   51.6,
+   69.6,
+   81.6,
+   72.8,
+   82.4,
+   78.4,
+   78.4,
+   71.6,
+   69.6,
+   80.8,
+   72.8,
+   72.8,
+   77.6,
+   63.6,
+   56.0,
+   65.2,
+   57.2,
+   70.4,
+   81.6,
+   80.0
+  ],
+  "recovery_recal": 1.2,
+  "other_change_recal": -0.494,
+  "overall_change_recal": -0.24
+ },
+ "units": [
+  "block0",
+  "block1",
+  "fc"
+ ],
+ "seconds": 72.3
+}
