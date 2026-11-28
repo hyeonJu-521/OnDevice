@@ -1,0 +1,38 @@
+{
+ "name": "set_b5-b6-fc",
+ "seed": 2,
+ "val": {
+  "overall": 71.66,
+  "target": 72.133,
+  "other": 71.576,
+  "recovery": 1.467,
+  "other_change": -0.494,
+  "overall_change": -0.2,
+  "per_superclass": [
+   47.6,
+   71.2,
+   82.4,
+   71.6,
+   80.0,
+   75.6,
+   82.0,
+   70.8,
+   72.8,
+   83.2,
+   76.8,
+   70.4,
+   79.2,
+   65.2,
+   51.6,
+   64.4,
+   54.4,
+   69.2,
+   83.6,
+   81.2
+  ],
+  "recovery_recal": 1.733,
+  "other_change_recal": -0.636,
+  "overall_change_recal": -0.28
+ },
+ "seconds": 95.4
+}

@@ -1,0 +1,45 @@
+{
+ "run_id": "rew_set_fc_s2",
+ "seed": 2,
+ "kept_params": 15300,
+ "kept_ratio": 0.01532,
+ "bn_recalibrated": true,
+ "recal_steps": 200,
+ "val": {
+  "overall": 71.78,
+  "target": 72.933,
+  "other": 71.576,
+  "recovery": 2.267,
+  "other_change": -0.494,
+  "overall_change": -0.08,
+  "per_superclass": [
+   48.8,
+   71.2,
+   82.4,
+   72.0,
+   79.6,
+   75.6,
+   82.0,
+   70.8,
+   72.4,
+   82.4,
+   76.8,
+   69.6,
+   80.4,
+   66.8,
+   51.2,
+   66.0,
+   54.0,
+   70.0,
+   82.8,
+   80.8
+  ],
+  "recovery_recal": 2.533,
+  "other_change_recal": -0.636,
+  "overall_change_recal": -0.16
+ },
+ "units": [
+  "fc"
+ ],
+ "seconds": 161.2
+}

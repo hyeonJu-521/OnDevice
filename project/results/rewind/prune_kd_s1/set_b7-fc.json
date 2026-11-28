@@ -1,0 +1,46 @@
+{
+ "run_id": "rew_set_b7-fc_s1",
+ "seed": 1,
+ "kept_params": 431172,
+ "kept_ratio": 0.431749,
+ "bn_recalibrated": true,
+ "recal_steps": 200,
+ "val": {
+  "overall": 71.54,
+  "target": 72.267,
+  "other": 71.412,
+  "recovery": 3.867,
+  "other_change": -0.988,
+  "overall_change": -0.26,
+  "per_superclass": [
+   50.4,
+   69.6,
+   80.8,
+   72.8,
+   82.8,
+   77.2,
+   78.4,
+   70.4,
+   69.6,
+   80.4,
+   72.4,
+   71.6,
+   80.4,
+   63.2,
+   56.4,
+   66.8,
+   56.8,
+   70.4,
+   81.2,
+   79.2
+  ],
+  "recovery_recal": 2.667,
+  "other_change_recal": -0.941,
+  "overall_change_recal": -0.4
+ },
+ "units": [
+  "block7",
+  "fc"
+ ],
+ "seconds": 93.2
+}

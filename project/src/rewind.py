@@ -24,9 +24,22 @@ K_BUDGET = 6498
 K_CRITS = ('mag', 'diffract', 'rand')
 OUT_DIR = 'results/rewind'
 
-START = 'prune_ft_s{s}'
-WEIGHTED = 'recover_weighted_ep10_s{s}_e10'
-PLAIN = 'recover_plain_ep10_s{s}_e10'
+MODELS = {
+    'prune_ft': ('prune_ft_s{s}', 'recover_weighted_ep10_s{s}_e10', 'recover_plain_ep10_s{s}_e10'),
+    'prune_kd': ('prune_kd_s{s}', 'kd_recover_weighted_ep10_s{s}_e10', 'kd_recover_plain_ep10_s{s}_e10'),
+}
+TAG = 'prune_ft'
+NAME = TAG
+START, WEIGHTED, PLAIN = MODELS[TAG]
+
+
+def use_model(tag, targets=None):
+    global TAG, NAME, START, WEIGHTED, PLAIN, TARGETS
+    TAG = tag
+    START, WEIGHTED, PLAIN = MODELS[tag]
+    if targets:
+        TARGETS = tuple(targets)
+    NAME = tag if TARGETS == (15, 8, 12) else f"{tag}_t{'-'.join(map(str, TARGETS))}"
 
 
 def _state(root, name):
@@ -209,7 +222,7 @@ def run_seed(root, seed, data_dir=None, device=None, ratios=RATIOS, spec_fracs=S
     if test:
         from src.block_ft import load_test
         tst = load_test(root, data_dir)
-    out = Path(out_dir) if out_dir else root / OUT_DIR / f'prune_ft_s{seed}'
+    out = Path(out_dir) if out_dir else root / OUT_DIR / f'{NAME}_s{seed}'
     out.mkdir(parents=True, exist_ok=True)
 
     theta0 = _state(root, START.format(s=seed))
@@ -339,7 +352,7 @@ def summarize(root, seeds=(1, 2, 3, 4, 5), write=True):
     root = Path(root)
     res = {'per_seed': {}, 'mean': {}}
     for s in seeds:
-        out = root / OUT_DIR / f'prune_ft_s{s}'
+        out = root / OUT_DIR / f'{NAME}_s{s}'
         if not (out / 'orders.json').exists():
             continue
         od = json.loads((out / 'orders.json').read_text(encoding='utf-8'))
@@ -375,7 +388,7 @@ def summarize(root, seeds=(1, 2, 3, 4, 5), write=True):
         tag = f'p{p * 100:g}'
         a, b, used = [], [], []
         for s in res['per_seed']:
-            out = root / OUT_DIR / f'prune_ft_s{s}'
+            out = root / OUT_DIR / f'{NAME}_s{s}'
             fa, fb = out / f'mag_{tag}.npz', out / f'rand_{tag}.npz'
             if fa.exists() and fb.exists():
                 a.append(np.load(fa)['corrects']); b.append(np.load(fb)['corrects']); used.append(s)
@@ -392,7 +405,7 @@ def summarize(root, seeds=(1, 2, 3, 4, 5), write=True):
            + [f'{m}_p{p * 100:g}' for p in RATIOS for m in ('mag', 'rand')] + [f'spec_f{f * 100:g}' for f in SPEC_FRACS])
     for i in ids:
         vs = [json.loads(f.read_text(encoding='utf-8'))['val'] for s in res['per_seed']
-              for f in [root / OUT_DIR / f'prune_ft_s{s}' / f'{i}.json'] if f.exists()]
+              for f in [root / OUT_DIR / f'{NAME}_s{s}' / f'{i}.json'] if f.exists()]
         if vs:
             runs[i] = {k: {'mean': float(np.mean([v[k] for v in vs])), 'std': float(np.std([v[k] for v in vs]))}
                        for k in ('recovery', 'recovery_recal', 'other_change', 'other_change_recal') if k in vs[0]}
@@ -403,7 +416,7 @@ def summarize(root, seeds=(1, 2, 3, 4, 5), write=True):
         for u in UNITS:
             vs = []
             for s in res['per_seed']:
-                d = root / OUT_DIR / f'prune_ft_s{s}'
+                d = root / OUT_DIR / f'{NAME}_s{s}'
                 fk, fo = d / f'k{K_BUDGET}_{crit}_{u}.json', d / f'one_{u}.json'
                 if fk.exists():
                     vs.append(json.loads(fk.read_text(encoding='utf-8'))['val'])
@@ -418,14 +431,14 @@ def summarize(root, seeds=(1, 2, 3, 4, 5), write=True):
                 kb[crit][u]['n_seeds'] = len(vs)
     res['k_budget'] = kb
     if write:
-        (root / OUT_DIR / 'summary.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
+        (root / OUT_DIR / ('summary.json' if NAME == 'prune_ft' else f'summary_{NAME}.json')).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
     return res
 
 
 def add_recal_baseline(root, seeds=(1, 2, 3, 4, 5)):
     root = Path(root)
     for s in seeds:
-        out = root / OUT_DIR / f'prune_ft_s{s}'
+        out = root / OUT_DIR / f'{NAME}_s{s}'
         fb = out / 'ref_theta0.json'
         if not fb.exists():
             continue
@@ -457,7 +470,10 @@ if __name__ == '__main__':
     ap.add_argument('--device', default=None)
     ap.add_argument('--summarize', action='store_true', help='실행 없이 요약만')
     ap.add_argument('--backfill', action='store_true', help='기존 결과에 재계산 기준 값(*_recal) 채운 뒤 요약')
+    ap.add_argument('--model', default='prune_ft', choices=list(MODELS))
+    ap.add_argument('--targets', type=int, nargs='+', default=None)
     a = ap.parse_args()
+    use_model(a.model, a.targets)
     if a.backfill:
         add_recal_baseline(a.root)
     elif not a.summarize:
