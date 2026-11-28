@@ -1,0 +1,41 @@
+{
+ "name": "extra_units_bn",
+ "seed": 1,
+ "val": {
+  "overall": 71.64,
+  "target": 74.133,
+  "other": 71.2,
+  "recovery": 5.733,
+  "other_change": -1.2,
+  "overall_change": -0.16,
+  "per_superclass": [
+   52.0,
+   68.8,
+   80.4,
+   73.2,
+   82.4,
+   78.4,
+   76.0,
+   71.2,
+   70.8,
+   80.0,
+   72.0,
+   71.2,
+   80.8,
+   62.4,
+   55.6,
+   70.8,
+   56.4,
+   71.2,
+   80.8,
+   78.4
+  ],
+  "recovery_recal": 4.533,
+  "other_change_recal": -1.153,
+  "overall_change_recal": -0.3
+ },
+ "n_conv1": 513,
+ "n_bn": 2850,
+ "n_bn_layer4": 1520,
+ "seconds": 147.2
+}

@@ -1,0 +1,41 @@
+{
+ "name": "extra_only_conv1",
+ "seed": 3,
+ "val": {
+  "overall": 70.0,
+  "target": 65.467,
+  "other": 70.8,
+  "recovery": -1.2,
+  "other_change": 0.024,
+  "overall_change": -0.16,
+  "per_superclass": [
+   48.0,
+   70.8,
+   74.4,
+   71.2,
+   81.6,
+   76.4,
+   77.2,
+   72.0,
+   64.8,
+   80.8,
+   74.0,
+   69.6,
+   72.8,
+   64.8,
+   52.8,
+   58.8,
+   60.8,
+   71.6,
+   79.6,
+   78.0
+  ],
+  "recovery_recal": -0.133,
+  "other_change_recal": 0.024,
+  "overall_change_recal": 0.0
+ },
+ "n_conv1": 513,
+ "n_bn": 2850,
+ "n_bn_layer4": 1520,
+ "seconds": 81.9
+}

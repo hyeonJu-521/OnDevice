@@ -32,8 +32,8 @@ class Ctx:
         self.dw = {k: (self.thetaw[k] - self.theta0[k]).float() for k in params}
         self.dp = {k: (self.thetap[k] - self.theta0[k]).float() for k in params}
         self.scores = R.unit_scores(self.dw, self.dp, self.names)
-        self.cache = self.root / R.OUT_DIR / f'{R.TAG}_s{seed}'
-        self.out = Path(out) / f'{R.TAG}_s{seed}'
+        self.cache = self.root / R.OUT_DIR / f'{R.NAME}_s{seed}'
+        self.out = Path(out) / f'{R.NAME}_s{seed}'
         self.out.mkdir(parents=True, exist_ok=True)
         self.start = G.evaluate(self.model, self.xv, self.yv, self.cv, R.TARGETS, dev)
         self.base = json.loads((self.cache / 'ref_theta0.json').read_text(encoding='utf-8'))['val']
@@ -97,13 +97,14 @@ def order_of(score):
 
 def save(out, name, obj):
     Path(out).mkdir(parents=True, exist_ok=True)
+    name = name if R.NAME == 'prune_ft' else f'{name}_{R.NAME}'
     (Path(out) / f'{name}.json').write_text(json.dumps(obj, ensure_ascii=False, indent=1, default=float), encoding='utf-8')
 
 
 def part_size(root, seeds, out):
     rows = {}
     for s in seeds:
-        sc = json.loads((Path(root) / R.OUT_DIR / f'{R.TAG}_s{s}' / 'unit_scores.json').read_text(encoding='utf-8'))
+        sc = json.loads((Path(root) / R.OUT_DIR / f'{R.NAME}_s{s}' / 'unit_scores.json').read_text(encoding='utf-8'))
         p = [sc[u]['params'] for u in U]
         get = lambda k: [sc[u][k] for u in U]
         rows[s] = {
@@ -334,6 +335,22 @@ def part_nobn(root, seeds, data_dir, dev, out):
             ctx.run(f'nobn_{mname}_statsw', sdw, recal=lambda m: None, info={'bn': 'thetaw_stats'})
 
 
+def part_extra(root, seeds, data_dir, dev, out):
+    for s in seeds:
+        ctx = Ctx(root, s, data_dir, dev, out)
+        inside = {k for u in U for k in ctx.names[u]}
+        extra = [k for k in ctx.dw if k not in inside]
+        conv = [k for k in extra if k == 'conv1.weight']
+        bn = [k for k in extra if k not in conv]
+        late = [k for k in bn if k.startswith('layer4.')]
+        sets = {'units_conv1': sorted(inside) + conv, 'units_bn': sorted(inside) + bn,
+                'units_bn_layer4': sorted(inside) + late, 'only_conv1': conv, 'only_bn': bn}
+        info = {'n_conv1': sum(ctx.dw[k].numel() for k in conv), 'n_bn': sum(ctx.dw[k].numel() for k in bn),
+                'n_bn_layer4': sum(ctx.dw[k].numel() for k in late)}
+        for name, keys in sets.items():
+            ctx.run(f'extra_{name}', R.compose(ctx.theta0, {k: ctx.dw[k] for k in keys}), info=info)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
@@ -358,6 +375,8 @@ if __name__ == '__main__':
             part_kraw(a.root, a.seeds, a.data_dir, dev, a.out)
         elif p == 'bn':
             part_bn(a.root, a.seeds, a.data_dir, dev, a.out)
+        elif p == 'extra':
+            part_extra(a.root, a.seeds, a.data_dir, dev, a.out)
         elif p == 'nobn':
             part_nobn(a.root, a.seeds, a.data_dir, dev, a.out)
         elif p == 'fcrows':
