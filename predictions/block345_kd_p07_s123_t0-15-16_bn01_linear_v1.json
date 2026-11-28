@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "timestamp": "2026-11-28T12:19:41.305657+00:00",
+  "scope": "User-requested follow-up: pruning 0.7 KD model seeds 1/2/3, target coarse IDs 0/15/16, weighted CE 1 versus 4, block3/4/5; validation only, not a blinded prediction test",
+  "prior_observations": "FT s1 and KD s3 recovery results on targets 15/8/12 already observed; new targets supplied explicitly by user before these recovery runs.",
+  "model_seeds": [
+    1,
+    2,
+    3
+  ],
+  "targets": [
+    0,
+    15,
+    16
+  ],
+  "target_names": {
+    "0": "aquatic_mammals",
+    "15": "reptiles",
+    "16": "small_mammals"
+  },
+  "target_origin": "User-specified, not a fresh independent weak-group detection",
+  "units": [
+    "block3",
+    "block4",
+    "block5"
+  ],
+  "weights": [
+    1,
+    4
+  ],
+  "expected_runs": 18,
+  "k_candidate": 6498,
+  "lr": 0.001,
+  "epochs": 10,
+  "batch_size": 128,
+  "data_seed": 0,
+  "loss": "weighted CE: sum(ce*w)/sum(w); no teacher KD during recovery",
+  "select": "grad",
+  "freeze_bn_stats": false,
+  "bn_momentum": 0.1,
+  "lr_schedule": "linear",
+  "eval_split": "val",
+  "selection_basis": "Target-only gradient on validation targets 0/15/16; identical for weights one and four within each model seed; new masks for these new targets",
+  "comparison": "Inherit previous KD s3 recovery protocol except user-requested target IDs and model seeds. K is a comparison candidate, not the project-wide final decision. Ten-epoch follow-up; report fixed epoch-five intermediate observations separately from independent five-epoch runs.",
+  "prediction_status": "Descriptive paired control, no new directional rank prediction or success threshold claimed",
+  "error_hypotheses": [
+    "Local gradient may not predict ten-epoch recovery; compare the fixed epoch-5 and epoch-10 measurements descriptively",
+    "Unit depth/size and learning fraction may confound rank",
+    "A single seed may yield unstable ground-truth ranking",
+    "BN running-statistics adaptation can change recovery independently of the K selected parameters; compare descriptively to the previous protocol, with both BN and LR changed"
+  ],
+  "environment": {
+    "python": "3.13.2",
+    "torch": "2.9.1",
+    "device": "cpu",
+    "threads": 4
+  },
+  "source_git_commit": "6d4347c0511eede2e6784f9db41116de5932e59a",
+  "parent_release": "https://github.com/hyeonJu-521/OnDevice/releases/tag/pruning-0.7",
+  "parent_archive": "../experiment/downloads/OnDevice_A_pruning_0.7_handoff.zip",
+  "parent_archive_sha256": "3e6b7a3187d6f92b7eb9f173f6285b00e1486de468c39187bc603dee3606d88c",
+  "input_sha256": {
+    "project/src/final_eval.py": "2b2609bdf10e7739d53783bd13c81d227e21097463db2a83836d5666720a5ba8",
+    "project/src/run.py": "6b3cb06a90783ca69888ee9b996ff4e6100744ff1319dc454b36e44e3808c19e",
+    "project/src/units.py": "3dd947be8cc5fee66103f457647febd435616bd54cdd6136fa884bf08d894adc",
+    "project/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project/src/indicators.py": "0f7fba628187378a2b789d13f8a19e092a37cbc0fb0a4cc2313b416296a69a73",
+    "project/src/indicators_k.py": "cc12bd939b5aa63da06c6345e917b4e2bcf5d92ad7a130bc6d29d7996eb13753",
+    "project/src/model.py": "aa914e28c6983c944f7df6767a5d62213830f3a0d8978538e2fb12c45fa819b6",
+    "project/src/gt_setup.py": "970c47665a2923a69ebecffe9f5150a052f147652818546b1d8eb697bd4da120",
+    "project/src/common.py": "fab42f2e2abec663db452463ff7c1a3160562a7182c57093fe1e169c8bc0fb2e",
+    "project/src/train.py": "ef04c5af86f1f94fe435742ade0b4b9811c3b1559eefce2d735de780c10f8ab2",
+    "project/src/prune.py": "24881708f915c9adfbaf06c3b3bfdcec2c9425bb000c1ffd017e4a17484ab2a7",
+    "project/src/verify.py": "671f1f870b14e8da93b6ebc2c726745f459c3916109aeebb9a4b14dc7d0a744e",
+    "project/src/update_mask.py": "486ea6ee4d507b8550694f49ae368c38b15b47853877647c642ed1949d0854ee",
+    "project/src/data.py": "39c1e7cd16270130e001ea7e8539685fb30b95acd7aa874b3c8b6fafef781fe7",
+    "project/scripts/run_block345_kd_targets01516.py": "a66b69f905d503f2c736f0377807613b3432705114b7f50aef73c3433b4cf849",
+    "project/scripts/summarize_block345_kd_targets01516.py": "641173e8ecb85bbaf6b7327cfd0834d5b40ebbd31da6f1671fd8e97c9bd8129c",
+    "project/configs/reference.json": "6ddc35f8a11b379bc3759d21a19f50d1b28e042faad9267bd8d309a39f759d18",
+    "project/data/cifar-100-python/train": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+    "project/data/cifar-100-python/meta": "a5d4786345c961390f865e93b434dbd5c6904ce880667e0cb888c97d449f28b9",
+    "project/splits/test_indices.npy": "3e7d12429f219ff5b6814ff1948c5b0e771431218bfb55b619b183b1e1264c51",
+    "project/splits/test_labels.npy": "7827272d0fbeee517a81b235f35fae2128af64393371c2fdde1c8f9a638e4a1a",
+    "project/splits/val_coarse_labels.npy": "9ca4cdc9b35459ec4361c46a0b5162b77e0283e4b5221d35ccc99b41b2207e2a",
+    "project/splits/val_indices.npy": "a78419e81a94b892c0d1f4e2f95ea6b58d4f0104a2ddd4bc7c8c374c98e5230f",
+    "project/splits/val_labels.npy": "b470050d863f81b9dd79cc8840772352b1019429b7168fd0a251d6c70bb3f9e0",
+    "project/splits/split_v1.npz": "981fafe745e9509b981661e3c819aabd81e5d25769645fa484976b38ef79923b",
+    "project/splits/coarse_map.json": "00730958d22beba22dedadf2da260599c744eb4f6f183f21bdc29b9b5cbdf33a",
+    "project/checkpoints/prune_kd_p07_s1.pt": "9c39012accaf33a434eecc24a30bf654b99cd41a03615d4d4dc357d2a390c7aa",
+    "project/checkpoints/prune_kd_p07_s2.pt": "5c49ac94d85516b9a61a3f18bceac740dee206fa9188dd95f040951b7ee49e0b",
+    "project/checkpoints/prune_kd_p07_s3.pt": "d9bc7ade3cec5de9f9885f13b2ca1998804d1114e585de1c2b7f08b99578812d"
+  }
+}

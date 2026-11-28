@@ -1,5 +1,18 @@
 # JH D파트 추가 파인튜닝
 
+## KD 3시드: 목표 범주 0·15·16, 가중 1배·4배 (2026-11-28)
+
+사용자 요청 후속 비교는 s1~s3 × block3·4·5 × 가중치 1·4의 총 18회입니다. 목표는 수생 포유류(0)·파충류(15)·작은 포유류(16)입니다. 기존과 같은 K 후보 6,498, 10에폭, BN momentum 0.1 갱신, LR 0.001→0 선형 감소, 배치·증강 시드 0을 사용합니다. 검증셋만 평가하고, KD 체크포인트에 가중 CE로 추가 학습합니다.
+
+```bash
+.venv-ft/bin/python project/scripts/run_block345_kd_targets01516.py --check
+.venv-ft/bin/python -u project/scripts/run_block345_kd_targets01516.py > project/results/block345_kd_p07_s123_t0-15-16_bn01_linear_console.log 2>&1
+```
+
+[실행 전 계획](../predictions/block345_kd_p07_s123_t0-15-16_bn01_linear_v1.json) · [진행 상태](results/block345_kd_p07_s123_t0-15-16_bn01_linear_status.json) · [로그](results/block345_kd_p07_s123_t0-15-16_bn01_linear_console.log)
+
+18회 완료 후 러너가 검증·집계를 자동 실행하여 `docs/D_KD07_s123_목표0-15-16_가중1배4배_실험결과.md`와 같은 접두사의 summary·manifest JSON을 생성합니다. 재실행은 검증된 기존 성공 결과만 건너뛰며 중복 동시 실행은 잠금으로 막습니다. 실행 중 중단된 조합은 처음부터 재학습하며, 완료한 조합은 보존합니다. 기존 `15·8·12` 결과와 별도입니다.
+
 ## prune_kd 0.7 s3 가중 1배·4배 비교
 
 6회 실행과 산출물 검증을 완료했습니다. 1배 대비 4배의 목표 범주 정확도 차이는 block3 +0.000%p, block4 +0.267%p, block5 +0.800%p입니다. 가장 큰 회복은 block5·4배의 +0.667%p이며, 한 시드의 검증 결과입니다.
