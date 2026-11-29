@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "pid": 14706,
+  "plan_sha256": "018f4aeeb97f37f2f6029bc4ee4b743974cd0f3af17a669a4db4f41055894359",
+  "started_at": "2026-11-28T12:20:38.140807+00:00",
+  "expected_runs": 18,
+  "completed_runs": 18,
+  "model_seed": 3,
+  "weight": 4,
+  "units": [
+    "block3",
+    "block4",
+    "block5"
+  ],
+  "updated_at": "2026-11-28T15:25:35.332625+00:00",
+  "finished_at": "2026-11-28T16:02:15.616934+00:00"
+}

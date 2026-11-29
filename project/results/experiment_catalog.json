@@ -1,0 +1,122 @@
+[
+  {
+    "id": "recovery_prune-ft_p07_s1_t15-8-12_w4_bn-fixed_lr-constant",
+    "model": "Prune FT 0.7",
+    "seeds": "s1",
+    "targets": "15·8·12",
+    "weights": "4배",
+    "bn": "고정",
+    "lr": "상수",
+    "runs": 3,
+    "report": "D_실행결과.md",
+    "prefix": "block345",
+    "log": "block345_s1_console.log",
+    "title": "회복 실험 결과 | Prune FT 0.7 | s1 | 목표 15·8·12 | 가중 4배 | BN 고정·LR 상수",
+    "units": [
+      "block3",
+      "block4",
+      "block5"
+    ],
+    "k_candidate": 6498,
+    "epochs": 10,
+    "eval_split": "val",
+    "summary_path": "results/block345_summary.json",
+    "report_path": "docs/D_실행결과.md"
+  },
+  {
+    "id": "recovery_prune-ft_p07_s1_t15-8-12_w4_bn-update_lr-linear",
+    "model": "Prune FT 0.7",
+    "seeds": "s1",
+    "targets": "15·8·12",
+    "weights": "4배",
+    "bn": "갱신",
+    "lr": "선형 감소",
+    "runs": 3,
+    "report": "D_BN갱신_선형LR_재실험결과.md",
+    "prefix": "block345_bn01_linear",
+    "log": "block345_s1_bn01_linear_console.log",
+    "title": "회복 실험 결과 | Prune FT 0.7 | s1 | 목표 15·8·12 | 가중 4배 | BN 갱신·LR 선형 감소",
+    "units": [
+      "block3",
+      "block4",
+      "block5"
+    ],
+    "k_candidate": 6498,
+    "epochs": 10,
+    "eval_split": "val",
+    "summary_path": "results/block345_bn01_linear_summary.json",
+    "report_path": "docs/D_BN갱신_선형LR_재실험결과.md"
+  },
+  {
+    "id": "recovery_prune-ft_p07_s1_t15-8-12_w1_bn-update_lr-linear",
+    "model": "Prune FT 0.7",
+    "seeds": "s1",
+    "targets": "15·8·12",
+    "weights": "1배",
+    "bn": "갱신",
+    "lr": "선형 감소",
+    "runs": 3,
+    "report": "D_가중1배_대조실험결과.md",
+    "prefix": "block345_weight1_bn01_linear",
+    "log": "block345_s1_weight1_bn01_linear_console.log",
+    "title": "회복 실험 결과 | Prune FT 0.7 | s1 | 목표 15·8·12 | 가중 1배 | BN 갱신·LR 선형 감소",
+    "units": [
+      "block3",
+      "block4",
+      "block5"
+    ],
+    "k_candidate": 6498,
+    "epochs": 10,
+    "eval_split": "val",
+    "summary_path": "results/block345_weight1_bn01_linear_summary.json",
+    "report_path": "docs/D_가중1배_대조실험결과.md"
+  },
+  {
+    "id": "recovery_prune-kd_p07_s3_t15-8-12_w1-vs-4_bn-update_lr-linear",
+    "model": "Prune KD 0.7",
+    "seeds": "s3",
+    "targets": "15·8·12",
+    "weights": "1배·4배",
+    "bn": "갱신",
+    "lr": "선형 감소",
+    "runs": 6,
+    "report": "D_KD07_s3_가중1배4배_실험결과.md",
+    "prefix": "block345_kd_p07_s3_bn01_linear",
+    "log": "block345_kd_p07_s3_bn01_linear_console.log",
+    "title": "회복 실험 결과 | Prune KD 0.7 | s3 | 목표 15·8·12 | 가중 1배·4배 | BN 갱신·LR 선형 감소",
+    "units": [
+      "block3",
+      "block4",
+      "block5"
+    ],
+    "k_candidate": 6498,
+    "epochs": 10,
+    "eval_split": "val",
+    "summary_path": "results/block345_kd_p07_s3_bn01_linear_summary.json",
+    "report_path": "docs/D_KD07_s3_가중1배4배_실험결과.md"
+  },
+  {
+    "id": "recovery_prune-kd_p07_s1-3_t0-15-16_w1-vs-4_bn-update_lr-linear",
+    "model": "Prune KD 0.7",
+    "seeds": "s1~s3",
+    "targets": "0·15·16",
+    "weights": "1배·4배",
+    "bn": "갱신",
+    "lr": "선형 감소",
+    "runs": 18,
+    "report": "D_KD07_s123_목표0-15-16_가중1배4배_실험결과.md",
+    "prefix": "block345_kd_p07_s123_t0-15-16_bn01_linear",
+    "log": "block345_kd_p07_s123_t0-15-16_bn01_linear_console.log",
+    "title": "회복 실험 결과 | Prune KD 0.7 | s1~s3 | 목표 0·15·16 | 가중 1배·4배 | BN 갱신·LR 선형 감소",
+    "units": [
+      "block3",
+      "block4",
+      "block5"
+    ],
+    "k_candidate": 6498,
+    "epochs": 10,
+    "eval_split": "val",
+    "summary_path": "results/block345_kd_p07_s123_t0-15-16_bn01_linear_summary.json",
+    "report_path": "docs/D_KD07_s123_목표0-15-16_가중1배4배_실험결과.md"
+  }
+]

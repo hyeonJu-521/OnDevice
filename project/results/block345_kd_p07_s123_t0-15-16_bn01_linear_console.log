@@ -1,0 +1,239 @@
+Preflight OK: 18 runs, targets=[0, 15, 16], validation only
+RUN seed=1 weight=1 units=['block3', 'block4', 'block5']
+[prune_kd_p07_s1] 장치 cpu | 학습 45,000장 = 352스텝/에폭 | 목표 범주 [0, 15, 16] | 결과 /Users/jungjihun/CODES/4-2sem/OnDevice/OnDevice/project/results/gt_setup/prune_kd_p07_s1
+채널 선택: 그래디언트 에너지 순 (기준 손실: 목표 범주 [0, 15, 16], 458초)
+  block3 epoch 0.25: target 57.73% | overall 71.70%
+  block3 epoch 0.5: target 57.73% | overall 71.78%
+  block3 epoch 1: target 57.60% | overall 71.54%
+  block3 epoch 2: target 57.87% | overall 71.60%
+  block3 epoch 3: target 58.13% | overall 71.96%
+  block3 epoch 5: target 57.47% | overall 71.66%
+  block3 epoch 7: target 57.47% | overall 71.86%
+  block3 epoch 10: target 58.67% | overall 71.90%
+(1/3) block3 K=6,498 lr=0.001: 회복 +0.40%p | 다른 범주 +0.07 | 전체 +0.12 | 68.3초/에폭
+  block4 epoch 0.25: target 57.60% | overall 71.68%
+  block4 epoch 0.5: target 57.60% | overall 71.72%
+  block4 epoch 1: target 57.60% | overall 71.58%
+  block4 epoch 2: target 58.40% | overall 71.70%
+  block4 epoch 3: target 58.00% | overall 72.02%
+  block4 epoch 5: target 57.87% | overall 71.78%
+  block4 epoch 7: target 58.13% | overall 71.94%
+  block4 epoch 10: target 59.20% | overall 72.12%
+(2/3) block4 K=6,498 lr=0.001: 회복 +0.93%p | 다른 범주 +0.23 | 전체 +0.34 | 51.1초/에폭
+  block5 epoch 0.25: target 57.60% | overall 71.66%
+  block5 epoch 0.5: target 57.73% | overall 71.70%
+  block5 epoch 1: target 57.60% | overall 71.64%
+  block5 epoch 2: target 58.27% | overall 71.66%
+  block5 epoch 3: target 58.40% | overall 72.02%
+  block5 epoch 5: target 57.47% | overall 71.74%
+  block5 epoch 7: target 58.27% | overall 72.08%
+  block5 epoch 10: target 58.40% | overall 71.82%
+(3/3) block5 K=6,498 lr=0.001: 회복 +0.13%p | 다른 범주 +0.02 | 전체 +0.04 | 45.5초/에폭
+RUN seed=1 weight=4 units=['block3', 'block4', 'block5']
+[prune_kd_p07_s1] 장치 cpu | 학습 45,000장 = 352스텝/에폭 | 목표 범주 [0, 15, 16] | 결과 /Users/jungjihun/CODES/4-2sem/OnDevice/OnDevice/project/results/gt_setup/prune_kd_p07_s1
+채널 선택: 그래디언트 에너지 순 (기준 손실: 목표 범주 [0, 15, 16], 422초)
+  block3 epoch 0.25: target 58.13% | overall 71.76%
+  block3 epoch 0.5: target 57.73% | overall 71.70%
+  block3 epoch 1: target 57.47% | overall 71.54%
+  block3 epoch 2: target 58.13% | overall 71.62%
+  block3 epoch 3: target 58.40% | overall 71.88%
+  block3 epoch 5: target 57.47% | overall 71.66%
+  block3 epoch 7: target 58.00% | overall 71.88%
+  block3 epoch 10: target 58.80% | overall 71.90%
+(1/3) block3 K=6,498 lr=0.001: 회복 +0.53%p | 다른 범주 +0.05 | 전체 +0.12 | 57.6초/에폭
+  block4 epoch 0.25: target 57.60% | overall 71.70%
+  block4 epoch 0.5: target 57.60% | overall 71.66%
+  block4 epoch 1: target 57.60% | overall 71.60%
+  block4 epoch 2: target 58.40% | overall 71.74%
+  block4 epoch 3: target 58.27% | overall 71.84%
+  block4 epoch 5: target 58.53% | overall 71.90%
+  block4 epoch 7: target 58.27% | overall 71.98%
+  block4 epoch 10: target 59.07% | overall 71.86%
+(2/3) block4 K=6,498 lr=0.001: 회복 +0.80%p | 다른 범주 -0.05 | 전체 +0.08 | 50.2초/에폭
+  block5 epoch 0.25: target 58.00% | overall 71.76%
+  block5 epoch 0.5: target 57.60% | overall 71.68%
+  block5 epoch 1: target 57.73% | overall 71.66%
+  block5 epoch 2: target 58.13% | overall 71.70%
+  block5 epoch 3: target 58.40% | overall 71.88%
+  block5 epoch 5: target 58.13% | overall 71.88%
+  block5 epoch 7: target 58.40% | overall 72.12%
+  block5 epoch 10: target 58.67% | overall 71.92%
+(3/3) block5 K=6,498 lr=0.001: 회복 +0.40%p | 다른 범주 +0.09 | 전체 +0.14 | 46.6초/에폭
+RUN seed=2 weight=1 units=['block3', 'block4', 'block5']
+[prune_kd_p07_s2] 장치 cpu | 학습 45,000장 = 352스텝/에폭 | 목표 범주 [0, 15, 16] | 결과 /Users/jungjihun/CODES/4-2sem/OnDevice/OnDevice/project/results/gt_setup/prune_kd_p07_s2
+채널 선택: 그래디언트 에너지 순 (기준 손실: 목표 범주 [0, 15, 16], 420초)
+  block3 epoch 0.25: target 55.87% | overall 72.00%
+  block3 epoch 0.5: target 56.40% | overall 71.80%
+  block3 epoch 1: target 56.00% | overall 71.86%
+  block3 epoch 2: target 56.27% | overall 72.20%
+  block3 epoch 3: target 55.73% | overall 71.86%
+  block3 epoch 5: target 55.60% | overall 71.82%
+  block3 epoch 7: target 55.33% | overall 71.88%
+  block3 epoch 10: target 55.33% | overall 72.16%
+(1/3) block3 K=6,498 lr=0.001: 회복 -0.53%p | 다른 범주 +0.45 | 전체 +0.30 | 58.5초/에폭
+  block4 epoch 0.25: target 55.87% | overall 72.00%
+  block4 epoch 0.5: target 56.40% | overall 71.78%
+  block4 epoch 1: target 55.73% | overall 71.84%
+  block4 epoch 2: target 55.87% | overall 72.20%
+  block4 epoch 3: target 56.27% | overall 72.04%
+  block4 epoch 5: target 56.13% | overall 71.92%
+  block4 epoch 7: target 55.73% | overall 71.92%
+  block4 epoch 10: target 55.73% | overall 72.02%
+(2/3) block4 K=6,498 lr=0.001: 회복 -0.13%p | 다른 범주 +0.21 | 전체 +0.16 | 47.6초/에폭
+  block5 epoch 0.25: target 55.60% | overall 71.96%
+  block5 epoch 0.5: target 56.40% | overall 71.78%
+  block5 epoch 1: target 55.73% | overall 71.84%
+  block5 epoch 2: target 56.00% | overall 72.08%
+  block5 epoch 3: target 55.60% | overall 71.90%
+  block5 epoch 5: target 55.33% | overall 71.80%
+  block5 epoch 7: target 55.33% | overall 71.78%
+  block5 epoch 10: target 55.87% | overall 72.00%
+(3/3) block5 K=6,498 lr=0.001: 회복 +0.00%p | 다른 범주 +0.17 | 전체 +0.14 | 47.1초/에폭
+RUN seed=2 weight=4 units=['block3', 'block4', 'block5']
+[prune_kd_p07_s2] 장치 cpu | 학습 45,000장 = 352스텝/에폭 | 목표 범주 [0, 15, 16] | 결과 /Users/jungjihun/CODES/4-2sem/OnDevice/OnDevice/project/results/gt_setup/prune_kd_p07_s2
+채널 선택: 그래디언트 에너지 순 (기준 손실: 목표 범주 [0, 15, 16], 474초)
+  block3 epoch 0.25: target 55.73% | overall 71.92%
+  block3 epoch 0.5: target 56.93% | overall 71.94%
+  block3 epoch 1: target 55.87% | overall 71.92%
+  block3 epoch 2: target 56.27% | overall 72.18%
+  block3 epoch 3: target 56.00% | overall 71.80%
+  block3 epoch 5: target 55.87% | overall 71.78%
+  block3 epoch 7: target 55.33% | overall 71.94%
+  block3 epoch 10: target 55.87% | overall 72.20%
+(1/3) block3 K=6,498 lr=0.001: 회복 +0.00%p | 다른 범주 +0.40 | 전체 +0.34 | 65.4초/에폭
+  block4 epoch 0.25: target 55.87% | overall 71.98%
+  block4 epoch 0.5: target 56.53% | overall 71.74%
+  block4 epoch 1: target 55.60% | overall 71.76%
+  block4 epoch 2: target 56.40% | overall 72.10%
+  block4 epoch 3: target 56.53% | overall 71.96%
+  block4 epoch 5: target 56.13% | overall 71.80%
+  block4 epoch 7: target 56.00% | overall 71.96%
+  block4 epoch 10: target 56.40% | overall 72.18%
+(2/3) block4 K=6,498 lr=0.001: 회복 +0.53%p | 다른 범주 +0.28 | 전체 +0.32 | 51.8초/에폭
+  block5 epoch 0.25: target 55.87% | overall 72.00%
+  block5 epoch 0.5: target 56.40% | overall 71.76%
+  block5 epoch 1: target 55.87% | overall 71.84%
+  block5 epoch 2: target 56.27% | overall 72.06%
+  block5 epoch 3: target 56.00% | overall 71.92%
+  block5 epoch 5: target 56.00% | overall 71.80%
+  block5 epoch 7: target 55.87% | overall 71.76%
+  block5 epoch 10: target 56.40% | overall 72.12%
+(3/3) block5 K=6,498 lr=0.001: 회복 +0.53%p | 다른 범주 +0.21 | 전체 +0.26 | 51.2초/에폭
+RUN seed=3 weight=1 units=['block3', 'block4', 'block5']
+[prune_kd_p07_s3] 장치 cpu | 학습 45,000장 = 352스텝/에폭 | 목표 범주 [0, 15, 16] | 결과 /Users/jungjihun/CODES/4-2sem/OnDevice/OnDevice/project/results/gt_setup/prune_kd_p07_s3
+채널 선택: 그래디언트 에너지 순 (기준 손실: 목표 범주 [0, 15, 16], 446초)
+  block3 epoch 0.25: target 56.13% | overall 71.60%
+  block3 epoch 0.5: target 57.07% | overall 71.58%
+  block3 epoch 1: target 57.07% | overall 71.38%
+  block3 epoch 2: target 56.67% | overall 71.54%
+  block3 epoch 3: target 56.93% | overall 72.22%
+  block3 epoch 5: target 56.80% | overall 71.80%
+  block3 epoch 7: target 56.93% | overall 72.00%
+  block3 epoch 10: target 57.60% | overall 72.12%
+(1/3) block3 K=6,498 lr=0.001: 회복 +1.07%p | 다른 범주 +0.05 | 전체 +0.20 | 63.0초/에폭
+  block4 epoch 0.25: target 56.13% | overall 71.60%
+  block4 epoch 0.5: target 56.93% | overall 71.64%
+  block4 epoch 1: target 56.40% | overall 71.32%
+  block4 epoch 2: target 56.67% | overall 71.56%
+  block4 epoch 3: target 56.80% | overall 72.14%
+  block4 epoch 5: target 56.40% | overall 71.74%
+  block4 epoch 7: target 56.93% | overall 71.84%
+  block4 epoch 10: target 57.07% | overall 71.86%
+(2/3) block4 K=6,498 lr=0.001: 회복 +0.53%p | 다른 범주 -0.17 | 전체 -0.06 | 53.0초/에폭
+  block5 epoch 0.25: target 56.13% | overall 71.64%
+  block5 epoch 0.5: target 56.93% | overall 71.68%
+  block5 epoch 1: target 56.40% | overall 71.38%
+  block5 epoch 2: target 56.80% | overall 71.52%
+  block5 epoch 3: target 57.07% | overall 72.22%
+  block5 epoch 5: target 56.40% | overall 71.78%
+  block5 epoch 7: target 56.80% | overall 71.76%
+  block5 epoch 10: target 57.47% | overall 71.92%
+(3/3) block5 K=6,498 lr=0.001: 회복 +0.93%p | 다른 범주 -0.17 | 전체 +0.00 | 51.9초/에폭
+RUN seed=3 weight=4 units=['block3', 'block4', 'block5']
+[prune_kd_p07_s3] 장치 cpu | 학습 45,000장 = 352스텝/에폭 | 목표 범주 [0, 15, 16] | 결과 /Users/jungjihun/CODES/4-2sem/OnDevice/OnDevice/project/results/gt_setup/prune_kd_p07_s3
+채널 선택: 그래디언트 에너지 순 (기준 손실: 목표 범주 [0, 15, 16], 438초)
+  block3 epoch 0.25: target 56.00% | overall 71.52%
+  block3 epoch 0.5: target 57.07% | overall 71.68%
+  block3 epoch 1: target 57.07% | overall 71.42%
+  block3 epoch 2: target 56.67% | overall 71.58%
+  block3 epoch 3: target 56.93% | overall 72.04%
+  block3 epoch 5: target 56.53% | overall 71.68%
+  block3 epoch 7: target 56.40% | overall 71.92%
+  block3 epoch 10: target 57.60% | overall 72.08%
+(1/3) block3 K=6,498 lr=0.001: 회복 +1.07%p | 다른 범주 +0.00 | 전체 +0.16 | 63.4초/에폭
+  block4 epoch 0.25: target 56.40% | overall 71.62%
+  block4 epoch 0.5: target 56.93% | overall 71.62%
+  block4 epoch 1: target 56.53% | overall 71.34%
+  block4 epoch 2: target 57.07% | overall 71.56%
+  block4 epoch 3: target 57.07% | overall 71.92%
+  block4 epoch 5: target 56.67% | overall 71.66%
+  block4 epoch 7: target 57.20% | overall 71.70%
+  block4 epoch 10: target 57.87% | overall 71.92%
+(2/3) block4 K=6,498 lr=0.001: 회복 +1.33%p | 다른 범주 -0.23 | 전체 +0.00 | 53.2초/에폭
+  block5 epoch 0.25: target 56.27% | overall 71.66%
+  block5 epoch 0.5: target 56.93% | overall 71.66%
+  block5 epoch 1: target 57.07% | overall 71.46%
+  block5 epoch 2: target 57.20% | overall 71.46%
+  block5 epoch 3: target 57.20% | overall 72.00%
+  block5 epoch 5: target 57.20% | overall 71.90%
+  block5 epoch 7: target 57.60% | overall 71.82%
+  block5 epoch 10: target 57.87% | overall 72.00%
+(3/3) block5 K=6,498 lr=0.001: 회복 +1.33%p | 다른 범주 -0.14 | 전체 +0.08 | 48.1초/에폭
+Preflight OK: 18 runs, targets=[0, 15, 16], validation only
+# KD pruning 0.7: 목표 0·15·16, 3시드, 가중 1배·4배
+
+s1~s3의 KD 출발 모델에서 block3·4·5를 독립적으로 10에폭 학습한 18회 결과입니다. 목표 범주는 사용자 지정 수생 포유류(0)·파충류(15)·작은 포유류(16)이며, 검증셋만 평가했습니다.
+
+K 후보 6,498, 목표 범주 그래디언트 선택, BN momentum 0.1 갱신, LR 0.001→0 선형 감소를 사용했습니다. 두 가중치 모두 loss=weighted이며 선택 마스크와 배치·증강 시드 0이 같습니다. 모델 학습 시드 1·2·3의 계보만 바뀝니다. 회복 학습은 가중 CE이며 교사 KD 손실은 적용하지 않습니다.
+
+## 3시드 평균 ± 표본 표준편차
+
+| 단위 | 가중치 | 목표 정확도 (%) | 회복량 (%p) | 나머지 변화 (%p) | 전체 변화 (%p) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| block3 | 1 | 57.200 ± 1.703 | 0.311 ± 0.804 | 0.188 ± 0.224 | 0.207 ± 0.090 |
+| block3 | 4 | 57.422 ± 1.475 | 0.533 ± 0.534 | 0.149 ± 0.219 | 0.207 ± 0.117 |
+| block4 | 1 | 57.333 ± 1.749 | 0.444 ± 0.539 | 0.094 ± 0.225 | 0.147 ± 0.200 |
+| block4 | 4 | 57.778 ± 1.336 | 0.889 ± 0.407 | 0.000 ± 0.262 | 0.133 ± 0.167 |
+| block5 | 1 | 57.245 ± 1.281 | 0.355 ± 0.505 | 0.008 ± 0.166 | 0.060 ± 0.072 |
+| block5 | 4 | 57.645 ± 1.150 | 0.755 ± 0.505 | 0.055 ± 0.180 | 0.160 ± 0.092 |
+
+## 4배−1배 대응 차이: 3시드 평균 ± 표본 표준편차
+
+| 단위 | 목표 (%p) | 나머지 (%p) | 전체 (%p) |
+| --- | ---: | ---: | ---: |
+| block3 | 0.222 ± 0.278 | -0.039 ± 0.014 | 0.000 ± 0.040 |
+| block4 | 0.444 ± 0.505 | -0.094 ± 0.178 | -0.013 ± 0.219 |
+| block5 | 0.400 ± 0.133 | 0.047 ± 0.024 | 0.100 ± 0.020 |
+
+## 시드별 결과
+
+| 모델 시드 | 단위 | 가중치 | 목표 정확도 (%) | 회복량 (%p) | 나머지 변화 (%p) | 전체 변화 (%p) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | block3 | 1 | 58.667 | 0.400 | 0.071 | 0.120 |
+| 1 | block4 | 1 | 59.200 | 0.933 | 0.235 | 0.340 |
+| 1 | block5 | 1 | 58.400 | 0.133 | 0.024 | 0.040 |
+| 1 | block3 | 4 | 58.800 | 0.533 | 0.047 | 0.120 |
+| 1 | block4 | 4 | 59.067 | 0.800 | -0.047 | 0.080 |
+| 1 | block5 | 4 | 58.667 | 0.400 | 0.094 | 0.140 |
+| 2 | block3 | 1 | 55.333 | -0.533 | 0.447 | 0.300 |
+| 2 | block4 | 1 | 55.733 | -0.133 | 0.212 | 0.160 |
+| 2 | block5 | 1 | 55.867 | 0.000 | 0.165 | 0.140 |
+| 2 | block3 | 4 | 55.867 | 0.000 | 0.400 | 0.340 |
+| 2 | block4 | 4 | 56.400 | 0.533 | 0.282 | 0.320 |
+| 2 | block5 | 4 | 56.400 | 0.533 | 0.212 | 0.260 |
+| 3 | block3 | 1 | 57.600 | 1.067 | 0.047 | 0.200 |
+| 3 | block4 | 1 | 57.067 | 0.533 | -0.165 | -0.060 |
+| 3 | block5 | 1 | 57.467 | 0.933 | -0.165 | 0.000 |
+| 3 | block3 | 4 | 57.600 | 1.067 | 0.000 | 0.160 |
+| 3 | block4 | 4 | 57.867 | 1.333 | -0.235 | 0.000 |
+| 3 | block5 | 4 | 57.867 | 1.333 | -0.141 | 0.080 |
+
+## 검증과 해석 범위
+
+- 18개 실행의 마스크 밖 불변 검사, 변경 파라미터 K개, 1배·4배 간 변경 위치·선택 에너지 일치, BN 카운터, 최종 LR 0, JSON·NPZ 정확도와 해시를 확인했습니다.
+- 목표 3개 각각의 정확도와 모든 중간 평가값은 구조화 요약의 per_superclass 및 curve에 포함됩니다. 5에폭 시점은 10에폭 스케줄의 중간 관찰입니다.
+- 사용자 지정 범주에 대한 후속 비교이며 약한 범주를 독립적으로 새로 판정하거나 맹검 예측을 검증한 실험은 아닙니다. 기존 15·8·12 결과와 합산하지 않습니다.
+- BN 버퍼 변화는 K개 학습 파라미터와 별도입니다. 3시드 표준편차는 통계적 유의성이나 최종 테스트 성능을 확정하지 않습니다.
+
+[실행 전 계획](../../predictions/block345_kd_p07_s123_t0-15-16_bn01_linear_v1.json) · [요약](../results/block345_kd_p07_s123_t0-15-16_bn01_linear_summary.json) · [manifest](../results/block345_kd_p07_s123_t0-15-16_bn01_linear_manifest.json) · [로그](../results/block345_kd_p07_s123_t0-15-16_bn01_linear_console.log)
+

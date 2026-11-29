@@ -12,3 +12,4 @@ project/data/
 project/downloads/
 project/smoke_runs/
 project/reference_runs/
+project/results/*.lock
