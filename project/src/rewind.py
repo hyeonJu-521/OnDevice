@@ -39,7 +39,12 @@ def use_model(tag, targets=None):
     START, WEIGHTED, PLAIN = MODELS[tag]
     if targets:
         TARGETS = tuple(targets)
-    NAME = tag if TARGETS == (15, 8, 12) else f"{tag}_t{'-'.join(map(str, TARGETS))}"
+    if TARGETS != (15, 8, 12):
+        t = '-'.join(map(str, TARGETS))
+        NAME = f'{tag}_t{t}'
+        WEIGHTED = WEIGHTED.replace('_ep10', f'_t{t}_ep10')
+    else:
+        NAME = tag
 
 
 def _state(root, name):
