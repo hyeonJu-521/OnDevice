@@ -9,6 +9,7 @@ import torch
 
 import src.rewind as R
 from src import gt_setup as G
+from src.block_ft import load_test
 
 GRID = np.round(np.arange(-3, 10.001, 0.02), 3)
 LEVELS = (-0.5, -1.0, -1.5, -2.0)
@@ -221,6 +222,134 @@ def run_block_ft(root, data_dir, device, out_dir):
     return res
 
 
+def _side(l0, l1, y, tm, tcls):
+    ok_b = np.stack([(l0 + b * tcls).argmax(1) == y for b in GRID])
+    p0 = ok_b[int(np.where(GRID == 0)[0][0])]
+    ok = l1.argmax(1) == y
+    oc_b = ok_b[:, ~tm].mean(1) * 100 - p0[~tm].mean() * 100
+    return ok_b, p0, ok, oc_b, ok[~tm].mean() * 100 - p0[~tm].mean() * 100
+
+
+def compare_test(v, t, yv, yt, tmv, tmt, tcls):
+    ok_bv, p0v, okv, ocv, ov = _side(v[0], v[1], yv, tmv, tcls)
+    ok_bt, p0t, okt, oct_, ot = _side(t[0], t[1], yt, tmt, tcls)
+    j, jt = _pick(ocv, ov), _pick(oct_, ot)
+    tg = lambda ok, p0: ok[tmt].mean() * 100 - p0[tmt].mean() * 100
+    al = lambda ok, p0: ok.mean() * 100 - p0.mean() * 100
+    tset = np.where(tcls)[0]
+    wrong = lambda p: int(((~tmt) & np.isin(p, tset)).sum())
+    return {'trained': [tg(okt, p0t), ot, al(okt, p0t)],
+            'bias_valb': [tg(ok_bt[j], p0t), oct_[j], al(ok_bt[j], p0t)], 'b_val': float(GRID[j]),
+            'bias_testb': [tg(ok_bt[jt], p0t), oct_[jt], al(ok_bt[jt], p0t)], 'b_test': float(GRID[jt]),
+            'val_trained': [okv[tmv].mean() * 100 - p0v[tmv].mean() * 100, ov],
+            'wrong_into_target': [wrong(t[0].argmax(1)), wrong(t[1].argmax(1)), wrong((t[0] + GRID[j] * tcls).argmax(1))],
+            'corrects': okt[tmt], 'bias_corrects': ok_bt[j][tmt], 'bias_corrects_t': ok_bt[jt][tmt]}
+
+
+def _summary_test(rows):
+    ss = sorted(rows)
+    rr = [rows[s] for s in ss]
+    m = lambda k, i=0: [r[k][i] for r in rr]
+    ms = lambda v: [round(float(np.mean(v)), 3), round(float(np.std(v, ddof=1)), 3) if len(v) > 1 else 0.0]
+    dl = lambda k: round(detection_limit(np.stack([r[k] for r in rr]), np.stack([r['corrects'] for r in rr])), 3)
+    return {'seeds': ss,
+            'trained': ms(m('trained')), 'trained_other': ms(m('trained', 1)), 'trained_all': ms(m('trained', 2)),
+            'bias': ms(m('bias_valb')), 'bias_other': ms(m('bias_valb', 1)), 'bias_all': ms(m('bias_valb', 2)),
+            'diff': ms([a - b for a, b in zip(m('trained'), m('bias_valb'))]),
+            'diff_testb': ms([a - b for a, b in zip(m('trained'), m('bias_testb'))]),
+            'detection_limit': dl('bias_corrects'), 'detection_limit_testb': dl('bias_corrects_t'),
+            'wrong_into_target': np.mean([r['wrong_into_target'] for r in rr], 0).round(1).tolist(),
+            'per_seed_diff': [round(a - b, 3) for a, b in zip(m('trained'), m('bias_valb'))],
+            'per_seed': {s: {k: rows[s][k] for k in ('trained', 'bias_valb', 'b_val', 'bias_testb', 'b_test', 'val_trained')} for s in ss}}
+
+
+def run_test(root, data_dir, device, out_dir, cache_dir):
+    root = Path(root)
+    cache = Path(cache_dir)
+    cache.mkdir(parents=True, exist_ok=True)
+    dev = G.pick_device(device)
+    cfg = json.loads((root / 'configs/reference.json').read_text(encoding='utf-8'))
+    data = G.load_data(root, data_dir, dev)
+    xv, yv, cv = data['val']
+    xt, yt, ct = load_test(root, data_dir)
+    yv = yv.cpu().numpy() if hasattr(yv, 'cpu') else np.asarray(yv)
+    yt = yt.cpu().numpy() if hasattr(yt, 'cpu') else np.asarray(yt)
+    cv, ct = np.asarray(cv), np.asarray(ct)
+    f2c = np.zeros(100, int)
+    f2c[yv] = cv
+    res = {}
+    for tag, targets, seeds in (('prune_ft', None, (1, 2, 3, 4, 5)), ('prune_kd', None, (1, 2, 3)),
+                                ('prune_kd', (0, 15, 16), (1, 2, 3))):
+        R.TARGETS = (15, 8, 12)
+        R.use_model(tag, targets)
+        T = R.TARGETS
+        tcls = np.isin(f2c, T).astype(np.float32)
+        per = {'full_w': {}, 'fc': {}}
+        for s in seeds:
+            f = cache / f'{R.NAME}_s{s}.npz'
+            if f.exists():
+                L = dict(np.load(f))
+            else:
+                theta0 = R._state(root, R.START.format(s=s))
+                thetaw = R._state(root, R.WEIGHTED.format(s=s))
+                model = G.load_model(root / 'checkpoints' / f'{R.START.format(s=s)}.pt', dev)
+                names = R.unit_names(model)
+                params = {n for n, _ in model.named_parameters()}
+                dw = {k: (thetaw[k] - theta0[k]).float() for k in params}
+                sds = {'theta0': theta0, 'full_w': R.compose(theta0, dw),
+                       'fc': R.compose(theta0, {k: dw[k] for k in names['fc']})}
+                L = {}
+                for nm, sd in sds.items():
+                    model.load_state_dict(sd)
+                    R.recalibrate_bn(model, data['train'], cfg, R.RECAL_STEPS)
+                    L[nm + '_v'], L[nm + '_t'] = _logits(model, xv, dev), _logits(model, xt, dev)
+                np.savez_compressed(f, **L)
+            for m in per:
+                per[m][s] = compare_test((L['theta0_v'], L[m + '_v']), (L['theta0_t'], L[m + '_t']),
+                                         yv, yt, np.isin(cv, T), np.isin(ct, T), tcls)
+            print(R.NAME, s, 'done', flush=True)
+        for m in per:
+            res[f'rewind/{R.NAME}/{m}'] = _summary_test(per[m])
+    for mname, (ck, seeds) in BFT_MODELS.items():
+        per = {}
+        for s in seeds:
+            d_run = root / BFT_DIR / f'{mname}_p07_s{s}'
+            model = G.load_model(root / 'checkpoints' / f'{ck.format(s=s)}.pt', dev)
+            model.eval()
+            sd0 = {k: v.clone() for k, v in model.state_dict().items()}
+            l0v, l0t = _logits(model, xv, dev), _logits(model, xt, dev)
+            for jf in sorted(d_run.glob('*.json')):
+                rid = jf.stem
+                d = torch.load(d_run / f'{rid}_delta.pt', map_location='cpu')
+                bn = torch.load(d_run / f'{rid}_bn.pt', map_location='cpu')
+                zt = np.load(d_run / f'{rid}.npz')['test_corrects']
+                sd = {k: v + d[k].to(v.device) if k in d else v for k, v in sd0.items()}
+                sd.update({k: v.to(dev) for k, v in bn.items()})
+                model.load_state_dict(sd)
+                l1v, l1t = _logits(model, xv, dev), _logits(model, xt, dev)
+                d0 = int(((l0t.argmax(1) == yt) != zt[0]).sum())
+                d1 = int(((l1t.argmax(1) == yt) != zt[1]).sum())
+                assert d0 <= 5 and d1 <= 20, (mname, s, rid, d0, d1)
+                T = [int(x) for x in re.search(r'_t([\d-]+)_', rid).group(1).split('-')]
+                r = compare_test((l0v, l1v), (l0t, l1t), yv, yt, np.isin(cv, T), np.isin(ct, T),
+                                 np.isin(f2c, T).astype(np.float32))
+                r['test_diff'] = [d0, d1]
+                per.setdefault(rid, {})[s] = r
+            print(mname, s, 'done', flush=True)
+        for rid, rows in per.items():
+            res[f'block_ft/{mname}/{rid}'] = _summary_test(rows)
+            res[f'block_ft/{mname}/{rid}']['max_test_diff'] = max(max(r['test_diff']) for r in rows.values())
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'bias_test.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float), encoding='utf-8')
+    for k, v in res.items():
+        if '_w1_' in k:
+            continue
+        print(f"{k}: 학습 {v['trained'][0]:+.2f}/{v['trained_other'][0]:+.2f} | 점수만 {v['bias'][0]:+.2f}/{v['bias_other'][0]:+.2f} "
+              f"| 차이 {v['diff'][0]:+.2f} (검출 한계 {v['detection_limit']:.2f}) | 테스트 기준 {v['diff_testb'][0]:+.2f}")
+    return res
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--root', default='.')
@@ -232,8 +361,11 @@ if __name__ == '__main__':
     p.add_argument('--out', default='results/rewind/bias')
     p.add_argument('--cache', default='logits/rewind_bias')
     p.add_argument('--block-ft', action='store_true')
+    p.add_argument('--test', action='store_true')
     a = p.parse_args()
-    if a.block_ft:
+    if a.test:
+        run_test(a.root, a.data_dir, a.device, a.out, a.cache + '_test')
+    elif a.block_ft:
         run_block_ft(a.root, a.data_dir, a.device, a.out)
     else:
         R.use_model(a.model, a.targets)
