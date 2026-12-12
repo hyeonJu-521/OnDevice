@@ -1,6 +1,7 @@
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -122,6 +123,104 @@ def run(root, seeds, data_dir, device, out_dir, cache_dir):
     return summary
 
 
+BFT_DIR = 'results/block_ft'
+BFT_MODELS = {'prune_ft': ('prune_ft_s{s}', (1, 2, 3, 4, 5)), 'prune_kd': ('prune_kd_s{s}', (1, 2, 3))}
+
+
+def _logits(model, xv, dev):
+    with torch.no_grad():
+        return torch.cat([model(xv[i:i + 1000].to(dev)).cpu() for i in range(0, len(xv), 1000)]).numpy()
+
+
+def _pick(oc, o):
+    w = np.where(oc >= o - 1e-9)[0]
+    return int(w.max()) if len(w) else int(oc.argmax())
+
+
+def compare(l0, l1, y, tm, tcls):
+    tset = np.where(tcls)[0]
+    ok_b = np.stack([(l0 + b * tcls).argmax(1) == y for b in GRID])
+    p0 = ok_b[int(np.where(GRID == 0)[0][0])]
+    bt, bo, ba = p0[tm].mean() * 100, p0[~tm].mean() * 100, p0.mean() * 100
+    oc_b = ok_b[:, ~tm].mean(1) * 100 - bo
+    pm = l1.argmax(1)
+    ok = pm == y
+    t, o, a = ok[tm].mean() * 100 - bt, ok[~tm].mean() * 100 - bo, ok.mean() * 100 - ba
+    j = _pick(oc_b, o)
+    pb = (l0 + GRID[j] * tcls).argmax(1)
+    rng = np.random.default_rng(0)
+    hs = []
+    for _ in range(N_SPLIT):
+        h = rng.random(len(y)) < 0.5
+        mo, mt = ~tm & h, tm & ~h
+        jj = _pick(ok_b[:, mo].mean(1) - p0[mo].mean(), ok[mo].mean() - p0[mo].mean())
+        hs.append((ok[mt].mean() - ok_b[jj, mt].mean()) * 100)
+    wrong = lambda p: int(((~tm) & np.isin(p, tset)).sum())
+    return {'trained': [t, o, a], 'bias': [ok_b[j][tm].mean() * 100 - bt, oc_b[j], ok_b[j].mean() * 100 - ba],
+            'b': float(GRID[j]), 'half_split_diff': float(np.mean(hs)),
+            'wrong_into_target': [wrong(l0.argmax(1)), wrong(pm), wrong(pb)],
+            'corrects': ok[tm], 'bias_corrects': ok_b[j][tm]}
+
+
+def run_block_ft(root, data_dir, device, out_dir):
+    root = Path(root)
+    dev = G.pick_device(device)
+    data = G.load_data(root, data_dir, dev)
+    xv, yv, cv = data['val']
+    y = yv.cpu().numpy() if hasattr(yv, 'cpu') else np.asarray(yv)
+    c = np.asarray(cv)
+    f2c = np.zeros(100, int)
+    f2c[y] = c
+    res = {}
+    for mname, (ck, seeds) in BFT_MODELS.items():
+        per = {}
+        for s in seeds:
+            d_run = root / BFT_DIR / f'{mname}_p07_s{s}'
+            model = G.load_model(root / 'checkpoints' / f'{ck.format(s=s)}.pt', dev)
+            model.eval()
+            sd0 = {k: v.clone() for k, v in model.state_dict().items()}
+            l0 = _logits(model, xv, dev)
+            for f in sorted(d_run.glob('*.json')):
+                rid = f.stem
+                d = torch.load(d_run / f'{rid}_delta.pt', map_location='cpu')
+                bn = torch.load(d_run / f'{rid}_bn.pt', map_location='cpu')
+                z = np.load(d_run / f'{rid}.npz')['corrects']
+                sd = {k: v + d[k].to(v.device) if k in d else v for k, v in sd0.items()}
+                sd.update({k: v.to(dev) for k, v in bn.items()})
+                model.load_state_dict(sd)
+                l1 = _logits(model, xv, dev)
+                diff0 = int(((l0.argmax(1) == y) != z[0]).sum())
+                assert diff0 <= 5, (mname, s, rid, diff0)
+                T = [int(t) for t in re.search(r'_t([\d-]+)_', rid).group(1).split('-')]
+                r = compare(l0, l1, y, np.isin(c, T), np.isin(f2c, T).astype(np.float32))
+                r['match'] = float(((l1.argmax(1) == y) == z[-1]).mean())
+                r['start_diff'] = diff0
+                per.setdefault(rid, {})[s] = r
+        for rid, rows in per.items():
+            ss = sorted(rows)
+            R = [rows[s] for s in ss]
+            res[f'{mname}/{rid}'] = {
+                'seeds': ss,
+                'trained': np.mean([r['trained'] for r in R], 0).round(3).tolist(),
+                'bias': np.mean([r['bias'] for r in R], 0).round(3).tolist(),
+                'diff': round(float(np.mean([r['trained'][0] - r['bias'][0] for r in R])), 3),
+                'detection_limit': round(detection_limit(np.stack([r['bias_corrects'] for r in R]),
+                                                         np.stack([r['corrects'] for r in R])), 3),
+                'half_split_diff': round(float(np.mean([r['half_split_diff'] for r in R])), 3),
+                'wrong_into_target': np.mean([r['wrong_into_target'] for r in R], 0).round(1).tolist(),
+                'min_match': round(min(r['match'] for r in R), 4),
+                'max_start_diff': max(r['start_diff'] for r in R),
+                'per_seed': {s: {k: rows[s][k] for k in ('trained', 'bias', 'b', 'half_split_diff')} for s in ss},
+            }
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'bias_block_ft.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float), encoding='utf-8')
+    for k, v in res.items():
+        print(f"{k}: 학습 {v['trained'][0]:+.2f}/{v['trained'][1]:+.2f} | 점수만 {v['bias'][0]:+.2f} "
+              f"| 차이 {v['diff']:+.2f} (검출 한계 {v['detection_limit']:.2f}) | 절반 나눔 {v['half_split_diff']:+.2f}")
+    return res
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--root', default='.')
@@ -132,6 +231,10 @@ if __name__ == '__main__':
     p.add_argument('--seeds', type=int, nargs='+', default=[1, 2, 3, 4, 5])
     p.add_argument('--out', default='results/rewind/bias')
     p.add_argument('--cache', default='logits/rewind_bias')
+    p.add_argument('--block-ft', action='store_true')
     a = p.parse_args()
-    R.use_model(a.model, a.targets)
-    run(a.root, a.seeds, a.data_dir, a.device, a.out, a.cache)
+    if a.block_ft:
+        run_block_ft(a.root, a.data_dir, a.device, a.out)
+    else:
+        R.use_model(a.model, a.targets)
+        run(a.root, a.seeds, a.data_dir, a.device, a.out, a.cache)
