@@ -8,7 +8,7 @@ gt_setup의 정답 실험 한 번과 같고, 아래만 바뀐다 (홍석 메시�
   3) 학습률: 0.001 일정 → 0.001에서 0까지 선형 감소 (배치(스텝)마다, 마지막 스텝 뒤 0. 홍석 확인)
 그대로 둔 것: SGD(momentum·weight decay = configs/reference.json), 배치 128, A와 같은 증강·배치 순서(DATA_SEED 0),
   목표 상위범주 가중 손실 (ce·w).sum()/w.sum(), 검증셋 평가(목표·다른 범주·전체), 결과 저장 형식.
-  채널 선택의 기준 손실은 gt_setup과 같게: 가중 학습(weight≠1)은 목표 범주, 일반 학습(weight=1)은 전체 범주.
+  채널 선택은 가중 학습에서 목표 범주를 사용한다. 1배에서는 기본값이 전체 범주이며 basis='targets'로 목표 범주를 선택한다.
 평가: 검증셋(학습 중 평가 시점마다) + 테스트셋(학습 전과 마지막, CIFAR-100 test 10,000장, 상위범주당 500장).
   테스트셋은 마지막 모델 평가에만 쓰고 무엇을 고르는 데도 쓰지 않는다 (A 규칙).
 결과: results/block_ft/{모델}/{run_id}.json · .npz(이미지별 정답: 검증 corrects, 테스트 test_corrects)
@@ -57,9 +57,10 @@ def _test_row(cur, start):
             'overall_change': round(cur['overall'] - start['overall'], 3), 'per_superclass': cur['per_superclass']}
 
 
-def run_id(unit, epochs, targets, weight, k=K_DEFAULT):
+def run_id(unit, epochs, targets, weight, k=K_DEFAULT, basis='auto'):
     t = '-'.join(str(int(x)) for x in targets)
-    part = 'all' if k is None else f'k{int(k)}_sg'
+    selection = 'sgt' if weight == 1 and basis == 'targets' else 'sg'
+    part = 'all' if k is None else f'k{int(k)}_{selection}'
     return f'{unit}_{part}_lr{LR:g}lin_w{weight:g}_t{t}_e{epochs:g}'
 
 
@@ -172,7 +173,8 @@ def train_block(model, unit, epochs, targets, weight, train, val, cfg, device, s
             'sec_per_epoch': train_time / max(step, 1) * steps_per_epoch, 'peak_mem_mb': peak, 'steps': step}
 
 
-def run(root, model_name, units, epochs, targets, data_dir=None, weight=G.WEAK_WEIGHT, device=None, k=K_DEFAULT):
+def run(root, model_name, units, epochs, targets, data_dir=None, weight=G.WEAK_WEIGHT, device=None, k=K_DEFAULT,
+        *, basis='auto'):
     from .units import build_units
     root, device = Path(root), G.pick_device(device)
     cfg = json.loads((root / 'configs/reference.json').read_text(encoding='utf-8'))
@@ -190,20 +192,23 @@ def run(root, model_name, units, epochs, targets, data_dir=None, weight=G.WEAK_W
     print(f'[{model_name}] {device} | {spe}스텝/에폭 × {epochs:g}에폭 | 목표 {list(targets)} ×{weight:g} | '
           f'학습 {"단위 전부" if k is None else f"K={k:,} (그래디언트 채널)"} | {out}')
 
+    selection_targets = list(targets) if basis == 'targets' or weight != 1 else None
+
     def done(unit):
-        js = out / f'{run_id(unit, epochs, targets, weight, k)}.json'
-        return js.exists() and 'test' in json.loads(js.read_text(encoding='utf-8'))
+        stem = run_id(unit, epochs, targets, weight, k, basis)
+        js = out / f'{stem}.json'
+        return (all((out / f'{stem}{suffix}').is_file() for suffix in ('.json', '.npz', '_delta.pt', '_bn.pt'))
+                and 'test' in json.loads(js.read_text(encoding='utf-8')))
 
     scores = None
     if k is not None and any(not done(u) for u in units):
-        basis = None if weight == 1 else list(targets)                 # gt_setup과 같게: 일반 학습은 전체 범주 기준
         t0 = time.perf_counter()
-        scores = G.selection_scores(probe, data['val'], basis, device)
-        print(f'  채널 선택: 그래디언트 에너지 순 (기준 손실: {"목표 범주 " + str(basis) if basis else "전체 범주"}, '
+        scores = G.selection_scores(probe, data['val'], selection_targets, device)
+        print(f'  채널 선택: 그래디언트 에너지 순 (기준 손실: {selection_targets}, '
               f'{time.perf_counter() - t0:.0f}초)')
     del probe
     for unit in units:
-        rid = run_id(unit, epochs, targets, weight, k)
+        rid = run_id(unit, epochs, targets, weight, k, basis)
         js = out / f'{rid}.json'
         if done(unit):
             print(f'  {unit}: 이미 있음 → 건너뜀')
@@ -212,7 +217,9 @@ def run(root, model_name, units, epochs, targets, data_dir=None, weight=G.WEAK_W
         rec = {'model': model_name, 'unit': unit, 'unit_size': sizes[unit], 'epochs': epochs,
                'targets': [int(t) for t in targets], 'weight': weight, 'lr_start': LR,
                'lr_schedule': 'linear_to_0_per_step', 'params': 'all' if k is None else 'k',
-               'k': k, 'select': None if k is None else 'grad', 'bn_stats': 'update',
+               'k': k, 'select': None if k is None else 'grad',
+               'select_basis': None if k is None else ('targets' if selection_targets is not None else 'all'),
+               'bn_stats': 'update',
                'steps_per_epoch': spe, 'device': str(device)}
         try:
             r = train_block(model, unit, epochs, targets, weight, data['train'], data['val'], cfg, device, spe,
@@ -229,13 +236,15 @@ def run(root, model_name, units, epochs, targets, data_dir=None, weight=G.WEAK_W
         except FloatingPointError as e:
             rec.update(status='diverged', error=str(e))
             print(f'  {unit}: 발산 — {e}')
-        js.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding='utf-8')
+        temporary = js.with_suffix('.tmp')
+        temporary.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding='utf-8')
+        temporary.replace(js)
         del model
         if device.type == 'cuda':
             torch.cuda.empty_cache()
 
 
-def summary(root, models, units, epochs, targets, weight=G.WEAK_WEIGHT, split='test', k=K_DEFAULT):
+def summary(root, models, units, epochs, targets, weight=G.WEAK_WEIGHT, split='test', k=K_DEFAULT, *, basis='auto'):
     """단위별 시드 평균 (마지막 모델): 목표 회복량, 다른 범주 변화, 전체 변화. split='test'(본 판정) 또는 'val'."""
     root = Path(root)
     lines = [f'{"테스트셋" if split == "test" else "검증셋"}, 가중 {weight:g}배, {epochs:g}에폭, '
@@ -244,7 +253,7 @@ def summary(root, models, units, epochs, targets, weight=G.WEAK_WEIGHT, split='t
     for unit in units:
         rs = []
         for m in models:
-            p = root / OUT_DIR / m / f'{run_id(unit, epochs, targets, weight, k)}.json'
+            p = root / OUT_DIR / m / f'{run_id(unit, epochs, targets, weight, k, basis)}.json'
             if p.exists():
                 r = json.loads(p.read_text(encoding='utf-8'))
                 if r.get('status') == 'ok' and (split == 'val' or 'test' in r):
@@ -290,19 +299,21 @@ def selftest(width=8, k=1000):
         torch.manual_seed(0)
         torch.save({'width': width, 'model': ResNet18(width).state_dict()}, tmp / 'checkpoints/test_s1.pt')
         units, T = ['block7', 'fc'], [0, 1]
-        cases = [(G.WEAK_WEIGHT, k), (1.0, k), (G.WEAK_WEIGHT, None)]
-        for w, kk in cases:
-            run(tmp, 'test_s1', units, 2, T, data_dir=tmp / 'data', device='cpu', weight=w, k=kk)
+        cases = [(G.WEAK_WEIGHT, k, 'auto'), (1.0, k, 'auto'),
+                 (1.0, k, 'targets'), (G.WEAK_WEIGHT, None, 'auto')]
+        for w, kk, basis in cases:
+            run(tmp, 'test_s1', units, 2, T, data_dir=tmp / 'data', device='cpu', weight=w, k=kk, basis=basis)
         run(tmp, 'test_s1', units, 2, T, data_dir=tmp / 'data', device='cpu', k=k)                # 두 번째는 건너뜀
         xt_, yt_, ct_ = load_test(tmp, tmp / 'data')
-        for w, kk in cases:
+        for w, kk, basis in cases:
             for u in units:
-                rid = run_id(u, 2, T, w, kk)
+                rid = run_id(u, 2, T, w, kk, basis)
                 base = tmp / OUT_DIR / 'test_s1'
                 r = json.loads((base / f'{rid}.json').read_text())
                 assert r['status'] == 'ok' and r['lr_final'] == 0.0 and r['bn_momentum'] == [0.1], r
                 if kk is not None:
                     assert r['n_params'] == kk and 0 < r['n_changed'] <= kk and r['selected_energy'] > 0, r
+                    assert r['select_basis'] == ('targets' if w != 1 or basis == 'targets' else 'all'), r
                 bn = torch.load(base / f'{rid}_bn.pt')
                 d = torch.load(base / f'{rid}_delta.pt')
                 if kk is not None:
@@ -318,7 +329,7 @@ def selftest(width=8, k=1000):
                 acc = G.evaluate(m, xt_, yt_, ct_, T, torch.device('cpu'))['overall']
                 assert abs(acc - r['test']['final']['overall']) <= 100 / 300 + 1e-6, (acc, r['test']['final']['overall'])
         summary(tmp, ['test_s1'], units, 2, T, k=k)
-        summary(tmp, ['test_s1'], units, 2, T, weight=1.0, k=k, split='val')
+        summary(tmp, ['test_s1'], units, 2, T, weight=1.0, k=k, split='val', basis='targets')
         print(f'\nPASS: K={k}개만 학습(C 지표와 같은 채널, 가중·일반), 전부 학습 모드, BN 통계 갱신(0.1), '
               '학습률 0.001→0 선형, 재실행 건너뛰기, 테스트셋 평가, 델타+BN 복원 일치')
     finally:
