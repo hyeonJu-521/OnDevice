@@ -1,0 +1,1521 @@
+{
+  "version": 1,
+  "created_at": "2026-12-13T03:42:00.332652+00:00",
+  "scope": "User requested ALL 66 primary comparisons to use one epoch, then test; old longer-epoch results are excluded from this comparison",
+  "expected_runs": 66,
+  "retained_runs": 28,
+  "retained_by_epochs": {
+    "1": 28
+  },
+  "new_e1_runs": 38,
+  "tasks": [
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_ft_p07_s1",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_ft_p07_s1",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_ft_p07_s1",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_ft_p07_s1",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_ft_p07_s1",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_ft_p07_s1",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w1_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w1_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w1_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w4_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w4_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w4_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w1_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w1_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w1_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w4_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w4_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w4_e1",
+      "model_seed": 1,
+      "spec": {
+        "model": "prune_kd_p07_s1",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_ft_p07_s2",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_ft_p07_s2",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_ft_p07_s2",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_ft_p07_s2",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_ft_p07_s2",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_ft_p07_s2",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w1_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w1_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w1_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w4_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w4_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w4_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w1_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w1_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w1_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w4_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w4_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w4_e1",
+      "model_seed": 2,
+      "spec": {
+        "model": "prune_kd_p07_s2",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_ft_p07_s3",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_ft_p07_s3",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_ft_p07_s3",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_ft_p07_s3",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_ft_p07_s3",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_ft_p07_s3",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w1_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w1_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w1_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w4_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w4_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_A_w4_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w1_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w1_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w1_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w4_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w4_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "KD_B_w4_e1",
+      "model_seed": 3,
+      "spec": {
+        "model": "prune_kd_p07_s3",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          0,
+          15,
+          16
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 4,
+      "spec": {
+        "model": "prune_ft_p07_s4",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 4,
+      "spec": {
+        "model": "prune_ft_p07_s4",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 4,
+      "spec": {
+        "model": "prune_ft_p07_s4",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 4,
+      "spec": {
+        "model": "prune_ft_p07_s4",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 4,
+      "spec": {
+        "model": "prune_ft_p07_s4",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 4,
+      "spec": {
+        "model": "prune_ft_p07_s4",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 5,
+      "spec": {
+        "model": "prune_ft_p07_s5",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 5,
+      "spec": {
+        "model": "prune_ft_p07_s5",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w1_e1",
+      "model_seed": 5,
+      "spec": {
+        "model": "prune_ft_p07_s5",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 1,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 5,
+      "spec": {
+        "model": "prune_ft_p07_s5",
+        "unit": "block3",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 5,
+      "spec": {
+        "model": "prune_ft_p07_s5",
+        "unit": "block4",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    },
+    {
+      "condition": "FT_A_w4_e1",
+      "model_seed": 5,
+      "spec": {
+        "model": "prune_ft_p07_s5",
+        "unit": "block5",
+        "k": 6498,
+        "lr": 0.001,
+        "targets": [
+          15,
+          8,
+          12
+        ],
+        "loss": "weighted",
+        "weight": 4,
+        "max_epochs": 1,
+        "select": "grad",
+        "freeze_bn_stats": false,
+        "bn_momentum": 0.1,
+        "lr_schedule": "linear"
+      }
+    }
+  ],
+  "input_sha256": {
+    "project/src/final_eval.py": "2b2609bdf10e7739d53783bd13c81d227e21097463db2a83836d5666720a5ba8",
+    "project/src/run.py": "6b3cb06a90783ca69888ee9b996ff4e6100744ff1319dc454b36e44e3808c19e",
+    "project/src/units.py": "3dd947be8cc5fee66103f457647febd435616bd54cdd6136fa884bf08d894adc",
+    "project/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project/src/indicators.py": "0f7fba628187378a2b789d13f8a19e092a37cbc0fb0a4cc2313b416296a69a73",
+    "project/src/indicators_k.py": "cc12bd939b5aa63da06c6345e917b4e2bcf5d92ad7a130bc6d29d7996eb13753",
+    "project/src/model.py": "aa914e28c6983c944f7df6767a5d62213830f3a0d8978538e2fb12c45fa819b6",
+    "project/src/gt_setup.py": "970c47665a2923a69ebecffe9f5150a052f147652818546b1d8eb697bd4da120",
+    "project/src/common.py": "fab42f2e2abec663db452463ff7c1a3160562a7182c57093fe1e169c8bc0fb2e",
+    "project/src/train.py": "ef04c5af86f1f94fe435742ade0b4b9811c3b1559eefce2d735de780c10f8ab2",
+    "project/src/prune.py": "24881708f915c9adfbaf06c3b3bfdcec2c9425bb000c1ffd017e4a17484ab2a7",
+    "project/src/verify.py": "671f1f870b14e8da93b6ebc2c726745f459c3916109aeebb9a4b14dc7d0a744e",
+    "project/src/update_mask.py": "486ea6ee4d507b8550694f49ae368c38b15b47853877647c642ed1949d0854ee",
+    "project/src/data.py": "39c1e7cd16270130e001ea7e8539685fb30b95acd7aa874b3c8b6fafef781fe7",
+    "project/scripts/run_block345_five_seeds.py": "82bd2901aba4393fd023ebc8b8ccc0d883c8cee8b185bd235fa26db15a86b886",
+    "project/splits/val_labels.npy": "b470050d863f81b9dd79cc8840772352b1019429b7168fd0a251d6c70bb3f9e0",
+    "project/splits/test_indices.npy": "3e7d12429f219ff5b6814ff1948c5b0e771431218bfb55b619b183b1e1264c51",
+    "project/splits/test_labels.npy": "7827272d0fbeee517a81b235f35fae2128af64393371c2fdde1c8f9a638e4a1a",
+    "project/splits/val_coarse_labels.npy": "9ca4cdc9b35459ec4361c46a0b5162b77e0283e4b5221d35ccc99b41b2207e2a",
+    "project/splits/val_indices.npy": "a78419e81a94b892c0d1f4e2f95ea6b58d4f0104a2ddd4bc7c8c374c98e5230f",
+    "project/splits/split_v1.npz": "981fafe745e9509b981661e3c819aabd81e5d25769645fa484976b38ef79923b",
+    "project/configs/reference.json": "6ddc35f8a11b379bc3759d21a19f50d1b28e042faad9267bd8d309a39f759d18",
+    "project/data/cifar-100-python/train": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+    "project/checkpoints/prune_ft_p07_s1.pt": "2b6dc83a58dd0220e11fd8c65f52c697c0a28851ecd983a03123bda0af3e84b7",
+    "project/checkpoints/prune_ft_p07_s2.pt": "91ed757b74e6fc33073335516f6ed40f83d10b107b06b1030c217d1f49656554",
+    "project/checkpoints/prune_ft_p07_s3.pt": "b607a366c7f31ece447615d98b9fc362f8f167c101369155f116f77f2d05a25c",
+    "project/checkpoints/prune_ft_p07_s4.pt": "69274d539346e9ae0c6c58344f104d99b84548bcbd0e1a2d95877d2dc5652e0a",
+    "project/checkpoints/prune_ft_p07_s5.pt": "27f8b4a14ca1be20be5d6e43d253a0e0f2cb9e15f26ad7959acc9cd451cadb1f",
+    "project/checkpoints/prune_kd_p07_s1.pt": "9c39012accaf33a434eecc24a30bf654b99cd41a03615d4d4dc357d2a390c7aa",
+    "project/checkpoints/prune_kd_p07_s2.pt": "5c49ac94d85516b9a61a3f18bceac740dee206fa9188dd95f040951b7ee49e0b",
+    "project/checkpoints/prune_kd_p07_s3.pt": "d9bc7ade3cec5de9f9885f13b2ca1998804d1114e585de1c2b7f08b99578812d",
+    "project/scripts/run_block345_remaining_e5_mps.py": "ab9efcabe6de3d73169e159768e4bf3f65dc5a035c9d2ff49343c6ef0b24e4aa",
+    "predictions/block345_ft5_kd3_weight1-4_targetsA-B_v1.json": "d71f93b81abfd43877824b1ce23432f51a4884dc14d53f00fa5edbfaa4e54ae2",
+    "project/scripts/run_block345_remaining_e1_mps.py": "0aa97332c80f9004be8ac84561fec935aae8d4c378782fc4a6906499d193384f",
+    "predictions/block345_remaining_e5_mps_v1.json": "6257b499dcd0fe9f383bf9f63039e9997063d33a677cbe89699f0eaba4bbfbd0",
+    "project/scripts/resume_block345_e1_mps_v2.py": "1ff95c0302f162efae477dd96f81ecac1cd52d03e5c7525ccbc4fcceb18a2394",
+    "project/scripts/verify_block345_selected_masks.py": "656e31315cc121b64afa23b4c99675f89c0b759decd4ec226307de718df30325",
+    "predictions/block345_remaining_e1_mps_v1.json": "5ced458cf9037bc57b2ea68e6872bfe5b46aa88f2623de640c2abd6e9fa6d49f",
+    "project/scripts/run_block345_uniform_e1.py": "ff2cfb333ce36aca87d2b48594c1d536ce58723fac627796ba9d08c1dff8d1df",
+    "predictions/block345_remaining_e1_mps_v2_v1.json": "b6fee10edaf8ee608cce429cd7053f0191378b347d4d57c35907476a045c6337"
+  },
+  "environment": {
+    "torch": "2.9.1",
+    "threads": 4,
+    "new_training_device": "mps",
+    "selection_device": "cpu",
+    "batch_rng_device": "cpu"
+  },
+  "protocol": "Same K=6498, target-gradient masks, weighted CE, BN momentum .1, SGD, data seed 0, fixed split; LR .001 to zero over each full 1-epoch run",
+  "comparison": "All comparisons: one epoch, 352 steps, MPS, same K, BN, LR schedule, data seed and fixed split",
+  "eval_split": "val",
+  "source_commit": "69a7075fd4839800f9ea487554be1909696cc899",
+  "verification": "Exactly K selected entries; no outside-mask change; selected float32 entries may remain unchanged after rounding. Compare original selected masks between loss weights.",
+  "test_exposure": "Earlier mixed-epoch test evaluation was completed before this user-requested protocol unification; no test-driven setting search is performed",
+  "primary_groups": "FT target 15/8/12 seeds 1-5; KD targets 15/8/12 and 0/15/16 separately seeds 1-3; each weight 1/4 and block 3/4/5"
+}
