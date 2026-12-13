@@ -1,0 +1,77 @@
+Locked evaluation inputs verified. Test data not opened.
+Waiting for remaining FT/KD training batch; target 1/3/13 excluded; no test data loaded.
+Locked evaluation inputs verified. Test data not opened.
+PARENT prune_ft_p07_s1_mps_e10 (1/8)
+PARENT prune_ft_p07_s2_mps_e10 (2/8)
+PARENT prune_ft_p07_s3_mps_e10 (3/8)
+PARENT prune_ft_p07_s4_mps_e10 (4/8)
+PARENT prune_ft_p07_s5_mps_e10 (5/8)
+PARENT prune_kd_p07_s1_mps_e10 (6/8)
+PARENT prune_kd_p07_s2_mps_e10 (7/8)
+PARENT prune_kd_p07_s3_mps_e10 (8/8)
+TEST 1/66 prune_ft_p07_s1_mps_e10 block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 2/66 prune_ft_p07_s1_mps_e10 block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 3/66 prune_ft_p07_s1_mps_e10 block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 4/66 prune_ft_p07_s1_mps_e10 block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 5/66 prune_ft_p07_s1_mps_e10 block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 6/66 prune_ft_p07_s1_mps_e10 block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 7/66 prune_kd_p07_s1_mps_e10 block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 8/66 prune_kd_p07_s1_mps_e10 block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 9/66 prune_kd_p07_s1_mps_e10 block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 10/66 prune_kd_p07_s1_mps_e10 block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 11/66 prune_kd_p07_s1_mps_e10 block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 12/66 prune_kd_p07_s1_mps_e10 block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 13/66 prune_kd_p07_s1_mps_e10 block3_k6498_lr0.001_w1_t0-15-16_e10_sg_bn0.1_linear
+TEST 14/66 prune_kd_p07_s1_mps_e10 block4_k6498_lr0.001_w1_t0-15-16_e10_sg_bn0.1_linear
+TEST 15/66 prune_kd_p07_s1_mps_e10 block5_k6498_lr0.001_w1_t0-15-16_e10_sg_bn0.1_linear
+TEST 16/66 prune_kd_p07_s1_mps_e10 block3_k6498_lr0.001_w4_t0-15-16_e10_sg_bn0.1_linear
+TEST 17/66 prune_kd_p07_s1_mps_e10 block4_k6498_lr0.001_w4_t0-15-16_e10_sg_bn0.1_linear
+TEST 18/66 prune_kd_p07_s1_mps_e10 block5_k6498_lr0.001_w4_t0-15-16_e10_sg_bn0.1_linear
+TEST 19/66 prune_ft_p07_s2_mps_e10 block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 20/66 prune_ft_p07_s2_mps_e10 block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 21/66 prune_ft_p07_s2_mps_e10 block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 22/66 prune_ft_p07_s2_mps_e10 block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 23/66 prune_ft_p07_s2_mps_e10 block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 24/66 prune_ft_p07_s2_mps_e10 block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 25/66 prune_kd_p07_s2_mps_e10 block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 26/66 prune_kd_p07_s2_mps_e10 block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 27/66 prune_kd_p07_s2_mps_e10 block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 28/66 prune_kd_p07_s2_mps_e10 block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 29/66 prune_kd_p07_s2_mps_e10 block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 30/66 prune_kd_p07_s2_mps_e10 block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 31/66 prune_kd_p07_s2_mps_e10 block3_k6498_lr0.001_w1_t0-15-16_e10_sg_bn0.1_linear
+TEST 32/66 prune_kd_p07_s2_mps_e10 block4_k6498_lr0.001_w1_t0-15-16_e10_sg_bn0.1_linear
+TEST 33/66 prune_kd_p07_s2_mps_e10 block5_k6498_lr0.001_w1_t0-15-16_e10_sg_bn0.1_linear
+TEST 34/66 prune_kd_p07_s2_mps_e10 block3_k6498_lr0.001_w4_t0-15-16_e10_sg_bn0.1_linear
+TEST 35/66 prune_kd_p07_s2_mps_e10 block4_k6498_lr0.001_w4_t0-15-16_e10_sg_bn0.1_linear
+TEST 36/66 prune_kd_p07_s2_mps_e10 block5_k6498_lr0.001_w4_t0-15-16_e10_sg_bn0.1_linear
+TEST 37/66 prune_ft_p07_s3_mps_e10 block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 38/66 prune_ft_p07_s3_mps_e10 block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 39/66 prune_ft_p07_s3_mps_e10 block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 40/66 prune_ft_p07_s3_mps_e10 block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 41/66 prune_ft_p07_s3_mps_e10 block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 42/66 prune_ft_p07_s3_mps_e10 block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 43/66 prune_kd_p07_s3_mps_e10 block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 44/66 prune_kd_p07_s3_mps_e10 block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 45/66 prune_kd_p07_s3_mps_e10 block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 46/66 prune_kd_p07_s3_mps_e10 block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 47/66 prune_kd_p07_s3_mps_e10 block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 48/66 prune_kd_p07_s3_mps_e10 block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 49/66 prune_kd_p07_s3_mps_e10 block3_k6498_lr0.001_w1_t0-15-16_e10_sg_bn0.1_linear
+TEST 50/66 prune_kd_p07_s3_mps_e10 block4_k6498_lr0.001_w1_t0-15-16_e10_sg_bn0.1_linear
+TEST 51/66 prune_kd_p07_s3_mps_e10 block5_k6498_lr0.001_w1_t0-15-16_e10_sg_bn0.1_linear
+TEST 52/66 prune_kd_p07_s3_mps_e10 block3_k6498_lr0.001_w4_t0-15-16_e10_sg_bn0.1_linear
+TEST 53/66 prune_kd_p07_s3_mps_e10 block4_k6498_lr0.001_w4_t0-15-16_e10_sg_bn0.1_linear
+TEST 54/66 prune_kd_p07_s3_mps_e10 block5_k6498_lr0.001_w4_t0-15-16_e10_sg_bn0.1_linear
+TEST 55/66 prune_ft_p07_s4_mps_e10 block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 56/66 prune_ft_p07_s4_mps_e10 block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 57/66 prune_ft_p07_s4_mps_e10 block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 58/66 prune_ft_p07_s4_mps_e10 block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 59/66 prune_ft_p07_s4_mps_e10 block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 60/66 prune_ft_p07_s4_mps_e10 block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 61/66 prune_ft_p07_s5_mps_e10 block3_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 62/66 prune_ft_p07_s5_mps_e10 block4_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 63/66 prune_ft_p07_s5_mps_e10 block5_k6498_lr0.001_w1_t15-8-12_e10_sg_bn0.1_linear
+TEST 64/66 prune_ft_p07_s5_mps_e10 block3_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 65/66 prune_ft_p07_s5_mps_e10 block4_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear
+TEST 66/66 prune_ft_p07_s5_mps_e10 block5_k6498_lr0.001_w4_t15-8-12_e10_sg_bn0.1_linear

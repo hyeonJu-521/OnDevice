@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "pid": 87357,
+  "started_at": "2026-12-13T04:10:58.478964+00:00",
+  "plan_sha256": "9dbf4ae967c29b5a5585bdbe78c786f8d68e9f59419460c095b43ad17b81e895",
+  "expected_runs": 66,
+  "completed_runs": 66,
+  "condition": "FT_A_w4",
+  "model_seed": 5,
+  "updated_at": "2026-12-13T05:43:59.241257+00:00",
+  "finished_at": "2026-12-13T05:43:59.241954+00:00"
+}
