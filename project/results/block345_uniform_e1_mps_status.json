@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "pid": 59778,
+  "plan_sha256": "8add44e8197a4f44102a0b1e5fdedcce3726aa85c9f3fb5e4966b2ea8886db3c",
+  "expected_runs": 66,
+  "completed_runs": 66,
+  "started_at": "2026-12-13T03:44:03.493930+00:00",
+  "device": "mps",
+  "new_epochs": 1,
+  "condition": "KD_B_w4_e1",
+  "model_seed": 3,
+  "updated_at": "2026-12-13T03:54:38.395194+00:00",
+  "finished_at": "2026-12-13T03:54:38.396184+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "plan_sha256": "daa1ff62c5265afa93537435ef6c9255453e8a10bc42709ecd3f86cb1714cc30",
+  "checkpoint_sha256": "7e486cef0f14a982f9a7a61b53ea6d8090fe5163c690c148f66cee5b421fdb7f",
+  "test_sha256": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864",
+  "eval_split": "test",
+  "checkpoint_path": "checkpoints/prune_kd_p07_s2_block5_k6498_lr0.001_w1_t15-8-12_e1_sg_bn0.1_linear.pt",
+  "npz_sha256": "876f0badbe1abe7c152d5aa919c9304dfe89d03520ce5463b20ed75a4859ee64",
+  "created_at": "2026-12-13T03:57:46.597503+00:00",
+  "n_images": 10000,
+  "reused_from": "results/block345_remaining_e1_verified_final_test/prune_kd_p07_s2_block5_k6498_lr0.001_w1_t15-8-12_e1_sg_bn0.1_linear.json"
+}
