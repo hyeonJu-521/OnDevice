@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "created_at": "2026-12-13T02:35:29.843408+00:00",
+  "scope": "User cancelled target 1/3/13; evaluate remaining 66 comparison plus six historical recovery models after FT/KD training completes; no tuning",
+  "dependencies": [
+    "block345_ft5_kd3_weight1-4_targetsA-B"
+  ],
+  "expected_recovery_models": 72,
+  "expected_parent_models": 8,
+  "expected_test_images": 10000,
+  "expected_target_images": 1500,
+  "checkpoint_selection": "Last completed checkpoint of each already-locked training spec; no selection on test scores",
+  "legacy_protocols": "Six BN-fixed constant-LR exploratory runs reported separately",
+  "dataset": {
+    "archive": "data/cifar-100-python.tar.gz",
+    "archive_md5": "eb9058c3a382ffc7106e4002c42a8d85",
+    "archive_sha256": "85cd44d02ba6437773c5bbd22e183051d648de2e7d6b014e1ef29b855ba677a7",
+    "member": "cifar-100-python/test",
+    "test_md5": "f0ef6b0ae62326f3e7ffdfab6717acfc",
+    "source": "https://data.brainchip.com/dataset-mirror/cifar100/cifar-100-python.tar.gz"
+  },
+  "batch_size": 256,
+  "environment": {
+    "torch": "2.9.1",
+    "numpy": "2.2.6",
+    "python": "3.13.2",
+    "threads": 4,
+    "device": "cpu"
+  },
+  "source_commit": "26a7e1726f96a4b837e11fe8aaaf3eddf037d7b7",
+  "input_sha256": {
+    "project/scripts/evaluate_block345_test_excluding1313.py": "ef9d4f789233f8a70abc14f9fd2cd8616fc42840fcb51b6cd1c670d7477f60a4",
+    "project/scripts/run_block345_five_seeds.py": "82bd2901aba4393fd023ebc8b8ccc0d883c8cee8b185bd235fa26db15a86b886",
+    "predictions/block345_ft5_kd3_weight1-4_targetsA-B_v1.json": "d71f93b81abfd43877824b1ce23432f51a4884dc14d53f00fa5edbfaa4e54ae2",
+    "project/configs/reference.json": "6ddc35f8a11b379bc3759d21a19f50d1b28e042faad9267bd8d309a39f759d18",
+    "project/splits/split_v1.npz": "981fafe745e9509b981661e3c819aabd81e5d25769645fa484976b38ef79923b",
+    "project/splits/coarse_map.json": "00730958d22beba22dedadf2da260599c744eb4f6f183f21bdc29b9b5cbdf33a",
+    "project/src/final_eval.py": "2b2609bdf10e7739d53783bd13c81d227e21097463db2a83836d5666720a5ba8",
+    "project/src/run.py": "6b3cb06a90783ca69888ee9b996ff4e6100744ff1319dc454b36e44e3808c19e",
+    "project/src/units.py": "3dd947be8cc5fee66103f457647febd435616bd54cdd6136fa884bf08d894adc",
+    "project/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project/src/indicators.py": "0f7fba628187378a2b789d13f8a19e092a37cbc0fb0a4cc2313b416296a69a73",
+    "project/src/indicators_k.py": "cc12bd939b5aa63da06c6345e917b4e2bcf5d92ad7a130bc6d29d7996eb13753",
+    "project/src/model.py": "aa914e28c6983c944f7df6767a5d62213830f3a0d8978538e2fb12c45fa819b6",
+    "project/src/gt_setup.py": "970c47665a2923a69ebecffe9f5150a052f147652818546b1d8eb697bd4da120",
+    "project/src/common.py": "fab42f2e2abec663db452463ff7c1a3160562a7182c57093fe1e169c8bc0fb2e",
+    "project/src/train.py": "ef04c5af86f1f94fe435742ade0b4b9811c3b1559eefce2d735de780c10f8ab2",
+    "project/src/prune.py": "24881708f915c9adfbaf06c3b3bfdcec2c9425bb000c1ffd017e4a17484ab2a7",
+    "project/src/verify.py": "671f1f870b14e8da93b6ebc2c726745f459c3916109aeebb9a4b14dc7d0a744e",
+    "project/src/update_mask.py": "486ea6ee4d507b8550694f49ae368c38b15b47853877647c642ed1949d0854ee",
+    "project/src/data.py": "39c1e7cd16270130e001ea7e8539685fb30b95acd7aa874b3c8b6fafef781fe7"
+  },
+  "evaluation": "Overall/target/other/per-superclass accuracy and paired parent-relative recovery; sample SD across model seeds; no new success thresholds"
+}
