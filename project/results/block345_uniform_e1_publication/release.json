@@ -4,5 +4,7 @@
   "asset_name": "block345-e1-2026-12-13.zip",
   "archive_bytes": 625244418,
   "archive_sha256": "be38fab5ffad61d182dcbafbd0d87664df349389f1e6d768e23bf4200c560023",
-  "artifact_manifest_sha256": "d874cda91c9e7f1b9f9ae11de643c1b39c04ac32f81ec6ccb15b2caf1fa3ac0f"
+  "artifact_manifest_sha256": "d874cda91c9e7f1b9f9ae11de643c1b39c04ac32f81ec6ccb15b2caf1fa3ac0f",
+  "publication_status": "awaiting_explicit_release_upload_approval",
+  "note": "Git result publication completed; automatic approval review rejected optional 625 MB release upload pending explicit permission."
 }
